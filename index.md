@@ -4,8 +4,8 @@ title: Home
 ---
 # Quest for a Well-lived Life with Tech | PRAJOL SHRESTHA
 
-Hey everyone I'm Prajol, and welcome to my corner of exploration! 
-I am a researcher focusing on the interface of robotics, cognition, and intelligent autonomous systems.
+Hey everyone, I'm Prajol, and welcome to my corner of exploration! 
+I am a researcher focusing on the intersection of robotics, cognition, and intelligent autonomous systems.
 Personally, I am interested in Philosophy(Stoicism), Psychology(Individual), Cosmology, History, and Topology, though I'm focused on AI these days. I have a belief: Machine Learning is easy to understand! Why does it look so hard, then? Very often, beautiful concepts are hidden behind layers upon layers of abstraction, making them unnecessarily complex. Complex algorithms and formulas reduce to common sense when viewed from the right angle. Here, my research connects technology and life intuitively.
 
 
