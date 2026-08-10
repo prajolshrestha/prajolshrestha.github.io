@@ -1,0 +1,19 @@
+% Copy-me skeleton for a new diagram.
+%   1. cp _template.tex my-diagram.tex   (files starting with _ are skipped by the build)
+%   2. edit nodes/edges below
+%   3. ./bin/build-diagrams.sh my-diagram
+%   4. embed both SVG variants — see README "Diagrams".
+% Semantic colors: cPercept (blue), cPlan (orange), cControl (green),
+% cLearn (violet); pair each c<Name> with c<Name>Fill.
+% Keep total width <= 15cm so \scriptsize text stays legible at page width.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}
+  \node[box={cPercept}{cPerceptFill}] (a) {First\\thing};
+  \node[box={cPlan}{cPlanFill}, right=1.8cm of a] (b) {Second\\thing};
+
+  \draw[flow] (a) -- node[elabel, above=2pt] {relation} (b);
+\end{tikzpicture}
+\end{document}

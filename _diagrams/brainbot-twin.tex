@@ -1,0 +1,31 @@
+% Project hero: physics-informed digital twin and onboard control of a
+% brainbot (arXiv:2511.00384) — the sim-to-real loop.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  half/.style 2 args={box={#1}{#2}, minimum width=4.4cm, minimum height=1.4cm,
+    inner xsep=10pt, inner ysep=7pt},
+]
+  % ---- the two halves of the loop ------------------------------------------
+  \node[half={cControl}{cControlFill}] (bot)
+    {Physical brainbot\\{\scriptsize onboard MPC}};
+  \node[half={cLearn}{cLearnFill}, right=3.2cm of bot] (twin)
+    {Physics-informed digital twin\\{\scriptsize kinematic model~\textperiodcentered~synthetic trajectories}};
+
+  % ---- paired sim-to-real arrows -------------------------------------------
+  \draw[flow] ([yshift=10pt]bot.east)
+    -- node[elabel, above=2pt] {system ID~\textperiodcentered~calibration}
+    ([yshift=10pt]twin.west);
+  \draw[flow] ([yshift=-10pt]twin.west)
+    -- node[elabel, below=2pt] {deploy control policy}
+    ([yshift=-10pt]bot.east);
+
+  % ---- group frame ---------------------------------------------------------
+  \begin{scope}[on background layer]
+    \node[group, fit=(bot)(twin), inner sep=10pt] (frame) {};
+  \end{scope}
+  \node[elabel, anchor=south west] at ([yshift=2pt]frame.north west) {sim-to-real loop};
+\end{tikzpicture}
+\end{document}

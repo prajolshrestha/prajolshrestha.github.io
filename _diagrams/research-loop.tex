@@ -1,0 +1,37 @@
+% About-page hero: the perception–planning–control loop of swarm robotics,
+% with learning at the center improving the loop end to end.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style 2 args={box={#1}{#2}, minimum width=4.3cm, minimum height=1.3cm,
+    inner xsep=10pt, inner ysep=7pt},
+]
+  % ---- ring of four primary stages ----------------------------------------
+  \node[stage={cPercept}{cPerceptFill}] (percept)
+    {Perception\\{\scriptsize Sensor Fusion~\textperiodcentered~Computer Vision}};
+  \node[stage={cPlan}{cPlanFill}, right=3.6cm of percept] (plan)
+    {Planning\\{\scriptsize Motion Planning~\textperiodcentered~MPC}};
+  \node[stage={cControl}{cControlFill}, below=2.5cm of plan] (control)
+    {Control\\{\scriptsize Onboard MPC}};
+  \node[stage={groupline}{groupfill}, below=2.5cm of percept] (env)
+    {Swarm / Environment\\{\scriptsize multi-robot system}};
+
+  % ---- learning at the heart of the loop ----------------------------------
+  \node[stage={cLearn}{cLearnFill}] (learn)
+    at ($(percept.center)!0.5!(control.center)$)
+    {Learning\\{\scriptsize Deep RL~\textperiodcentered~Deep Learning}};
+
+  % ---- ring flow -----------------------------------------------------------
+  \draw[flow] (percept) -- node[elabel, above=2pt] {state $\hat{x}$} (plan);
+  \draw[flow] (plan) -- node[elabel, right=2pt] {trajectory} (control);
+  \draw[flow] (control) -- node[elabel, below=2pt] {actions $u$} (env);
+  \draw[flow] (env) -- node[elabel, left=2pt] {observations $z$} (percept);
+
+  % ---- learning improves the loop ------------------------------------------
+  \node[elabel, text=cLearn, above=3pt of learn.north] {improves};
+  \draw[feedback, draw=cLearn] (learn) -- (percept);
+  \draw[feedback, draw=cLearn] (learn) -- (plan);
+\end{tikzpicture}
+\end{document}

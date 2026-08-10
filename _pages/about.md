@@ -35,7 +35,6 @@ Before starting my Ph.D. in February 2025, I completed my M.Sc. in Information a
 
 The loop below summarizes how the pieces of my research fit together: robots sense the world, estimate its state, plan, and act — while learning improves the loop end to end.
 
-{% include figure.liquid loading="eager" path="assets/img/diagrams/research-loop-light.svg" class="img-fluid theme-img-light" alt="Perception, planning, and control loop for swarm robotics, with learning improving each stage" %}
-{% include figure.liquid loading="eager" path="assets/img/diagrams/research-loop-dark.svg" class="img-fluid theme-img-dark" alt="Perception, planning, and control loop for swarm robotics, with learning improving each stage" %}
+{% include diagram.liquid name="research-loop" alt="Perception, planning, and control loop for swarm robotics: perception estimates state, planning produces a trajectory, control sends actions to the swarm and environment, which returns observations; learning improves perception and planning" %}
 
 Beyond research, I write [notes](/blog/) on the ideas behind AI, mathematics, and computing — and occasionally on philosophy and living well. I believe most "hard" concepts in machine learning become common sense when viewed from the right angle.

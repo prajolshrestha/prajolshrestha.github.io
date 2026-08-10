@@ -1,0 +1,43 @@
+% Shared design system for all site diagrams.
+% Compile each diagram twice: once as-is (light) and once with \def\DARKMODE{1}
+% (dark). Colors are semantic — never use raw `black`, or the dark variant
+% will miss it. Palette is validated against the site's backgrounds
+% (#ffffff light, #1c1c1d dark).
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+
+\ifdefined\DARKMODE
+  \definecolor{ink}{HTML}{E6E6E6}
+  \definecolor{muted}{HTML}{A5A5AC}
+  \definecolor{cPercept}{HTML}{3987E5}\definecolor{cPerceptFill}{HTML}{23374F}
+  \definecolor{cPlan}{HTML}{D95926}\definecolor{cPlanFill}{HTML}{4B2B1F}
+  \definecolor{cControl}{HTML}{199E70}\definecolor{cControlFill}{HTML}{1B3C32}
+  \definecolor{cLearn}{HTML}{9085E9}\definecolor{cLearnFill}{HTML}{393650}
+  \definecolor{groupline}{HTML}{45454A}\definecolor{groupfill}{HTML}{212124}
+\else
+  \definecolor{ink}{HTML}{212529}
+  \definecolor{muted}{HTML}{6C757D}
+  \definecolor{cPercept}{HTML}{2A78D6}\definecolor{cPerceptFill}{HTML}{E3EEFB}
+  \definecolor{cPlan}{HTML}{EB6834}\definecolor{cPlanFill}{HTML}{FDEBE3}
+  \definecolor{cControl}{HTML}{1BAF7A}\definecolor{cControlFill}{HTML}{DDF3EA}
+  \definecolor{cLearn}{HTML}{4A3AA7}\definecolor{cLearnFill}{HTML}{EAE8FB}
+  \definecolor{groupline}{HTML}{C9CDD1}\definecolor{groupfill}{HTML}{F6F7F8}
+\fi
+
+\tikzset{
+  base/.style={font=\small, text=ink, align=center},
+  % box{border color}{fill color}: primary rounded node
+  box/.style 2 args={base, draw=#1, fill=#2, line width=0.9pt,
+    rounded corners=3pt, minimum width=2.8cm, minimum height=1.15cm,
+    inner sep=6pt},
+  % pill{border color}{fill color}: small method tag
+  pill/.style 2 args={base, font=\scriptsize, draw=#1, fill=#2,
+    line width=0.6pt, rounded corners=6pt, inner xsep=6pt, inner ysep=2.5pt},
+  flow/.style={-{Stealth[round]}, line width=1.1pt, draw=ink,
+    shorten <=2pt, shorten >=2pt},
+  feedback/.style={flow, dashed, draw=muted},
+  elabel/.style={font=\scriptsize, text=muted, inner sep=2pt},
+  group/.style={draw=groupline, fill=groupfill, dashed, line width=0.6pt,
+    rounded corners=6pt, inner sep=8pt},
+}

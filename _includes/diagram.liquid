@@ -1,0 +1,45 @@
+{% comment %}
+  Renders a TikZ-built diagram as a light/dark pair, swapped by al-folio's
+  theme toggle (which sets html[data-theme] in <head>, before first paint).
+
+  Usage:
+    {% include diagram.liquid name="research-loop" alt="what it shows" %}
+    {% include diagram.liquid name="brainbot-twin" alt="..." caption="Optional caption." %}
+
+  Expects assets/img/diagrams/<name>-light.svg and -dark.svg, both produced by
+  ./bin/build-diagrams.sh from _diagrams/<name>.tex. Light is the default so the
+  diagram still renders correctly if JavaScript never runs.
+{% endcomment %}
+<style>
+  .diagram img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .diagram .diagram-dark {
+    display: none;
+  }
+  html[data-theme="dark"] .diagram .diagram-light {
+    display: none;
+  }
+  html[data-theme="dark"] .diagram .diagram-dark {
+    display: block;
+  }
+</style>
+<figure class="diagram">
+  <img
+    class="diagram-light"
+    src="{{ '/assets/img/diagrams/' | append: include.name | append: '-light.svg' | relative_url }}"
+    alt="{{ include.alt }}"
+    loading="eager"
+  />
+  <img
+    class="diagram-dark"
+    src="{{ '/assets/img/diagrams/' | append: include.name | append: '-dark.svg' | relative_url }}"
+    alt="{{ include.alt }}"
+    loading="eager"
+  />
+  {% if include.caption %}
+    <figcaption class="caption">{{ include.caption }}</figcaption>
+  {% endif %}
+</figure>
