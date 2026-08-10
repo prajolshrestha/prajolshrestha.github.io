@@ -22,11 +22,11 @@ announcements:
   enabled: true # includes a list of news items
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
-
-latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+# To show recent posts on this page again, add back:
+#   latest_posts:
+#     enabled: true
+#     scrollable: true
+#     limit: 3
 ---
 
 I am a doctoral researcher at the [Pattern Recognition Lab](https://lme.tf.fau.de/person/prajol-shrestha/) of Friedrich-Alexander-Universität Erlangen-Nürnberg, where my research sits at the intersection of **AI and robotics**. I develop learning-based methods for **swarm behavior, motion planning, and control** — combining machine learning, model predictive control, sensor fusion, deep learning, computer vision, and deep reinforcement learning to make groups of robots perceive, plan, and act intelligently.
