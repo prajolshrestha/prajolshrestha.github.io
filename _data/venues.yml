@@ -1,5 +1,8 @@
 # Map venue keys (the `abbr` field in _bibliography/papers.bib) to a URL and
 # badge color shown next to each publication.
+"PRR":
+  url: https://journals.aps.org/prresearch/
+  color: "#1F4E9C"
 "BVM":
   url: https://www.bvm-workshop.org/
   color: "#1BAF7A"

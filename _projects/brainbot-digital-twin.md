@@ -11,7 +11,7 @@ Conventional active particles move with fixed motility: they convert energy into
 motion, but they cannot sense where they are, predict where they are going, or
 decide what to do next. Closing that loop onboard — on a centimetre-scale robot
 with a real actuator and a real power budget — is the step that turns an active
-particle into an agent {% cite mammadli2025brainbot %}.
+particle into an agent {% cite mammadli2026brainbot %}.
 
 ## Approach
 
