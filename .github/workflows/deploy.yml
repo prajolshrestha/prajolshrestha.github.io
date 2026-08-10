@@ -101,6 +101,10 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Mark site as pre-built 🚫
+        # gh-pages already holds the built site; stop GitHub Pages from running
+        # Jekyll over it again, which would re-parse any Liquid in the output.
+        run: touch _site/.nojekyll
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
