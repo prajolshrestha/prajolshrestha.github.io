@@ -1,30 +1,34 @@
 ---
-title: "Prajol Shrestha"
-title-block-style: none
-image: images/profilepicture.jpg
-sidebar: false
-about:
-  template: trestles
-  links:
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/prajolshresthaa/
-    - icon: github
-      text: Github
-      href: https://github.com/prajolshrestha
+layout: about
+title: about
+permalink: /
+subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
+
+profile:
+  align: right
+  image: prof_pic.jpg
+  image_circular: false # crops the image to make it circular
+  more_info: >
+    <p>555 your office number</p>
+    <p>123 your address street</p>
+    <p>Your City, State 12345</p>
+
+selected_papers: true # includes a list of papers marked as "selected={true}"
+social: true # includes social icons at the bottom of the page
+
+announcements:
+  enabled: true # includes a list of news items
+  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
+  limit: 5 # leave blank to include all the news in the `_news` folder
+
+latest_posts:
+  enabled: true
+  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
+  limit: 3 # leave blank to include all the blog posts
 ---
 
-👋 **Greetings!** My name is Maxime Labonne, and I am currently a senior applied researcher at [JPMorgan Chase](https://www.jpmorganchase.com/). I hold a M.Sc. degree in computer science from [INSA CVL](https://www.insa-centrevaldeloire.fr/en), and a Ph.D. in machine learning and cyber security from the [Polytechnic Institute of Paris](https://www.ip-paris.fr/en).
+Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
 
-In this blog, I aim to provide **practical tutorials and guides** on AI and machine learning. I believe in starting with implementation and practice, and then diving into explanations. By retracing the thought process of the original authors of the algorithms we use every day, we can gain a deeper understanding of their design and the importance of each component.
+Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
 
-I hope we can have fun together and learn a few things along the way!
-
-If you want to contact me, feel free to send a mail at <a href="mailto:labonne.maxime&commat;gmail.com">this address</a>.
-
-<hr>
-
-*Credits:*
-
-* *Emojis used in figures are designed by [OpenMoji](https://openmoji.org/), the open-source emoji and icon project. License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/#).*
-* *Vector icons are provided by Streamline ([https://streamlinehq.com](https://streamlinehq.com)). License: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/#).*
+Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
