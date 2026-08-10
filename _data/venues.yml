@@ -1,9 +1,8 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"
+# Map venue keys (the `abbr` field in _bibliography/papers.bib) to a URL and
+# badge color shown next to each publication.
+"BVM":
+  url: https://www.bvm-workshop.org/
+  color: "#1BAF7A"
+"arXiv":
+  url: https://arxiv.org/
+  color: "#B31B1B"
