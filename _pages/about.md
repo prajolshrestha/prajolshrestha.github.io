@@ -8,8 +8,8 @@ subtitle: >
 
 profile:
   align: right
-  # image: prof_pic.jpg  # add a photo to assets/img/ and uncomment to show it
-  image_circular: false # crops the image to make it circular
+  image: prof_pic.png
+  image_circular: false # set true to crop the image into a circle
   more_info: >
     <p>Pattern Recognition Lab (LME)</p>
     <p>FAU Erlangen-Nürnberg</p>
