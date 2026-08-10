@@ -4,4 +4,11 @@ github_users:
 repo_description_lines_max: 2
 
 github_repos:
-  - prajolshrestha/prajolshrestha.github.io
+  - prajolshrestha/thesis_src
+  - prajolshrestha/Deep-Reinforcement-Learning-projects
+  - prajolshrestha/Computer-Vision-Problems
+  - prajolshrestha/Deep-Learning-Problems
+  - prajolshrestha/Machine_Learning_in_Signal_Processing
+  - prajolshrestha/Signal-Processing-problems
+  - prajolshrestha/Medical_Imaging_Problems
+  - prajolshrestha/programming-and-maths-Problems

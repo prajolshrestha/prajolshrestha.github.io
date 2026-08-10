@@ -4,6 +4,7 @@ title: Cone photoreceptor segmentation
 description: Automated segmentation of cone cells across two adaptive optics imaging modalities, for retinal health assessment.
 importance: 2
 category: research
+github: https://github.com/prajolshrestha/thesis_src
 related_publications: true
 ---
 
