@@ -1,9 +1,13 @@
 ---
-layout: default
-title: Windows subsystem for Linux (WSL)
+layout: post
+title: Windows Subsystem for Linux (WSL)
+description: Installing WSL and Ubuntu on Windows, choosing a distribution, and wiring up VS Code.
+tags: wsl linux tutorial
+categories: computing
+redirect_from:
+  - /2024/01/03/wsl2-tutorial.html
 ---
-
-# Background
+## Background
 
 Windows Subsystem for Linux (WSL) is a feature of Windows that allows you to run a Linux environment on your Windows machine, without the need for a separate virtual machine or dual booting. WSL is designed to provide a seamless and productive experience for developers who want to use both Windows and Linux at the same time.
 
@@ -58,4 +62,3 @@ $wsl -l -v
 
 ## Reference
 https://learn.microsoft.com/en-us/windows/wsl/basic-commands
-

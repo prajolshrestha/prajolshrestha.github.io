@@ -1,9 +1,13 @@
 ---
-layout: default
+layout: post
 title: Machine Learning
+description: "A taxonomy of classical machine learning: regression, classification, clustering, dimensionality reduction, and boosting."
+tags: machine-learning
+categories: ai
+redirect_from:
+  - /2024/01/26/machine-learning.html
 ---
-
-# Prerequisites
+## Prerequisites
 - Linear Algebra
 - Matrix Calculus
 - Probability & Statistics

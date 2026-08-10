@@ -1,10 +1,12 @@
 ---
-layout: default
+layout: post
 title: Philosophy of Ethics
+description: Meta, normative, and applied ethics - consequentialism, deontology, and virtue ethics.
+tags: ethics
+categories: philosophy
+redirect_from:
+  - /2024/07/15/philosophy-of-ethics.html
 ---
-
-# Philosophy of Ethics
-
 - Study of morality or, good and bad.
 
 ## Main Branches
@@ -56,5 +58,3 @@ Here’s a comparison of the two concepts:
 | **Long-Term Impact**  | May lead to ethical compromises if loyalty is prioritized over principles. | Often leads to consistent ethical behavior and trustworthiness. |
 
 In summary, while loyalty can be important, it becomes ethically problematic if it compromises integrity. Integrity tends to be seen as a more fundamental value because it is based on unwavering principles rather than contingent benefits.
-
-

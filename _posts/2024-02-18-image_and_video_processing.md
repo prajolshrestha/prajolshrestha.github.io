@@ -1,8 +1,12 @@
 ---
-layout: default
+layout: post
 title: Image & Video Processing
+description: The compression pipeline and the low-level operations behind image and video processing.
+tags: image-processing video compression
+categories: ai
+redirect_from:
+  - /2024/02/18/image_and_video_processing.html
 ---
-
 - Prerequisite: Transformation in Signal Processing
                 Digital Signal Processing
                 Pattern Recognition
@@ -32,5 +36,3 @@ title: Image & Video Processing
 8. Image Matching
 9. Image Segmentation
 10. Transform Domain Image Processing
-
-

@@ -1,9 +1,12 @@
 ---
-layout: default
+layout: post
 title: Computer Vision
+description: Imaging and camera models, feature detection, and single- and multi-view 3D reconstruction.
+tags: computer-vision
+categories: ai
+redirect_from:
+  - /2024/02/21/computer_vision.html
 ---
-
-# Computer Vision
 ## 1. Camera and Imaging
 - Image Formation
 - Image Sensing

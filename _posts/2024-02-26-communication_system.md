@@ -1,9 +1,13 @@
 ---
-layout: default
-title: Communication System
+layout: post
+title: Communication Systems
+description: SSH keys in practice - generating them, configuring hosts, and debugging connections.
+tags: networking ssh
+categories: computing
+redirect_from:
+  - /2024/02/26/communication_system.html
 ---
-
-# SSH: Secure Shell or Secure Socket Shell
+## SSH: Secure Shell or Secure Socket Shell
 - Encrypted connection between two hosts over the internet
 - SSH key pair: 
 1. Public Key : id_<algorithm>.pub  eg. id_rsa.pub

@@ -1,9 +1,13 @@
 ---
-layout: default
-title: Operating System
+layout: post
+title: Operating Systems
+description: Comparing Linux and Windows, and where WSL sits between them.
+tags: os linux windows
+categories: computing
+redirect_from:
+  - /2024/01/26/operating-system.html
 ---
-
-# Operating System
+## Operating System
 ## 1. Linux:
 ```
 Linux is a free and open-source operating system kernel initially developed by Linus Torvalds in 1991.

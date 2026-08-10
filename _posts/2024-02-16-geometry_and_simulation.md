@@ -1,8 +1,12 @@
 ---
-layout: default
+layout: post
 title: Geometry & Simulation
+description: Geometric modeling with Bezier, B-spline and NURBS surfaces, mesh processing, and physically-based simulation.
+tags: geometry simulation cpp
+categories: graphics
+redirect_from:
+  - /2024/02/16/geometry_and_simulation.html
 ---
-
 Note: Most important topics to start Animation!
 
 ## Geometry Modeling
@@ -33,4 +37,3 @@ Note: Most important topics to start Animation!
 - Hybrid Fluid Simulation
 - Adding details to smoke & fire
 - Shallow water waves and oceans
-

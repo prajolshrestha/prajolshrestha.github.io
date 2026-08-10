@@ -1,9 +1,13 @@
 ---
-layout: default
-title: Computing System
+layout: post
+title: Computing Systems
+description: CPUs, GPUs, GPGPU, supercomputers, and hyper-dimensional computing.
+tags: hardware gpu hpc
+categories: computing
+redirect_from:
+  - /2024/01/26/computing-system.html
 ---
-
-# Computing System
+## Computing System
 1. CPU (Central Processing Unit): 
 The CPU is the primary component of a computer responsible for executing instructions and performing calculations.
 

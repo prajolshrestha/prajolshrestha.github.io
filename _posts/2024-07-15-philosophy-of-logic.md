@@ -1,9 +1,12 @@
 ---
-layout: default
+layout: post
 title: Philosophy of Logic
+description: Formal and informal logic, classical versus non-classical systems, and the nature of logical truth.
+tags: logic
+categories: philosophy
+redirect_from:
+  - /2024/07/15/philosophy-of-logic.html
 ---
-
-# Philosophy of Logic
 Branch of philosophy that deals with the nature and structure of logic itself.
 It explores various aspects of logic, including
 - its foundations,

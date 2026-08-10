@@ -1,9 +1,12 @@
 ---
-layout: default
+layout: post
 title: Philosophy of Life
+description: Nihilism, absurdism, existentialism, and Stoicism as answers to how to live.
+tags: philosophy stoicism
+categories: philosophy
+redirect_from:
+  - /2024/07/15/philosophy-of-life.html
 ---
-
-# Philosophy of life
 Study of meaning, value and purpose of life.
 
 1. Nihilism

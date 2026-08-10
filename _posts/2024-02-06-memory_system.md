@@ -1,9 +1,13 @@
 ---
-layout: default
-title: Home
+layout: post
+title: Memory Systems
+description: Registers, stack, heap, static storage, program memory, and memory-mapped I/O.
+tags: memory systems-programming
+categories: computing
+redirect_from:
+  - /2024/02/06/memory_system.html
 ---
-
-# Memory System for efficient memory management in low-level programming
+## Memory System for efficient memory management in low-level programming
 
 1. Registers
 ```

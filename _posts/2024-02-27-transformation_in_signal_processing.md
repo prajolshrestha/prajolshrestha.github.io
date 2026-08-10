@@ -1,9 +1,13 @@
 ---
-layout: default
-title: Transformation in signal processing
+layout: post
+title: Transformations in Signal Processing
+description: Laplace, Fourier, STFT, z-transform, and DFT - what each transform is for.
+tags: signal-processing
+categories: ai
+redirect_from:
+  - /2024/02/27/transformation_in_signal_processing.html
 ---
-
-# Scope
+## Scope
 ```
 1. What is a transform?
 2. Why do we use transform?
@@ -50,4 +54,3 @@ The DFT is widely used in practical applications due to its computational effici
 The Linear Block Transform is a general term used to describe various linear transformations applied to blocks of data.
 It encompasses techniques like wavelet transforms, cosine transforms, and other orthogonal transforms used for data compression, denoising, and feature extraction.
 ```
-

@@ -1,9 +1,13 @@
 ---
-layout: default
+layout: post
 title: Cognitive Neuroscience
+description: Brain structure, sensory systems, and memory mapped onto their machine learning analogues - and where consciousness fits.
+tags: neuroscience cognition
+categories: ai
+redirect_from:
+  - /2024/01/24/cognitive-neuroscience.html
 ---
-
-# Study of Mind
+## Study of Mind
 
 Mind: Information processor (Represent and transform information)
 

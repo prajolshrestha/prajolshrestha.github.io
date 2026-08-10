@@ -1,9 +1,13 @@
 ---
-layout: default
+layout: post
 title: Psychology
+description: The scope and methods of psychology, and six theoretical traditions from structuralism to behaviourism.
+tags: psychology
+categories: philosophy
+redirect_from:
+  - /2024/03/05/psychology.html
 ---
-
-# Psychology: Scientific study of mind & behaviour
+## Psychology: Scientific study of mind & behaviour
 
 ## Scope
 - Internal Mental Events: Perception, Reasoning, Language, Visual imagery
@@ -106,6 +110,3 @@ Take away: 1. No benifits to study consiousness.
 
 # Conclusion:
 - Systematically apply experiments to study mind.
-
-
-

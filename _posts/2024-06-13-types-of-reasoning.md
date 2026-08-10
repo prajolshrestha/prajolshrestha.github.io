@@ -1,9 +1,13 @@
 ---
-layout: default
-title: Types of reasoning
+layout: post
+title: Types of Reasoning
+description: Eight kinds of reasoning, from deductive to pragmatic, each with an example and an intuition.
+tags: reasoning logic
+categories: philosophy
+redirect_from:
+  - /2024/06/13/types-of-reasoning.html
 ---
-
-# Types of Reasoning: An Intuitive Guide
+## Types of Reasoning: An Intuitive Guide
 Understanding different types of reasoning helps in approaching problems and decisions from different angles, improving critical thinking and problem-solving skills. 
 Here’s an intuitive guide to various reasoning types.
 

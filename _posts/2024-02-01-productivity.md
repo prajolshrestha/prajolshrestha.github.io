@@ -1,9 +1,12 @@
 ---
-layout: default
-title: Productivity
+layout: post
+title: Productivity & Growth
+description: Notes on decision-making, how to learn, kinds of attention, creativity, and handling stress.
+tags: productivity learning
+categories: life
+redirect_from:
+  - /2024/02/01/productivity.html
 ---
-
-# Productivity & Growth
 - I believe in learning by doing. Life is a "Do it yourself" project.
 - Quotes are interesting, inspiring and provocative. But, it doesn't work magically by listening, writing or reading them. Quotes are not going to rescue you. You have to work on it.
 - “There is nothing magic about magic. The magician merely understands something simple which doesn’t appear to be simple or natural to the untrained audience. Once you learn how to hold a card while making your hand look empty, you only need practice before you, too, can “do magic.”
@@ -117,4 +120,3 @@ Understanding these dynamics enriches perception and decision-making capabilitie
 7. Avoid multitasking
 8. Non-attachment to output (both pain/pleasure)
 ```
-

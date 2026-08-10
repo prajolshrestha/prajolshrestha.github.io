@@ -1,9 +1,13 @@
 ---
-layout: default
+layout: post
 title: Mathematics
+description: A map of the mathematics behind machine learning, from linear algebra to algebraic topology, with Python tools and course links.
+tags: mathematics
+categories: ai
+redirect_from:
+  - /2024/01/14/Mathematics.html
 ---
-
-# Big Picture of Mathematics Beyond equations and theorems 
+## Big Picture of Mathematics Beyond equations and theorems
 
 ### 1. [Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/) [Vector Spaces] - Relation
 - Python Modules: NumPy, SciPy, SymPy
@@ -36,4 +40,3 @@ title: Mathematics
 
 ### 9. Algebraic Topology
 - Homology, Cohomology
-

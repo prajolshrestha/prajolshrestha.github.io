@@ -1,8 +1,13 @@
 ---
-layout: default
+layout: post
 title: Deep Learning
+description: Prerequisites, the main steps of a deep learning project, and a map of learning paradigms from supervised to meta-learning.
+tags: deep-learning machine-learning
+categories: ai
+redirect_from:
+  - /2024/01/14/Deep-Learning.html
 ---
-# Prerequisites
+## Prerequisites
 1. Advanced Applied Math
 - Statistician Algebra (Linear Algebra + Statistics)
 - Differentiation (Calculus: ODE + PDE)
@@ -107,5 +112,3 @@ Meta-Learning	                Learning to learn.
 - Confronting the Partition Function
 - Approximate Inference
 - Deep Generative Models
-
-

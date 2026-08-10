@@ -1,8 +1,12 @@
 ---
-layout: default
-title: Connect github in WSL
+layout: post
+title: Connect GitHub with WSL
+description: Generating an SSH key inside WSL and connecting it to GitHub.
+tags: git github wsl tutorial
+categories: computing
+redirect_from:
+  - /2024/01/21/connect_github_with_wsl.html
 ---
-
 To connect GitHub with the Windows Subsystem for Linux (WSL), you can follow these general steps. 
 This assumes that you have WSL installed on your Windows machine.
 

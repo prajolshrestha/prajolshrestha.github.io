@@ -1,9 +1,13 @@
 ---
-layout: default
+layout: post
 title: Programming
+description: My programming journey across MATLAB, Python, C++, Rust, and assembly, with the projects and tooling behind each.
+tags: programming cpp python rust
+categories: computing
+redirect_from:
+  - /2024/01/15/Programming.html
 ---
-
-# My Programming journey
+## My Programming journey
 
 - You can't build a great building on a weak foundation. You must have a solid foundation if you're going to have a strong superstructure.
     --> Gordon B. Hinckley

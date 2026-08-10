@@ -1,9 +1,12 @@
 ---
-layout: default
+layout: post
 title: Philosophy
+description: The four major branches of philosophy - epistemology, metaphysics, logic, and ethics - and where the others attach.
+tags: philosophy
+categories: philosophy
+redirect_from:
+  - /2024/01/14/Philosophy.html
 ---
-
-# Philosophy
 Philosophy is the systematic study of questions. 
 The art of asking profound questions about existence, knowledge, values, and the universe, and contemplating the mysterious ideas that shape our understanding of reality. 
 It's the compass that guides our intellectual exploration, urging us to question, reflect, and seek deeper meaning in every line of code and every concept we encounter.
@@ -21,5 +24,3 @@ It's the compass that guides our intellectual exploration, urging us to question
 3. Philosophy of Religion 
 4. Philosophy of Aesthetics 
 5. [Psychology: Study of Mind & Behavior]({% post_url 2024-03-05-psychology %})
-
-

@@ -1,9 +1,12 @@
 ---
-layout: default
-title: Visualization
+layout: post
+title: Scientific Visualization
+description: Volume, flow, tensor, and uncertainty visualization - from marching cubes to feature-based flow analysis.
+tags: visualization
+categories: graphics
+redirect_from:
+  - /2024/02/16/visualization.html
 ---
-
-# Scientific Visualization
 ### 1. Basics
 - Visualization Design Basics: Data abstraction, visual encoding of information
 - Review of Scalar and Vector Calculus: Differential properties, external and critical points
