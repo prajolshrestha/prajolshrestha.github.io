@@ -67,8 +67,10 @@
       var x0 = -0.8, x1 = 7.8, y0 = -6.5, y1 = 10.5;
       var sx = (d.w - padL - padR) / (x1 - x0);
       var sy = (d.h - padT - padB) / (y1 - y0);
+      var wide = d.w >= 520;
       var sc = Math.min(sx, sy); // equal scale so squares look square
-      var ox = padL + ((d.w - padL - padR) - sc * (x1 - x0)) / 2;
+      var plotW = sc * (x1 - x0);
+      var ox = wide ? padL + 10 : padL + ((d.w - padL - padR) - plotW) / 2;
       var oy = padT + ((d.h - padT - padB) - sc * (y1 - y0)) / 2;
       function P(x, y) {
         return [ox + (x - x0) * sc, oy + (y1 - y) * sc];
@@ -131,6 +133,59 @@
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
         ctx.fillText(String(j), lx[0], lx[1] + 4);
+      }
+
+      // Total squared error as a bar against the least achievable, using the
+      // width the equal-scale plot leaves free.
+      if (wide) {
+        var mx0 = ox + plotW + 48;
+        var mw = Math.min(260, d.w - mx0 - 24);
+        if (mw > 120) {
+          var cur = sse(L.m, L.b);
+          var guess = sse(p.m, p.b);
+          var minE = sse(BEST.m, BEST.b);
+          var top = Math.max(guess, cur, minE) * 1.08;
+          var by = d.h / 2 - 30;
+          var at = L.k > 0.99;
+          ctx.fillStyle = C.ink;
+          ctx.font = "600 12px sans-serif";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "alphabetic";
+          ctx.fillText("total squared error", mx0, by - 14);
+          ctx.fillStyle = C.muted;
+          ctx.font = "11px sans-serif";
+          ctx.fillText("the sum of the squares' areas", mx0, by + 2);
+          var barY = by + 16;
+          var bw = (cur / top) * mw;
+          ctx.fillStyle = at ? C.green : C.orange;
+          ctx.beginPath();
+          var r = Math.min(4, bw);
+          ctx.moveTo(mx0, barY);
+          ctx.lineTo(mx0 + bw - r, barY);
+          ctx.arcTo(mx0 + bw, barY, mx0 + bw, barY + r, r);
+          ctx.lineTo(mx0 + bw, barY + 18 - r);
+          ctx.arcTo(mx0 + bw, barY + 18, mx0 + bw - r, barY + 18, r);
+          ctx.lineTo(mx0, barY + 18);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = C.ink;
+          ctx.font = "600 12px sans-serif";
+          ctx.textBaseline = "middle";
+          ctx.fillText(cur.toFixed(1), mx0 + bw + 6, barY + 9);
+          // the floor: nothing can go below the least-squares error
+          var fx = Math.round(mx0 + (minE / top) * mw) + 0.5;
+          ctx.strokeStyle = C.muted;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(fx, barY - 6);
+          ctx.lineTo(fx, barY + 24);
+          ctx.stroke();
+          ctx.fillStyle = C.muted;
+          ctx.font = "11px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillText("least possible " + minE.toFixed(1), fx, barY + 28);
+        }
       }
     },
   });
