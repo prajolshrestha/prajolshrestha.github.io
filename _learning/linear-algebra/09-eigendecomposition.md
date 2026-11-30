@@ -44,7 +44,7 @@ them.
 ## Diagonalisation
 
 Put the eigenvectors in the columns of \\(V\\) and the eigenvalues on the diagonal
-of \\(\Lambda\\). Then all the equations \\(A\mathbf{v}_i = \lambda_i\mathbf{v}_i\\)
+of \\(\Lambda\\). Then all the equations \\(A\mathbf{v}\_i = \lambda\_i\mathbf{v}\_i\\)
 at once read \\(AV = V\Lambda\\), so
 
 $$
@@ -68,15 +68,15 @@ V @ np.linalg.matrix_power(np.diag(D), 3) @ np.linalg.inv(V)  # method 2: same a
 ## Power iteration: the dominant direction wins
 
 Apply \\(A\\) to a vector again and again. Write the vector in the eigenvector
-basis: each component gets multiplied by its own \\(\lambda_i\\) every step, so the
-component with the largest \\(|\lambda|\\) outgrows the rest. Renormalise each
+basis: each component gets multiplied by its own \\(\lambda\_i\\) every step, so the
+component with the largest \\(\vert \lambda\vert \\) outgrows the rest. Renormalise each
 step to keep the length sensible, and the vector swings onto the
 **dominant eigenvector**.
 
 {% include learning_anim.liquid id="power-iteration" script="la-power-iteration" la2d=true
    caption="Each step replaces v by Av, rescaled to length one. Grey arrows are earlier steps. Whatever the start angle, the arrow settles on the dashed dominant eigenvector — faster when the two eigenvalues are far apart." %}
 
-How fast? The leftover component shrinks by \\(|\lambda_2/\lambda_1|\\) per step.
+How fast? The leftover component shrinks by \\(\vert \lambda\_2/\lambda\_1\vert \\) per step.
 Set the off-diagonal \\(b\\) near zero with \\(a \approx d\\) and the eigenvalues
 crowd together; convergence slows to a crawl. This is the algorithm behind
 Google's original PageRank, and the reason \\(A^3\\) in the notebook has the same

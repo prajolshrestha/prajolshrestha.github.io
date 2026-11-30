@@ -103,8 +103,8 @@ remembering precisely:
 | \\(\mathbf{a}\cdot\mathbf{b} = \mathbf{b}\cdot\mathbf{a}\\) (commutative) | yes |
 | \\(\mathbf{a}\cdot(\mathbf{b}\cdot\mathbf{c}) = (\mathbf{a}\cdot\mathbf{b})\cdot\mathbf{c}\\) (associative) | **no** — the two sides are not even the same kind of object |
 
-And the **Cauchy–Schwarz inequality**, \\(|\mathbf{a}\cdot\mathbf{b}| \le \|\mathbf{a}\|\,\|\mathbf{b}\|\\),
-is just the statement that \\(|\cos\theta| \le 1\\), with equality exactly when
+And the **Cauchy–Schwarz inequality**, \\(\vert \mathbf{a}\cdot\mathbf{b}\vert  \le \|\mathbf{a}\|\,\|\mathbf{b}\|\\),
+is just the statement that \\(\vert \cos\theta\vert  \le 1\\), with equality exactly when
 the vectors are parallel.
 
 ## Other products
@@ -118,7 +118,7 @@ the vectors are parallel.
   is the area of the parallelogram they span.
 
 <div class="lrn-box try" markdown="1">
-**Try it yourself.** In the animation, set \\(|\mathbf{a}| = |\mathbf{b}|\\) and
+**Try it yourself.** In the animation, set \\(\vert \mathbf{a}\vert  = \vert \mathbf{b}\vert \\) and
 watch the largest value the dot product reaches — then check it equals
 \\(\|\mathbf{a}\|^2\\). In the notebook, find two non-zero 3D vectors whose dot
 product is exactly zero, and confirm with `np.cross` that their cross product is

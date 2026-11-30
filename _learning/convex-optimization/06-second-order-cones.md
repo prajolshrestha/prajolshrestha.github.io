@@ -23,7 +23,7 @@ The height \\(t\\) must be at least the distance from the vertical axis. At heig
 \\(t\\), that allows a disc of radius \\(t\\); as \\(t\\) grows, the discs grow with it,
 and the stack of discs is an upright cone — the "ice-cream cone" your
 `example_2d.py` describes. In general dimension it is
-\\(\{(\mathbf{x}, t) : \|\mathbf{x}\|_2 \le t\}\\).
+\\(\{(\mathbf{x}, t) : \|\mathbf{x}\|\_2 \le t\}\\).
 
 It is convex: the norm satisfies the triangle inequality, so the average of two
 points inside the cone stays inside.
@@ -38,7 +38,7 @@ $$
 $$
 
 says the step \\(\Delta\mathbf{p}\\) must lie in the slice of the cone at height
-\\(t = d_{\max}\\): a disc of radius \\(d_{\max}\\) around the current position.
+\\(t = d\_{\max}\\): a disc of radius \\(d\_{\max}\\) around the current position.
 
 {% include learning_anim.liquid id="co-soc" script="co-soc-3d" engine3d=true
    caption="The cone t ≥ ‖(x, y)‖ with a slice at height d_max (orange). Its shadow on the ground (green) is the set of allowed steps; the arrow is a candidate step, green when it fits and orange when it does not. Drag d_max to raise the slice." %}
@@ -54,7 +54,7 @@ points = points * d_max + old_pos
 
 ## Why it is worth a name
 
-Constraints of the form \\(\|A\mathbf{x} + \mathbf{b}\|_2 \le \mathbf{c}^{\mathsf{T}}\mathbf{x} + d\\)
+Constraints of the form \\(\|A\mathbf{x} + \mathbf{b}\|\_2 \le \mathbf{c}^{\mathsf{T}}\mathbf{x} + d\\)
 define a **second-order cone program (SOCP)**. They cover distance and speed
 limits, robust versions of linear constraints (stay feasible for every
 perturbation in a ball), and friction cones in robot grasping. A quadratic

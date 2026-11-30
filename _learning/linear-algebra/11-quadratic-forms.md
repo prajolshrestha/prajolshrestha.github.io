@@ -50,7 +50,7 @@ their signs decide the shape:
 | some zero, rest one sign | semidefinite | a trough, flat along the zero direction |
 
 That is why the cross term matters so much. With \\(a = c = 1\\), the matrix is
-positive definite only while \\(|b| < 1\\); push \\(b\\) past 1 and one eigenvalue
+positive definite only while \\(\vert b\vert  < 1\\); push \\(b\\) past 1 and one eigenvalue
 turns negative, and the bowl tips into a saddle.
 
 ## Normalising: the geometry of eigenvectors

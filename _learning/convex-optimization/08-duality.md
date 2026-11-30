@@ -85,7 +85,7 @@ Two details in the script are worth correcting as you read it:
 - In `duality_demonstration` the constraints are \\(0 \le x \le 1\\). Both minima
   are feasible, so \\(p^\star = 0\\), and the best dual bound is also 0 at
   \\(\lambda = 0\\) — no gap. The plotted gap comes from taking \\(f(0.5)\\) as
-  \\(p^\star\\). The sweep also includes negative \\(\lambda_2\\), which is not a valid
+  \\(p^\star\\). The sweep also includes negative \\(\lambda\_2\\), which is not a valid
   multiplier for an inequality.
 
 The same pattern appears in Part 3, which minimises \\(x^2 + y^2\\) outside the circle
@@ -95,7 +95,7 @@ to the *inside*-the-circle version, which is convex.
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.** Change the script's `primal_optimal` to the true value 0 and
-restrict the sweep to \\(\lambda_2 \ge 0\\): confirm the gap closes. Then reproduce
+restrict the sweep to \\(\lambda\_2 \ge 0\\): confirm the gap closes. Then reproduce
 the animation's convex example in CVXPY — `prob.solve()` then
 `constraints[0].dual_value` — and check that it returns \\(\lambda^\star = 2\\).
 </div>

@@ -101,7 +101,7 @@ starts to matter when one of those assumptions breaks:
 - **Chance constraints** — "keep speed below 2.1 m/s with 95% probability". A
   constraint on the *spread* depends on how close the plan runs to the limit, so the
   plan backs off.
-- **Feedback policies** — optimise a rule \\(u_t = K\mathbf{x}_t + v_t\\) rather than
+- **Feedback policies** — optimise a rule \\(u\_t = K\mathbf{x}\_t + v\_t\\) rather than
   fixed inputs, so later inputs react to disturbances and the spread depends on
   \\(K\\).
 - **Non-quadratic costs**, where the average is no longer the cost of the average.

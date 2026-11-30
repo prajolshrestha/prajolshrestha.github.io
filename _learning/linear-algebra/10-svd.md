@@ -20,17 +20,17 @@ A = U\,\Sigma\,V^{\mathsf{T}}
 $$
 
 \\(U\\) and \\(V\\) are orthogonal — rotations, possibly with a reflection — and
-\\(\Sigma\\) is diagonal, with the **singular values** \\(\sigma_1 \ge \sigma_2 \ge \dots \ge 0\\)
+\\(\Sigma\\) is diagonal, with the **singular values** \\(\sigma\_1 \ge \sigma\_2 \ge \dots \ge 0\\)
 on it. Read right to left, that is a recipe for what \\(A\\) does to a vector:
-**rotate** by \\(V^{\mathsf{T}}\\), **stretch** each axis by its \\(\sigma_i\\),
+**rotate** by \\(V^{\mathsf{T}}\\), **stretch** each axis by its \\(\sigma\_i\\),
 **rotate** by \\(U\\).
 
 {% include learning_anim.liquid id="svd" script="la-svd" la2d=true
    caption="The unit circle goes through the three stages. V aligns the right singular vectors with the axes, Σ stretches the circle into an axis-aligned ellipse, and U turns it into place. The ellipse's semi-axes are σ₁ and σ₂." %}
 
 This is the deepest picture in the course: **every** linear map takes the unit
-circle to an ellipse, and the SVD tells you its axes. \\(\sigma_1\\) is the most
-any unit vector can be stretched, and \\(\sigma_1\sigma_2 = |\det A|\\) is the
+circle to an ellipse, and the SVD tells you its axes. \\(\sigma\_1\\) is the most
+any unit vector can be stretched, and \\(\sigma\_1\sigma\_2 = \vert \det A\vert \\) is the
 area factor from the first lesson.
 
 ```python
@@ -76,11 +76,11 @@ That elbow is how you decide where to cut. It is also, almost word for word,
 
 ## Condition number
 
-The ratio \\(\kappa = \sigma_{\max}/\sigma_{\min}\\) is the **condition number**. It
+The ratio \\(\kappa = \sigma\_{\max}/\sigma\_{\min}\\) is the **condition number**. It
 measures how lopsided the ellipse is: near 1, the matrix treats every direction
 alike; very large, it nearly crushes some direction, and solving
 \\(A\mathbf{x} = \mathbf{b}\\) amplifies errors by up to \\(\kappa\\). When
-\\(\sigma_{\min} = 0\\) the matrix is singular and \\(\kappa\\) is infinite — the
+\\(\sigma\_{\min} = 0\\) the matrix is singular and \\(\kappa\\) is infinite — the
 determinant lesson's "can't undo" case, seen through the SVD.
 
 The **pseudoinverse** \\(A^{+} = V\Sigma^{+}U^{\mathsf{T}}\\) inverts the non-zero
@@ -89,7 +89,7 @@ matrix, square or not, singular or not.
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.** In the animation, find a matrix whose ellipse is a circle.
-What are \\(\sigma_1\\) and \\(\sigma_2\\), and what kind of matrix is it? Then
+What are \\(\sigma\_1\\) and \\(\sigma\_2\\), and what kind of matrix is it? Then
 follow the notebook's challenge: build a matrix with condition number exactly 42
 by choosing \\(\Sigma\\) yourself and multiplying by random orthogonal \\(U\\) and
 \\(V\\) (from `np.linalg.qr`).

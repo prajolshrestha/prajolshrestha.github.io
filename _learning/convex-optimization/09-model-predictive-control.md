@@ -31,11 +31,11 @@ $$
 
 The goal is to follow a reference velocity that jumps from 0 to 2 m/s at
 \\(t = 1\\) s and back to 0 at \\(t = 5\\) s, with acceleration limited to
-\\(|u| \le 1\\).
+\\(\vert u\vert  \le 1\\).
 
 ## The optimization problem
 
-At step \\(k\\), from the measured state \\(\mathbf{x}_k\\), solve
+At step \\(k\\), from the measured state \\(\mathbf{x}\_k\\), solve
 
 $$
 \min_{u_0,\dots,u_{N-1}} \;\sum_{t=0}^{N-1}
@@ -84,7 +84,7 @@ A few things worth trying:
   so it cannot see the reference drop coming and reacts late.
 - **Raise R.** Acceleration becomes expensive, so the car responds gently and lags
   further behind.
-- **Loosen the limit.** With \\(|u| \le 3\\) the car can almost follow the step.
+- **Loosen the limit.** With \\(\lvert u\rvert \le 3\\) the car can almost follow the step.
 
 ## What the controller actually does
 
@@ -95,10 +95,10 @@ work: \\(Q\\) also penalises position error, and while the car was accelerating 
 fell behind the reference position, so it runs slightly fast to catch up.
 
 One detail of the formulation: the cost sums over \\(t = 0, \dots, N-1\\), so the
-final predicted state \\(\mathbf{x}_N\\) is never penalised. The last input
-\\(u_{N-1}\\) therefore affects nothing in the cost but its own \\(R\\) term, and the
+final predicted state \\(\mathbf{x}\_N\\) is never penalised. The last input
+\\(u\_{N-1}\\) therefore affects nothing in the cost but its own \\(R\\) term, and the
 solver always sets it to zero. Production MPC adds a **terminal cost** on
-\\(\mathbf{x}_N\\) to fix this and to guarantee stability.
+\\(\mathbf{x}\_N\\) to fix this and to guarantee stability.
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.** Add a terminal cost `cp.quad_form(x_var[N] - ref, P)` with

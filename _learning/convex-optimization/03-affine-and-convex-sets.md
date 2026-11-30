@@ -20,7 +20,7 @@ recipe_A = np.array([0.8, 0.2])   # spicy: 80% chili, 20% coconut
 recipe_B = np.array([0.2, 0.8])   # mild:  20% chili, 80% coconut
 ```
 
-A new recipe that blends them in proportions \\(\theta_1, \theta_2\\) is
+A new recipe that blends them in proportions \\(\theta\_1, \theta\_2\\) is
 
 $$
 \theta_1 \mathbf{a} + \theta_2 \mathbf{b}, \qquad \theta_1 + \theta_2 = 1

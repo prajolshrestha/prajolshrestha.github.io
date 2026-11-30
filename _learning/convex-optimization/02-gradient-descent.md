@@ -69,7 +69,7 @@ the problem, rather than plain gradient descent.
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.** Modify `grad.py` to actually run the iteration from
-\\(w = 3.2\\) and print \\(w_k\\) for \\(\eta = 0.5\\), \\(1.0\\), \\(1.9\\) and
+\\(w = 3.2\\) and print \\(w\_k\\) for \\(\eta = 0.5\\), \\(1.0\\), \\(1.9\\) and
 \\(2.1\\). Check each against the factor \\(1 - \eta\\) in the table. Then, in the
 animation, find the step size that reaches the minimum in the fewest steps —
 and explain why it is not 0.25.

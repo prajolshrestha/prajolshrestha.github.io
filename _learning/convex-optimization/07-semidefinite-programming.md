@@ -25,7 +25,7 @@ problem = cp.Problem(objective, constraints)
 problem.solve(solver=cp.SCS)
 ```
 
-The objective \\(\operatorname{tr}(CX) = \sum_{ij} C_{ij}X_{ij}\\) is *linear* in the
+The objective \\(\operatorname{tr}(CX) = \sum\_{ij} C\_{ij}X\_{ij}\\) is *linear* in the
 entries of \\(X\\). All the curvature is in the constraint: the PSD matrices form a
 convex cone, and \\(\operatorname{tr} X = 1\\) slices it.
 
@@ -54,7 +54,7 @@ lowest level line just touches the disc: on its edge.
 
 On the edge the determinant is zero, so one eigenvalue is zero: the optimal \\(X\\)
 is **rank one**. Seen as an ellipse — the unit circle stretched by \\(X^{1/2}\\),
-with semi-axes \\(\sqrt{\lambda_i}\\) — it is squashed flat into a line segment.
+with semi-axes \\(\sqrt{\lambda\_i}\\) — it is squashed flat into a line segment.
 
 ## Solving the script's SDP by hand
 

@@ -15,7 +15,7 @@ objectives:
 Summing an array feels sequential: each step needs the running total from the one
 before. Parallelising it needs a different shape — a **tree**. Pair up the
 elements and add them, then pair up the results, and keep halving until one value
-remains. That is \\(\log_2 n\\) rounds instead of \\(n\\).
+remains. That is \\(\log\_2 n\\) rounds instead of \\(n\\).
 
 This lesson is the most instructive in the course, because the first working
 version is also the slowest, and each fix targets a *different* hardware

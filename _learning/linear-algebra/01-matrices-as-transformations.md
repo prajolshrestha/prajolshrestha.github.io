@@ -72,7 +72,7 @@ by which that particular direction is scaled.
 {% include learning_anim.liquid id="eigenvectors" script="la-eigen"
    caption="The grey arrow sweeps around the unit circle; the coloured arrow is its image under A. Dashed lines are the eigen-directions. Watch the two arrows line up as the sweep crosses them." %}
 
-The cross product \\(x v_y - y v_x\\) in the read-out is the test: it hits zero
+The cross product \\(x v\_y - y v\_x\\) in the read-out is the test: it hits zero
 exactly when \\(\mathbf{v}\\) and \\(A\mathbf{v}\\) are parallel. Set
 \\(b = -1, c = 1\\) for a rotation and the dashed lines disappear — a rotation
 leaves *no* real direction unmoved, which is what complex eigenvalues mean.
