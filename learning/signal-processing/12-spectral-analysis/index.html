@@ -1,0 +1,1330 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Spectral analysis in practice | Prajol Shrestha </title> <meta name="author" content="Prajol Shrestha"> <meta name="description" content="Welch's method for stable spectra, spectrograms for changing ones, and what a trend does to a spectrum — on an earthquake record and twenty years of search interest."> <meta name="keywords" content="robotics, machine learning, swarm robotics, model predictive control, sensor fusion, deep learning, computer vision, reinforcement learning, FAU, pattern recognition"> <meta property="og:site_name" content="Prajol Shrestha"> <meta property="og:type" content="website"> <meta property="og:title" content="Prajol Shrestha | Spectral analysis in practice"> <meta property="og:url" content="https://prajolshrestha.github.io/learning/signal-processing/12-spectral-analysis/"> <meta property="og:description" content="Welch's method for stable spectra, spectrograms for changing ones, and what a trend does to a spectrum — on an earthquake record and twenty years of search interest."> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Spectral analysis in practice"> <meta name="twitter:description" content="Welch's method for stable spectra, spectrograms for changing ones, and what a trend does to a spectrum — on an earthquake record and twenty years of search interest."> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Prajol Shrestha"
+        },
+        "url": "https://prajolshrestha.github.io/learning/signal-processing/12-spectral-analysis/",
+        "@type": "WebSite",
+        "description": "Welch's method for stable spectra, spectrograms for changing ones, and what a trend does to a spectrum — on an earthquake record and twenty years of search interest.",
+        "headline": "Spectral analysis in practice",
+        
+        "sameAs": ["https://scholar.google.com/citations?user=Wmqm080AAAAJ","https://orcid.org/0009-0005-9585-3800","https://github.com/prajolshrestha","https://www.linkedin.com/in/prajolshresthaa","https://www.researchgate.net/profile/Prajol-Shrestha-2/","https://huggingface.co/prajolshrestha","https://wandb.ai/prajolshrestha"],
+        
+        "name": "Prajol Shrestha",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://prajolshrestha.github.io/learning/signal-processing/12-spectral-analysis/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Prajol</span> Shrestha </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item active"> <a class="nav-link" href="/learning/">learning <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style>
+  .lrn-crumbs {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    color: var(--global-text-color);
+    opacity: 0.75;
+    word-wrap: break-word;
+  }
+  .lrn-crumbs a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--global-divider-color); }
+  .lrn-crumbs a:hover { color: var(--global-theme-color, #2a78d6); }
+  .lrn-crumbs .sep { margin: 0 0.4rem; opacity: 0.6; }
+
+  .lrn-track { margin: 2.2rem 0 1rem; }
+  .lrn-track h2 { margin-bottom: 0.2rem; }
+  .lrn-track .blurb { opacity: 0.75; margin-bottom: 1rem; }
+
+  .lrn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .lrn-card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px; padding: 1rem;
+    background: var(--global-card-bg-color, transparent);
+    color: inherit; text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  a.lrn-card:hover { transform: translateY(-2px); border-color: var(--global-theme-color, #2a78d6); }
+  .lrn-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+  .lrn-card .sum { font-size: 0.88rem; opacity: 0.8; flex-grow: 1; margin-bottom: 0.7rem; }
+  .lrn-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.75rem; }
+  .lrn-pill { border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 0.1rem 0.55rem; opacity: 0.85; }
+  .lrn-pill.soon { opacity: 0.6; font-style: italic; }
+
+  .lrn-lessons { list-style: none; padding: 0; margin: 1rem 0; }
+  .lrn-lessons li { border-bottom: 1px solid var(--global-divider-color); }
+  .lrn-lessons li:first-child { border-top: 1px solid var(--global-divider-color); }
+  .lrn-lessons a { display: flex; gap: 0.75rem; padding: 0.7rem 0.2rem; color: inherit; text-decoration: none; align-items: baseline; }
+  .lrn-lessons a:hover { color: var(--global-theme-color, #2a78d6); }
+  .lrn-lessons .num { opacity: 0.55; font-variant-numeric: tabular-nums; min-width: 1.6rem; }
+  .lrn-lessons .txt small { display: block; opacity: 0.7; }
+
+  .lrn-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); }
+  .lrn-nav a {
+    flex: 1 1 45%; min-width: 150px;
+    border: 1px solid var(--global-divider-color); border-radius: 8px;
+    padding: 0.6rem 0.8rem; color: inherit; text-decoration: none; font-size: 0.85rem;
+  }
+  .lrn-nav a:hover { border-color: var(--global-theme-color, #2a78d6); color: var(--global-theme-color, #2a78d6); }
+  .lrn-nav .dir { display: block; opacity: 0.6; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .lrn-nav .next { text-align: right; }
+
+  .lrn-src { margin-top: 1.5rem; font-size: 0.85rem; }
+  .lrn-box { border-left: 3px solid var(--global-theme-color, #2a78d6); padding: 0.1rem 0 0.1rem 0.9rem; margin: 1.2rem 0; }
+  .lrn-box.try { border-left-color: #eb6834; }
+
+  @media (max-width: 576px) {
+    .lrn-grid { grid-template-columns: 1fr; }
+    .lrn-nav a { flex: 1 1 100%; }
+    .lrn-nav .next { text-align: left; }
+  }
+</style> <style>
+  .lrn-anim { margin: 1.6rem 0; }
+  .lrn-anim-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.5rem 0.5rem 0.75rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-anim-canvas { display: block; width: 100%; border-radius: 4px; }
+  .lrn-anim-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .lrn-anim-btn {
+    font: inherit; font-size: 0.8rem; line-height: 1;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--global-divider-color); border-radius: 6px;
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .lrn-anim-btn:hover { border-color: var(--global-theme-color, #2a78d6); color: var(--global-theme-color, #2a78d6); }
+  .lrn-anim-status { font-size: 0.75rem; opacity: 0.75; margin-left: 0.35rem; }
+  .lrn-anim-sliders {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.4rem 1rem; margin-top: 0.6rem;
+  }
+  .lrn-anim-slider { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; opacity: 0.9; }
+  .lrn-anim-slider-label { flex: 0 0 auto; }
+  .lrn-anim-slider-value { flex: 0 0 1.8rem; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.8; }
+  .lrn-anim-input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 0.75rem; }
+  @media (max-width: 576px) {
+    .lrn-anim-status { flex-basis: 100%; margin-left: 0; }
+    .lrn-anim-sliders { grid-template-columns: 1fr; }
+  }
+</style> <style>
+  .lrn-anim-detail {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    background: var(--global-code-bg-color, rgba(128, 128, 128, 0.08));
+    font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style> <style>
+  .lrn-plot { margin: 1.6rem 0; }
+  .lrn-plot-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.8rem 0.9rem 0.6rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-plot-title { font-weight: 600; font-size: 0.92rem; }
+  .lrn-plot-subtitle { font-size: 0.78rem; opacity: 0.7; margin-bottom: 0.5rem; }
+  .lrn-plot-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.78rem; margin: 0.2rem 0 0.5rem; }
+  .lrn-plot-legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .lrn-plot-legend-key { display: inline-block; width: 14px; height: 2px; border-radius: 1px; }
+  .lrn-plot-canvas-wrap { position: relative; }
+  .lrn-plot-canvas { display: block; width: 100%; }
+  .lrn-plot-tip {
+    position: absolute; pointer-events: none; z-index: 2;
+    min-width: 90px; max-width: 240px;
+    padding: 0.4rem 0.55rem; border-radius: 6px;
+    background: var(--global-bg-color, #fff); color: var(--global-text-color);
+    border: 1px solid var(--global-divider-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    font-size: 0.75rem; line-height: 1.45;
+  }
+  .lrn-plot-tip-row { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .lrn-plot-tip-key { display: inline-block; width: 12px; height: 2px; border-radius: 1px; flex: none; }
+  .lrn-plot-tip-label { opacity: 0.7; white-space: normal; }
+  .lrn-plot-table { margin-top: 0.4rem; font-size: 0.78rem; }
+  .lrn-plot-table summary { cursor: pointer; opacity: 0.75; }
+  .lrn-plot-table table { margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
+</style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/signal-processing/">Signal processing from scratch</a> <span class="sep">›</span> <span>Spectral analysis in practice</span> </nav> <header class="post-header"> <h1 class="post-title">Spectral analysis in practice</h1> <p class="post-description">Welch's method for stable spectra, spectrograms for changing ones, and what a trend does to a spectrum — on an earthquake record and twenty years of search interest.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Explain why averaging windowed FFTs gives a cleaner power spectrum</li> <li>Choose a window length for a spectrogram, knowing the time–frequency trade-off</li> <li>Build a correct frequency axis and remove trends before looking for rhythms</li> </ul> </div> <p>The FFT of a whole long recording is noisy: every bin is estimated from a single look at the data. For noisy, stationary signals — EEG, vibration, network traffic — <strong>Welch’s method</strong> cuts the recording into overlapping windows, tapers each with a window, takes its power spectrum, and averages. <code class="language-plaintext highlighter-rouge">welch_method.m</code> writes it out before calling <code class="language-plaintext highlighter-rouge">pwelch</code>:</p> <div class="language-matlab highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">winlen</span> <span class="o">=</span> <span class="mi">1</span><span class="o">*</span><span class="n">srate</span><span class="p">;</span>                                  <span class="c1">% 1-second windows</span>
+<span class="n">nOverlap</span> <span class="o">=</span> <span class="nb">round</span><span class="p">(</span><span class="n">winlen</span><span class="p">/</span><span class="mi">2</span><span class="p">);</span>                        <span class="c1">% hop by half a window</span>
+<span class="n">winonsets</span> <span class="o">=</span> <span class="mi">1</span><span class="p">:</span><span class="n">nOverlap</span><span class="p">:</span><span class="nb">length</span><span class="p">(</span><span class="n">eegdata</span><span class="p">)</span><span class="o">-</span><span class="n">winlen</span><span class="p">;</span>
+<span class="n">hannw</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">-</span> <span class="nb">cos</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="nb">pi</span><span class="o">*</span><span class="nb">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="n">winlen</span><span class="p">))</span><span class="o">.</span><span class="p">/</span><span class="mi">2</span><span class="p">;</span>  <span class="c1">% Hann taper</span>
+<span class="k">for</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span><span class="p">:</span><span class="nb">length</span><span class="p">(</span><span class="n">winonsets</span><span class="p">)</span>
+    <span class="n">window</span> <span class="o">=</span> <span class="n">eegdata</span><span class="p">(</span><span class="n">winonsets</span><span class="p">(</span><span class="n">i</span><span class="p">):</span><span class="n">winonsets</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="o">+</span><span class="n">winlen</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">.*</span> <span class="n">hannw</span><span class="p">;</span>
+    <span class="n">tempdata</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">fft</span><span class="p">(</span><span class="n">window</span><span class="p">)/</span><span class="n">winlen</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="p">;</span>
+    <span class="n">eegPow</span> <span class="o">=</span> <span class="n">eegPow</span> <span class="o">+</span> <span class="n">tempdata</span><span class="p">(</span><span class="mi">1</span><span class="p">:</span><span class="nb">length</span><span class="p">(</span><span class="n">hzw</span><span class="p">));</span>
+<span class="k">end</span>
+<span class="n">eegpoW</span> <span class="o">=</span> <span class="n">eegPow</span> <span class="p">/</span> <span class="nb">length</span><span class="p">(</span><span class="n">winonsets</span><span class="p">);</span>
+</code></pre></div></div> <p>Averaging \(K\) windows cuts the variance of each bin by about a factor of \(K\); the price is frequency resolution, which drops to \(1/T_{\text{window}}\) — 1 Hz here. The Hann taper is the window of lesson 7 again, there to stop each segment’s abrupt ends from leaking power across the spectrum. (The EEG file the script loads is not in the repository; the same steps run unchanged on any signal.)</p> <h2 id="spectrograms-spectra-that-change">Spectrograms: spectra that change</h2> <p>When the frequency content changes over time, compute a spectrum per window and stack them side by side: a <strong>spectrogram</strong>. <code class="language-plaintext highlighter-rouge">spectrogramm.m</code> does it for a bird call; here is the same treatment, plus Welch’s method, for the earthquake recording <code class="language-plaintext highlighter-rouge">Solomon_Time_History.txt</code> that ships with the repository (50 samples per second, about 2.6 hours):</p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/learning/signal-processing/earthquake-welch-spectrogram-480.webp 480w,/assets/img/learning/signal-processing/earthquake-welch-spectrogram-800.webp 800w,/assets/img/learning/signal-processing/earthquake-welch-spectrogram-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/learning/signal-processing/earthquake-welch-spectrogram.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" alt="Left: a Welch power spectrum on a log scale, peaking near 0.06 hertz. Right: a spectrogram from 0 to 0.3 hertz over about 2.6 hours, with energy concentrated in a band near 0.06 hertz that strengthens about an hour after time zero." loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> <figcaption class="caption">Almost all of this record's power — 99.99% — lies below 0.2 Hz, with a peak near 0.06 Hz (periods of about 16 seconds). The spectrogram shows when: power in the 0.05–0.08 Hz band rises about a hundredfold between half an hour and an hour after time zero, peaks near one hour, and fades by two.</figcaption> </figure> <p>The window length sets the trade-off. Five-minute windows resolve \(1/300 \approx 0.003\) Hz, enough to see the 0.06 Hz band, but blur anything faster than five minutes in time; short windows do the opposite. Lesson 13 shows how wavelets pick a different trade-off at every frequency.</p> <h2 id="rhythms-in-a-trend-twenty-years-of-searches">Rhythms in a trend: twenty years of searches</h2> <p><code class="language-plaintext highlighter-rouge">google_data.m</code> looks for rhythms in the monthly Google Trends interest in “deep learning”, 2004–2023 (233 months, <code class="language-plaintext highlighter-rouge">multiTimeline.csv</code>):</p> <div class="language-matlab highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">data1</span> <span class="o">=</span> <span class="n">data1</span> <span class="o">-</span> <span class="nb">mean</span><span class="p">(</span><span class="n">data1</span><span class="p">);</span>
+<span class="n">dataPow</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="nb">fft</span><span class="p">(</span><span class="n">data1</span><span class="p">)/</span><span class="n">n</span><span class="p">)</span><span class="o">.^</span><span class="mi">2</span><span class="p">;</span>
+<span class="n">hz</span> <span class="o">=</span> <span class="nb">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">233</span><span class="p">,</span><span class="n">n</span><span class="p">);</span>
+</code></pre></div></div> <p>Two problems hide here. The frequency axis is the bin index — 0 to 233 “cycles per 233 months” — so with <code class="language-plaintext highlighter-rouge">xlim([0,6])</code> the plot shows only rhythms slower than one cycle every 39 months; a yearly rhythm would sit at bin 19, off the plot. A correct axis in cycles per year is <code class="language-plaintext highlighter-rouge">(0:n-1)*12/n</code>. And subtracting the mean removes only the constant: the series is dominated by its rise from zero to 100, and that trend puts its energy into the lowest bins, which top the spectrum whether the data has a rhythm or not. Removing a 13-month moving average first and then taking a Hann-windowed spectrum, the strongest remaining peaks sit near <strong>1 and 2 cycles per year</strong> — a modest yearly pattern, with interest highest in March–April and lowest in August.</p> <div class="lrn-box try"> <p><strong>Try it yourself.</strong> Load <code class="language-plaintext highlighter-rouge">multiTimeline.csv</code> with <code class="language-plaintext highlighter-rouge">np.loadtxt(..., delimiter=',', skiprows=3, usecols=1)</code>. Plot its spectrum against <code class="language-plaintext highlighter-rouge">np.arange(n)*12/n</code> three ways: mean removed, linearly detrended with <code class="language-plaintext highlighter-rouge">scipy.signal.detrend</code>, and with a 13-month moving average removed. Which one shows the yearly peak?</p> </div> <p class="lrn-src"> <a href="https://github.com/prajolshrestha/Signal-Processing-problems/blob/main/Advanced_Signal_processing/Spectral_and_rythmicity_analysis/welch_method.m" target="_blank" rel="external nofollow noopener">View source on GitHub →</a> </p> </article> <nav class="lrn-nav"> <a class="prev" href="/learning/signal-processing/11-resampling/"><span class="dir">← Previous</span>Resampling and interpolation</a> <a class="next" href="/learning/signal-processing/13-wavelets/"><span class="dir">Next →</span>Wavelets and time-frequency analysis</a> </nav> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Research and side projects, with the methods and results behind each.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-learning",
+          title: "learning",
+          description: "Notes from teaching myself systems programming, GPU computing and the maths underneath — each course built from scratch, with runnable code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/learning/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "post-robotics",
+        
+          title: "Robotics",
+        
+        description: "Kinematics, dynamics, and control of robot manipulators, from Denavit-Hartenberg to Euler-Lagrange.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/robotics/";
+          
+        },
+      },{id: "post-philosophy-of-logic",
+        
+          title: "Philosophy of Logic",
+        
+        description: "Formal and informal logic, classical versus non-classical systems, and the nature of logical truth.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/philosophy-of-logic/";
+          
+        },
+      },{id: "post-philosophy-of-life",
+        
+          title: "Philosophy of Life",
+        
+        description: "Nihilism, absurdism, existentialism, and Stoicism as answers to how to live.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/philosophy-of-life/";
+          
+        },
+      },{id: "post-philosophy-of-ethics",
+        
+          title: "Philosophy of Ethics",
+        
+        description: "Meta, normative, and applied ethics - consequentialism, deontology, and virtue ethics.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/philosophy-of-ethics/";
+          
+        },
+      },{id: "post-types-of-reasoning",
+        
+          title: "Types of Reasoning",
+        
+        description: "Eight kinds of reasoning, from deductive to pragmatic, each with an example and an intuition.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/types-of-reasoning/";
+          
+        },
+      },{id: "post-visualization-the-art-of-perceiving",
+        
+          title: "Visualization: The Art of Perceiving",
+        
+        description: "An index of the visualization track: scientific visualization and geometry &amp; simulation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/visualization-overview/";
+          
+        },
+      },{id: "post-prerequisites",
+        
+          title: "Prerequisites",
+        
+        description: "The mathematics, programming, and systems background the rest of these notes assume.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/prerequisites/";
+          
+        },
+      },{id: "post-multimodal-signal-processing",
+        
+          title: "Multimodal Signal Processing",
+        
+        description: "Signals, vision, multi-sensor fusion, audio, and language - the modalities a perceiving system combines.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/multimodal_signal_processing/";
+          
+        },
+      },{id: "post-artificial-intelligence",
+        
+          title: "Artificial Intelligence",
+        
+        description: "An index of the intelligent autonomous systems track: machine learning, cognitive neuroscience, and deep learning.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/ai/";
+          
+        },
+      },{id: "post-psychology",
+        
+          title: "Psychology",
+        
+        description: "The scope and methods of psychology, and six theoretical traditions from structuralism to behaviourism.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/psychology/";
+          
+        },
+      },{id: "post-books",
+        
+          title: "Books",
+        
+        description: "Takeaways from books on thinking, focus, confidence, and living with uncertainty.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/books/";
+          
+        },
+      },{id: "post-transformations-in-signal-processing",
+        
+          title: "Transformations in Signal Processing",
+        
+        description: "Laplace, Fourier, STFT, z-transform, and DFT - what each transform is for.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/transformation_in_signal_processing/";
+          
+        },
+      },{id: "post-communication-systems",
+        
+          title: "Communication Systems",
+        
+        description: "SSH keys in practice - generating them, configuring hosts, and debugging connections.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/communication_system/";
+          
+        },
+      },{id: "post-computer-vision",
+        
+          title: "Computer Vision",
+        
+        description: "Imaging and camera models, feature detection, and single- and multi-view 3D reconstruction.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/computer_vision/";
+          
+        },
+      },{id: "post-audio-processing",
+        
+          title: "Audio Processing",
+        
+        description: "Speech production and hearing, source coding, speech recognition, synthesis, and signal enhancement.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/audio/";
+          
+        },
+      },{id: "post-image-amp-video-processing",
+        
+          title: "Image &amp; Video Processing",
+        
+        description: "The compression pipeline and the low-level operations behind image and video processing.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/image_and_video_processing/";
+          
+        },
+      },{id: "post-scientific-visualization",
+        
+          title: "Scientific Visualization",
+        
+        description: "Volume, flow, tensor, and uncertainty visualization - from marching cubes to feature-based flow analysis.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/visualization/";
+          
+        },
+      },{id: "post-geometry-amp-simulation",
+        
+          title: "Geometry &amp; Simulation",
+        
+        description: "Geometric modeling with Bezier, B-spline and NURBS surfaces, mesh processing, and physically-based simulation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/geometry_and_simulation/";
+          
+        },
+      },{id: "post-memory-systems",
+        
+          title: "Memory Systems",
+        
+        description: "Registers, stack, heap, static storage, program memory, and memory-mapped I/O.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/memory_system/";
+          
+        },
+      },{id: "post-productivity-amp-growth",
+        
+          title: "Productivity &amp; Growth",
+        
+        description: "Notes on decision-making, how to learn, kinds of attention, creativity, and handling stress.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/productivity/";
+          
+        },
+      },{id: "post-operating-systems",
+        
+          title: "Operating Systems",
+        
+        description: "Comparing Linux and Windows, and where WSL sits between them.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/operating-system/";
+          
+        },
+      },{id: "post-machine-learning",
+        
+          title: "Machine Learning",
+        
+        description: "A taxonomy of classical machine learning: regression, classification, clustering, dimensionality reduction, and boosting.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/machine-learning/";
+          
+        },
+      },{id: "post-computing-systems",
+        
+          title: "Computing Systems",
+        
+        description: "CPUs, GPUs, GPGPU, supercomputers, and hyper-dimensional computing.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/computing-system/";
+          
+        },
+      },{id: "post-cognitive-neuroscience",
+        
+          title: "Cognitive Neuroscience",
+        
+        description: "Brain structure, sensory systems, and memory mapped onto their machine learning analogues - and where consciousness fits.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/cognitive-neuroscience/";
+          
+        },
+      },{id: "post-how-to-install-rust-in-wsl",
+        
+          title: "How to Install Rust in WSL",
+        
+        description: "Installing the Rust toolchain inside WSL with rustup.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/install-rust-in-wsl/";
+          
+        },
+      },{id: "post-connect-github-with-wsl",
+        
+          title: "Connect GitHub with WSL",
+        
+        description: "Generating an SSH key inside WSL and connecting it to GitHub.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/connect_github_with_wsl/";
+          
+        },
+      },{id: "post-programming",
+        
+          title: "Programming",
+        
+        description: "My programming journey across MATLAB, Python, C++, Rust, and assembly, with the projects and tooling behind each.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Programming/";
+          
+        },
+      },{id: "post-philosophy",
+        
+          title: "Philosophy",
+        
+        description: "The four major branches of philosophy - epistemology, metaphysics, logic, and ethics - and where the others attach.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Philosophy/";
+          
+        },
+      },{id: "post-mathematics",
+        
+          title: "Mathematics",
+        
+        description: "A map of the mathematics behind machine learning, from linear algebra to algebraic topology, with Python tools and course links.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Mathematics/";
+          
+        },
+      },{id: "post-deep-learning",
+        
+          title: "Deep Learning",
+        
+        description: "Prerequisites, the main steps of a deep learning project, and a map of learning paradigms from supervised to meta-learning.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Deep-Learning/";
+          
+        },
+      },{id: "post-windows-subsystem-for-linux-wsl",
+        
+          title: "Windows Subsystem for Linux (WSL)",
+        
+        description: "Installing WSL and Ubuntu on Windows, choosing a distribution, and wiring up VS Code.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/wsl2-tutorial/";
+          
+        },
+      },{id: "learning-assembly-from-scratch",
+          title: 'Assembly from scratch',
+          description: "x86 32-bit assembly on Linux, one instruction at a time — registers, system calls, jumps and flags, memory, the stack, functions, and calling C.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/";
+            },},{id: "learning-registers-and-the-exit-system-call",
+          title: 'Registers and the exit system call',
+          description: "Four instructions, no libraries — a program that asks the kernel to exit with a status of its choosing.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/01-registers-and-exit/";
+            },},{id: "learning-hello-world-and-the-data-section",
+          title: 'Hello, world and the data section',
+          description: "Bytes in the data section, a write system call, and the assembler computing a string&#39;s length for you.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/02-hello-world/";
+            },},{id: "learning-jumps-flags-and-loops",
+          title: 'Jumps, flags and loops',
+          description: "There is no if and no while — only a comparison that sets flags, and a jump that reads them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/03-jumps-and-flags/";
+            },},{id: "learning-memory-and-the-stack",
+          title: 'Memory and the stack',
+          description: "Writing single bytes into the data section, then making room on the stack by moving esp.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/04-memory-and-the-stack/";
+            },},{id: "learning-functions-with-call-and-ret",
+          title: 'Functions with call and ret',
+          description: "A function call is a push and a jump; a return is a pop and a jump. Building one by hand shows exactly that.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/05-call-and-ret/";
+            },},{id: "learning-arguments-and-return-values",
+          title: 'Arguments and return values',
+          description: "Passing a value on the stack, finding it at [ebp + 8], and returning in eax — the cdecl calling convention.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/06-arguments-and-return-values/";
+            },},{id: "learning-calling-c-and-being-called-from-c",
+          title: 'Calling C, and being called from C',
+          description: "printf from assembly, an assembly function from C, and what GCC&#39;s own call site reveals about the calling convention.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/07-calling-c/";
+            },},{id: "learning-bash-scripting-from-scratch",
+          title: 'Bash scripting from scratch',
+          description: "Scripts that read input, branch, loop, fail loudly and drive other programs — with the quoting and redirection rules that trip everyone up.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/";
+            },},{id: "learning-input-output-and-redirection",
+          title: 'Input, output and redirection',
+          description: "echo, read and command substitution — then the three file descriptors every program has, and how &gt; , 2&gt;&amp;1 and | rewire them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/01-input-output-and-redirection/";
+            },},{id: "learning-conditions-test-and-case",
+          title: 'Conditions, test and case',
+          description: "if runs a command and branches on its exit status — which is why an empty answer is reported as zero.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/02-conditions/";
+            },},{id: "learning-loops",
+          title: 'Loops',
+          description: "for over a list, while with arithmetic, and why {1..$n} does not do what it looks like.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/03-loops/";
+            },},{id: "learning-exit-statuses-and-debugging",
+          title: 'Exit statuses and debugging',
+          description: "Tracing scripts with set -x, reading $? at the right moment, and making scripts stop at the first error.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/04-debugging/";
+            },},{id: "learning-driving-a-python-program-from-bash",
+          title: 'Driving a Python program from Bash',
+          description: "A launcher script that sets up and runs a Bézier curve fit — and how to make it work on any machine.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/05-driving-python/";
+            },},{id: "learning-c-from-scratch",
+          title: 'C from scratch',
+          description: "Bytes, addresses, pointers and the heap — then recursion, function pointers and threads, each with the bug a real compiler or a real crash would teach.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/";
+            },},{id: "learning-variables-addresses-and-bytes",
+          title: 'Variables, addresses and bytes',
+          description: "A variable is a few bytes at an address. A string is bytes ending in zero. malloc hands you bytes that are yours until you free them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/01-variables-and-memory/";
+            },},{id: "learning-pointers-and-structs",
+          title: 'Pointers and structs',
+          description: "C passes everything by value. To let a function change your data, you pass the value of its address.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/02-pointers-and-structs/";
+            },},{id: "learning-the-heap-malloc-calloc-and-free",
+          title: 'The heap - malloc, calloc and free',
+          description: "Asking for memory at run time, what it contains when you get it, and the checks that keep heap code from crashing.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/03-malloc-and-calloc/";
+            },},{id: "learning-recursion-and-the-call-stack",
+          title: 'Recursion and the call stack',
+          description: "Every call gets its own stack frame. Watch factorial build a tower of them, then find the two inputs that break it.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/04-recursion/";
+            },},{id: "learning-function-pointers-and-numerical-integration",
+          title: 'Function pointers and numerical integration',
+          description: "Passing a function to a function, the trapezoidal rule it powers, and how a hand-typed π quietly caps the accuracy.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/05-function-pointers-and-integration/";
+            },},{id: "learning-threads-with-pthreads",
+          title: 'Threads with pthreads',
+          description: "Splitting a matrix multiply across CPU threads — why one thread per element crashes, and how a handful of threads with a block of rows each gets a real speedup.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/06-threads/";
+            },},{id: "learning-convex-optimization-from-scratch",
+          title: 'Convex optimization from scratch',
+          description: "Why convex problems are the ones we can actually solve, how to recognise them, and how they become a controller that drives a car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/";
+            },},{id: "learning-the-big-picture",
+          title: 'The big picture',
+          description: "Why one kind of landscape is easy to search and every other kind is a gamble.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/01-the-big-picture/";
+            },},{id: "learning-gradient-descent",
+          title: 'Gradient descent',
+          description: "Walking downhill one step at a time — and the one number that decides whether you arrive, oscillate or fly off.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/02-gradient-descent/";
+            },},{id: "learning-affine-and-convex-sets",
+          title: 'Affine and convex sets',
+          description: "Mixing recipes in proportions that add up to 100% — and why forbidding negative amounts changes everything.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/03-affine-and-convex-sets/";
+            },},{id: "learning-convex-cones",
+          title: 'Convex cones',
+          description: "Drop the &quot;add up to one&quot; rule and keep &quot;never negative&quot; — the shape behind colour mixing and most of optimization.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/04-convex-cones/";
+            },},{id: "learning-least-squares-as-a-quadratic-program",
+          title: 'Least squares as a quadratic program',
+          description: "The same least-squares problem as in linear algebra — until you add realistic constraints and it becomes a QP.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/05-least-squares-as-a-qp/";
+            },},{id: "learning-second-order-cones",
+          title: 'Second-order cones',
+          description: "The ice-cream cone behind every &quot;stay within this distance&quot; constraint, from robot steps to safety margins.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/06-second-order-cones/";
+            },},{id: "learning-semidefinite-programming",
+          title: 'Semidefinite programming',
+          description: "Optimising over matrices that must stay positive semidefinite — with a 2×2 case you can see completely.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/07-semidefinite-programming/";
+            },},{id: "learning-duality",
+          title: 'Duality',
+          description: "Every minimisation problem casts a shadow — a maximisation that bounds it from below, and for convex problems meets it exactly.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/08-duality/";
+            },},{id: "learning-model-predictive-control",
+          title: 'Model predictive control',
+          description: "A controller that solves a fresh optimization problem every tenth of a second — running live, below, on the repo&#39;s car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/09-model-predictive-control/";
+            },},{id: "learning-stochastic-mpc",
+          title: 'Stochastic MPC',
+          description: "Planning against sampled futures — and a precise answer to when the uncertainty actually changes the decision.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/10-stochastic-mpc/";
+            },},{id: "learning-beyond-convexity-automatic-differentiation",
+          title: 'Beyond convexity: automatic differentiation',
+          description: "Getting exact derivatives of any function you can write in code — the tool that lets gradient descent work on problems with no formula.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/11-beyond-convexity-autograd/";
+            },},{id: "learning-c-from-scratch",
+          title: 'C++ from scratch',
+          description: "From the first main() to move semantics, virtual dispatch, threads and the build toolchain — ending with a snake game you can play right here.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/";
+            },},{id: "learning-first-programs",
+          title: 'First programs',
+          description: "main, printing, variables and auto, conditions, std::array and the three kinds of loop.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/01-first-programs/";
+            },},{id: "learning-functions-overloading-and-templates",
+          title: 'Functions, overloading and templates',
+          description: "One name, many types — first by writing each version by hand, then by letting the compiler write them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/02-functions-and-templates/";
+            },},{id: "learning-iterators-algorithms-and-the-standard-library",
+          title: 'Iterators, algorithms and the standard library',
+          description: "Positions instead of indices, half-open ranges, sorting, spans, random numbers and reading files.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/03-iterators-and-algorithms/";
+            },},{id: "learning-std-vector-and-how-it-grows",
+          title: 'std::vector and how it grows',
+          description: "Size versus capacity, the doubling strategy, and why push_back is fast on average but occasionally slow.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/04-vectors/";
+            },},{id: "learning-references-and-pointers",
+          title: 'References and pointers',
+          description: "A copy is a new object, a reference is a new name, and a pointer is a new object that holds an address.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/05-references-and-pointers/";
+            },},{id: "learning-the-heap-and-smart-pointers",
+          title: 'The heap and smart pointers',
+          description: "new and delete by hand, then unique_ptr and shared_ptr, which make ownership part of the type.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/06-heap-and-smart-pointers/";
+            },},{id: "learning-classes-constructors-and-destructors",
+          title: 'Classes, constructors and destructors',
+          description: "Bundling data with behaviour, controlling how objects are created, copied and destroyed, and letting the compiler write comparisons.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/07-classes/";
+            },},{id: "learning-move-semantics-and-emplace-back",
+          title: 'Move semantics and emplace_back',
+          description: "Stealing a temporary&#39;s resources instead of copying them — and the one keyword that decides whether std::vector will let you.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/08-move-semantics/";
+            },},{id: "learning-inheritance-and-polymorphism",
+          title: 'Inheritance and polymorphism',
+          description: "Reusing a base class, then calling the right override through a base reference — what virtual really costs, and the diamond problem.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/09-inheritance-and-polymorphism/";
+            },},{id: "learning-class-templates-lambdas-constexpr-and-concepts",
+          title: 'Class templates, lambdas, constexpr and concepts',
+          description: "Generic containers, functions as objects, work done at compile time, and templates that state their requirements.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/10-generic-and-functional/";
+            },},{id: "learning-threads-mutexes-and-atomics",
+          title: 'Threads, mutexes and atomics',
+          description: "Running work in parallel, and the data race that silently loses updates when two threads share a counter.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/11-concurrency/";
+            },},{id: "learning-the-compiler-linker-make-and-cmake",
+          title: 'The compiler, linker, make and CMake',
+          description: "What g++ actually does to a source file, how headers and libraries fit together, and what optimisation levels can and cannot do.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/12-build-tools/";
+            },},{id: "learning-finding-memory-bugs",
+          title: 'Finding memory bugs',
+          description: "Off-by-one reads, leaks, double frees, use-after-free and heap overruns — and which tool catches which.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/13-debugging/";
+            },},{id: "learning-project-a-snake-game-with-sfml",
+          title: 'Project: a snake game with SFML',
+          description: "A complete game built from the course&#39;s pieces — a state stack of unique_ptrs, virtual functions, a fixed-timestep loop and a snake that recycles its tail. Playable below.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/14-snake-game/";
+            },},{id: "learning-cuda-from-scratch",
+          title: 'CUDA from scratch',
+          description: "Five classic GPU kernels — vector addition, matrix multiplication, reduction, convolution and histogram — each written naively first, then optimised step by step.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/";
+            },},{id: "learning-vector-addition",
+          title: 'Vector addition',
+          description: "The &quot;hello world&quot; of CUDA — and a tour of four different ways to get data onto the GPU.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/01-vector-addition/";
+            },},{id: "learning-matrix-multiplication",
+          title: 'Matrix multiplication',
+          description: "Going 2D, then using shared memory as a hand-managed cache to cut global memory traffic.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/02-matrix-multiplication/";
+            },},{id: "learning-sum-reduction",
+          title: 'Sum reduction',
+          description: "Turning a whole array into one number — and four rounds of fixing the ways that goes wrong.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/03-sum-reduction/";
+            },},{id: "learning-convolution",
+          title: 'Convolution',
+          description: "Sliding a mask over an array, and meeting constant memory — the read-only cache built for exactly this.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/04-convolution/";
+            },},{id: "learning-histogram",
+          title: 'Histogram',
+          description: "What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/05-histogram/";
+            },},{id: "learning-data-structures-amp-design-patterns",
+          title: 'Data structures &amp;amp; design patterns',
+          description: "Indexing and the cost of loops, a linked list built pointer by pointer, and two creational patterns — singleton and factory — in C++ and Python.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/";
+            },},{id: "learning-indexing-and-the-triple-loop",
+          title: 'Indexing and the triple loop',
+          description: "A matrix is a flat strip of numbers. Multiplying two by hand in Python shows how indices map to memory — and what n³ loop iterations cost.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/01-indexing-and-loops/";
+            },},{id: "learning-a-singly-linked-list",
+          title: 'A singly linked list',
+          description: "Nodes scattered across the heap, held together by one pointer each. Insert, delete and reverse are all a matter of rewiring.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/02-singly-linked-list/";
+            },},{id: "learning-the-singleton-pattern",
+          title: 'The singleton pattern',
+          description: "One instance, created on first use — in C++ and Python, including the race that lets two instances slip through and the one-line fix.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/03-singleton/";
+            },},{id: "learning-the-factory-pattern",
+          title: 'The factory pattern',
+          description: "Let one function decide which class to build. Plus what AddressSanitizer and two warning flags find in the repository&#39;s version, and a fix.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/04-factory/";
+            },},{id: "learning-deep-learning-from-scratch",
+          title: 'Deep learning from scratch',
+          description: "Tensors, layers and the architectures built from them — from ResNets and U-Nets to a framework written in NumPy, transformers, diffusion and a vision-language model.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/";
+            },},{id: "learning-tensors-shapes-and-views",
+          title: 'Tensors, shapes and views',
+          description: "A tensor is a strip of numbers plus a shape. Reshaping re-reads the strip; transposing changes the walk.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/01-tensors/";
+            },},{id: "learning-linear-layers-and-mlps",
+          title: 'Linear layers and MLPs',
+          description: "Why stacking linear layers buys nothing, and how one ReLU between them changes everything.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/02-linear-layers-and-mlps/";
+            },},{id: "learning-convolution-layers",
+          title: 'Convolution layers',
+          description: "A small kernel slides over the image. Kernel size, stride, padding and dilation decide how big the output is and how far each pixel sees.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/03-convolution/";
+            },},{id: "learning-embeddings-and-patch-embeddings",
+          title: 'Embeddings and patch embeddings',
+          description: "Turning words into vectors by looking up a row, and images into tokens by cutting them into patches.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/04-embeddings/";
+            },},{id: "learning-normalisation-layers",
+          title: 'Normalisation layers',
+          description: "BatchNorm, LayerNorm, InstanceNorm, GroupNorm and RMSNorm all compute the same thing — they differ only in which numbers they average.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/05-normalization/";
+            },},{id: "learning-residual-networks",
+          title: 'Residual networks',
+          description: "The skip connection that lets networks grow to a hundred layers — and a careful audit of the ResNet-18, -50 and -110 scripts.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/06-residual-networks/";
+            },},{id: "learning-u-net",
+          title: 'U-Net',
+          description: "An encoder that sees what, a decoder that recovers where, and skip connections that carry the detail across — plus a decoder bug to find and fix.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/07-u-net/";
+            },},{id: "learning-pytorch-in-c-with-libtorch",
+          title: 'PyTorch in C++ with LibTorch',
+          description: "The same training loop in C++ on the GPU, and why its loss falls in a perfectly straight line.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/08-libtorch/";
+            },},{id: "learning-numpy-patterns-and-a-batch-generator",
+          title: 'NumPy patterns and a batch generator',
+          description: "Drawing images without a single loop, and feeding a network one shuffled, augmented batch at a time.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/09-numpy-patterns-and-batches/";
+            },},{id: "learning-a-neural-network-in-pure-numpy",
+          title: 'A neural network in pure NumPy',
+          description: "Every layer is a forward and a backward method. Write four of them and backpropagation falls out.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/10-a-network-in-numpy/";
+            },},{id: "learning-convolution-pooling-and-optimizers-in-numpy",
+          title: 'Convolution, pooling and optimizers in NumPy',
+          description: "The backward passes of convolution and max pooling, sensible weight initialisation, and SGD with momentum and Adam.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/11-convolution-and-pooling-in-numpy/";
+            },},{id: "learning-recurrent-networks-in-numpy",
+          title: 'Recurrent networks in NumPy',
+          description: "A hidden state carried through time, backpropagation through time, and why long sequences make gradients vanish.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/12-recurrent-networks/";
+            },},{id: "learning-training-a-classifier-in-pytorch",
+          title: 'Training a classifier in PyTorch',
+          description: "Cracks in solar cells — a ResNet, a data pipeline, a trainer with validation and checkpoints, and what the loss curves say.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/13-training-a-classifier/";
+            },},{id: "learning-regression-l1-loss-and-adam",
+          title: 'Regression, L1 loss and Adam',
+          description: "Fitting a straight line in PyTorch, and why the parameters never quite settle.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/14-regression-and-adam/";
+            },},{id: "learning-attention-and-the-transformer",
+          title: 'Attention and the transformer',
+          description: "Translation from English to Italian with a transformer built from its parts — attention, masks, positional encodings and pre-norm residual blocks.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/15-attention-and-the-transformer/";
+            },},{id: "learning-diffusion-models",
+          title: 'Diffusion models',
+          description: "Stable Diffusion&#39;s parts rebuilt — CLIP, a VAE, a UNet with attention, and the DDPM sampler that turns noise into an image.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/16-diffusion/";
+            },},{id: "learning-a-vision-language-model-paligemma",
+          title: 'A vision-language model — PaliGemma',
+          description: "Images become tokens, tokens join the prompt, and a decoder-only language model answers — with rotary positions, RMSNorm and a KV cache.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/17-paligemma/";
+            },},{id: "learning-geometry-from-scratch",
+          title: 'Geometry from scratch',
+          description: "Points, lines and polygons with Shapely — what each object stores, how its area, length and centroid are computed, and how to ask whether two shapes touch.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/";
+            },},{id: "learning-points-and-lines",
+          title: 'Points and lines',
+          description: "Shapely&#39;s Point and LineString, what distance means in a flat plane, and why a line&#39;s centroid is not the average of its vertices.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/01-points-and-lines/";
+            },},{id: "learning-polygons-and-holes",
+          title: 'Polygons and holes',
+          description: "How Shapely stores a polygon, how its area is computed with the shoelace formula, and what a hole does to area and centroid.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/02-polygons/";
+            },},{id: "learning-collections-convex-hulls-and-validity",
+          title: 'Collections, convex hulls and validity',
+          description: "MultiPoint, MultiLineString and MultiPolygon; computing a convex hull; and why the notebook&#39;s MultiPolygon is invalid.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/03-collections-and-validity/";
+            },},{id: "learning-spatial-predicates",
+          title: 'Spatial predicates',
+          description: "Asking whether two shapes intersect, touch, overlap or contain each other — and the DE-9IM matrix that answers all of these at once.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/04-spatial-predicates/";
+            },},{id: "learning-linear-algebra-from-scratch",
+          title: 'Linear algebra from scratch',
+          description: "Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/";
+            },},{id: "learning-matrices-as-transformations",
+          title: 'Matrices as transformations',
+          description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
+            },},{id: "learning-vectors-and-the-dot-product",
+          title: 'Vectors and the dot product',
+          description: "A vector is an arrow and a list of numbers at the same time. The dot product is where those two views meet.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/02-vectors-and-the-dot-product/";
+            },},{id: "learning-matrix-multiplication",
+          title: 'Matrix multiplication',
+          description: "Multiplying matrices is doing one transformation after another — which is why the order matters.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/03-matrix-multiplication/";
+            },},{id: "learning-rank-and-the-four-subspaces",
+          title: 'Rank and the four subspaces',
+          description: "Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/04-rank-and-matrix-spaces/";
+            },},{id: "learning-systems-of-equations-and-row-reduction",
+          title: 'Systems of equations and row reduction',
+          description: "Solving equations by row operations — and why those operations can never move the solution.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/05-systems-of-equations/";
+            },},{id: "learning-determinant-and-inverse",
+          title: 'Determinant and inverse',
+          description: "The determinant says whether a transformation can be undone. The inverse is the undo.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/06-determinant-and-inverse/";
+            },},{id: "learning-projection-and-orthogonality",
+          title: 'Projection and orthogonality',
+          description: "Finding the closest point on a line or subspace — the single idea behind least squares.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/07-projection/";
+            },},{id: "learning-least-squares",
+          title: 'Least squares',
+          description: "Fitting a model to data that no model fits exactly — which turns out to be projection in disguise.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/08-least-squares/";
+            },},{id: "learning-eigendecomposition",
+          title: 'Eigendecomposition',
+          description: "Finding the directions a matrix only stretches, and using them to make powers of a matrix easy.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/09-eigendecomposition/";
+            },},{id: "learning-singular-value-decomposition",
+          title: 'Singular value decomposition',
+          description: "Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/10-svd/";
+            },},{id: "learning-quadratic-forms-and-definiteness",
+          title: 'Quadratic forms and definiteness',
+          description: "The surface xᵀAx — bowl, saddle or trough — and how the eigenvalues decide which.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/11-quadratic-forms/";
+            },},{id: "learning-parallel-c-from-scratch",
+          title: 'Parallel C++ from scratch',
+          description: "Splitting a loop across CPU threads with oneTBB, and why the way the work is divided matters as much as the number of threads.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/parallel-cpp/";
+            },},{id: "learning-parallel-for-and-partitioners",
+          title: 'parallel_for and partitioners',
+          description: "Turning a loop into parallel work with oneTBB, and what a partitioner decides on your behalf.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/parallel-cpp/01-parallel-for-and-partitioners/";
+            },},{id: "learning-uneven-jobs-and-work-stealing",
+          title: 'Uneven jobs and work stealing',
+          description: "When job lengths vary, a fixed split leaves threads idle. Work stealing fixes it — and the measurements match the arithmetic.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/parallel-cpp/02-uneven-jobs-and-work-stealing/";
+            },},{id: "learning-python-from-scratch",
+          title: 'Python from scratch',
+          description: "From data types and iterators to decorators, metaclasses and asyncio — then NumPy, Bézier curves and the GPU.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/";
+            },},{id: "learning-data-types-and-operators",
+          title: 'Data types and operators',
+          description: "Six built-in types, which of them can change, and the difference between equal and identical.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/01-data-types-and-operators/";
+            },},{id: "learning-iterables-iterators-and-generators",
+          title: 'Iterables, iterators and generators',
+          description: "What a for loop actually calls, and why the repository&#39;s MyRange can only be used once.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/02-iterables-and-iterators/";
+            },},{id: "learning-dunder-methods-and-operator-overloading",
+          title: 'Dunder methods and operator overloading',
+          description: "How len(), [], + and &lt; find their way to methods you write yourself.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/03-dunder-methods/";
+            },},{id: "learning-references-and-copies",
+          title: 'References and copies',
+          description: "Names point at objects. Assignment, copy.copy and copy.deepcopy differ only in how many objects they create.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/04-references-and-copies/";
+            },},{id: "learning-getters-setters-and-property",
+          title: 'Getters, setters and @property',
+          description: "Adding validation to an attribute without changing a single line of the code that uses it.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/05-properties/";
+            },},{id: "learning-decorators",
+          title: 'Decorators',
+          description: "Functions that take a function and return a better one — and where the stray None in the output comes from.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/06-decorators/";
+            },},{id: "learning-metaclasses",
+          title: 'Metaclasses',
+          description: "Classes are objects too, and a metaclass decides what happens when you call one.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/07-metaclasses/";
+            },},{id: "learning-concurrency-with-asyncio",
+          title: 'Concurrency with asyncio',
+          description: "One thread, many tasks: how awaiting overlaps waits, turning ten seconds into five.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/08-asyncio/";
+            },},{id: "learning-command-line-tools-with-argparse",
+          title: 'Command-line tools with argparse',
+          description: "Turning a script into a tool with options, defaults, types and a free --help page.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/09-argparse/";
+            },},{id: "learning-rotating-an-image-with-numpy",
+          title: 'Rotating an image with NumPy',
+          description: "Rotating pixels by hand exposes two classic bugs — an off-by-half centre and holes from forward mapping.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/10-rotating-a-matrix/";
+            },},{id: "learning-bézier-curves-and-the-bernstein-matrix",
+          title: 'Bézier curves and the Bernstein matrix',
+          description: "Smooth curves from a handful of control points, built by repeated interpolation, and fitted to data with one least-squares solve.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/11-bezier-curves/";
+            },},{id: "learning-gpu-kernels-in-python-with-numba",
+          title: 'GPU kernels in Python with Numba',
+          description: "A tiled matrix multiplication with shared memory, written in Python — and three details that decide whether it is correct and how fast it looks.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/12-gpu-with-numba/";
+            },},{id: "learning-rust-from-scratch",
+          title: 'Rust from scratch',
+          description: "Cargo, variables and mutability, control flow as expressions, functions and loops — the foundations before ownership.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/";
+            },},{id: "learning-hello-world-and-cargo",
+          title: 'Hello, world and Cargo',
+          description: "Compiling a single file with rustc, then letting Cargo manage the project, the build and the binary.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/01-hello-cargo/";
+            },},{id: "learning-variables-mutability-and-constants",
+          title: 'Variables, mutability and constants',
+          description: "Immutable by default, typed by inference, and checked for overflow — Rust&#39;s variables are stricter than they look.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/02-variables-and-mutability/";
+            },},{id: "learning-control-flow",
+          title: 'Control flow',
+          description: "Conditions must be booleans, the first true branch wins, and if is an expression that produces a value.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/03-control-flow/";
+            },},{id: "learning-functions-statements-and-expressions",
+          title: 'Functions, statements and expressions',
+          description: "Typed parameters, return types, and why the last line of a function has no semicolon.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/04-functions/";
+            },},{id: "learning-loops-and-ranges",
+          title: 'Loops and ranges',
+          description: "loop, while and for — and the half-open range that stops one short.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/05-loops/";
+            },},{id: "learning-signal-processing-from-scratch",
+          title: 'Signal processing from scratch',
+          description: "From complex numbers to wavelets — the Fourier transform, the FFT, convolution, FIR and IIR filters, denoising, resampling and time-frequency analysis, in Python and MATLAB.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/";
+            },},{id: "learning-complex-numbers-as-rotations",
+          title: 'Complex numbers as rotations',
+          description: "Why signal processing runs on complex numbers — multiplying by e^{iθ} is turning, and a turning arrow casts a sine wave.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/01-complex-numbers/";
+            },},{id: "learning-signals-sampling-and-aliasing",
+          title: 'Signals, sampling and aliasing',
+          description: "A digital signal is a list of samples. Sample too slowly and a fast wave masquerades as a slow one.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/02-sampling-and-aliasing/";
+            },},{id: "learning-the-discrete-fourier-transform",
+          title: 'The discrete Fourier transform',
+          description: "Wind the signal around a circle at every frequency and watch where its centre of mass goes. That is the DFT.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/03-the-dft/";
+            },},{id: "learning-the-inverse-dft-and-fourier-series",
+          title: 'The inverse DFT and Fourier series',
+          description: "Rebuilding a signal from its spectrum — spinning circles that draw a square wave, and a sign error that runs time backwards.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/04-inverse-dft/";
+            },},{id: "learning-the-fast-fourier-transform",
+          title: 'The fast Fourier transform',
+          description: "The same transform with N log N work instead of N² — the butterfly that made digital signal processing practical.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/05-fft/";
+            },},{id: "learning-convolution-and-correlation",
+          title: 'Convolution and correlation',
+          description: "Flip, slide, multiply, sum — the one operation behind every filter, and why it becomes a simple product in the frequency domain.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/06-convolution/";
+            },},{id: "learning-fir-filters-and-windows",
+          title: 'FIR filters and windows',
+          description: "Design a filter by truncating the ideal one — and choose a window to control what the truncation costs.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/07-fir-filters/";
+            },},{id: "learning-iir-filters-poles-and-zeros",
+          title: 'IIR filters, poles and zeros',
+          description: "Filters with feedback — sharper for the same cost, described by poles and zeros, and best understood as a landscape over the complex plane.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/08-iir-filters/";
+            },},{id: "learning-zero-phase-filtering",
+          title: 'Zero-phase filtering',
+          description: "Every causal filter delays the signal. Filtering forwards and then backwards cancels the delay — and needs care at the edges.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/09-zero-phase-filtering/";
+            },},{id: "learning-denoising-and-outliers",
+          title: 'Denoising and outliers',
+          description: "Mean, Gaussian and median smoothing, detrending, the Teager–Kaiser energy operator, and how to find the samples that do not belong.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/10-denoising-and-outliers/";
+            },},{id: "learning-resampling-and-interpolation",
+          title: 'Resampling and interpolation',
+          description: "Changing the sampling rate without inventing or folding frequencies — low-pass before you downsample, interpolate with care when you upsample.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/11-resampling/";
+            },},{id: "learning-spectral-analysis-in-practice",
+          title: 'Spectral analysis in practice',
+          description: "Welch&#39;s method for stable spectra, spectrograms for changing ones, and what a trend does to a spectrum — on an earthquake record and twenty years of search interest.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/12-spectral-analysis/";
+            },},{id: "learning-wavelets-and-time-frequency-analysis",
+          title: 'Wavelets and time-frequency analysis',
+          description: "Short, localised waves that ask &quot;how much of this frequency, right now?&quot; — the Morlet wavelet and the scalogram.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/13-wavelets/";
+            },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
+          title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
+          description: "",
+          section: "News",},{id: "news-our-paper-quot-automated-segmentation-and-analysis-of-cone-photoreceptors-in-multimodal-adaptive-optics-imaging-quot-was-presented-at-bvm-2025",
+          title: 'Our paper &amp;quot;Automated Segmentation and Analysis of Cone Photoreceptors in Multimodal Adaptive Optics...',
+          description: "",
+          section: "News",},{id: "news-updated-preprint-v2-on-arxiv-quot-physics-informed-digital-twin-and-onboard-control-of-a-brainbot-for-intelligent-active-matter-quot",
+          title: 'Updated preprint (v2) on arXiv: &amp;quot;Physics-informed digital twin and onboard control of a...',
+          description: "",
+          section: "News",},{id: "news-our-brainbot-paper-is-published-in-physical-review-research-8-033164-open-access",
+          title: 'Our brainbot paper is published in Physical Review Research 8, 033164 — open...',
+          description: "",
+          section: "News",},{id: "projects-brainbot-digital-twin",
+          title: 'Brainbot digital twin',
+          description: "A physics-informed digital twin and onboard model predictive control for an autonomous active particle.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/brainbot-digital-twin/";
+            },},{id: "projects-cone-photoreceptor-segmentation",
+          title: 'Cone photoreceptor segmentation',
+          description: "Automated segmentation of cone cells across two adaptive optics imaging modalities, for retinal health assessment.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cone-photoreceptor-segmentation/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%70%72%61%6A%6F%6C.%73%68%72%65%73%74%68%61@%66%61%75.%64%65", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=Wmqm080AAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0005-9585-3800", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/prajolshrestha", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/prajolshresthaa", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Prajol-Shrestha-2/", "_blank");
+        },
+      },{
+        id: 'social-huggingface',
+        title: 'Huggingface',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://huggingface.co/prajolshrestha", "_blank");
+        },
+      },{
+        id: 'social-wandb',
+        title: 'Wandb',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://wandb.ai/prajolshrestha", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

@@ -998,6 +998,76 @@ ninja.data = [{
           description: "loop, while and for — and the half-open range that stops one short.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/rust/05-loops/";
+            },},{id: "learning-signal-processing-from-scratch",
+          title: 'Signal processing from scratch',
+          description: "From complex numbers to wavelets — the Fourier transform, the FFT, convolution, FIR and IIR filters, denoising, resampling and time-frequency analysis, in Python and MATLAB.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/";
+            },},{id: "learning-complex-numbers-as-rotations",
+          title: 'Complex numbers as rotations',
+          description: "Why signal processing runs on complex numbers — multiplying by e^{iθ} is turning, and a turning arrow casts a sine wave.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/01-complex-numbers/";
+            },},{id: "learning-signals-sampling-and-aliasing",
+          title: 'Signals, sampling and aliasing',
+          description: "A digital signal is a list of samples. Sample too slowly and a fast wave masquerades as a slow one.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/02-sampling-and-aliasing/";
+            },},{id: "learning-the-discrete-fourier-transform",
+          title: 'The discrete Fourier transform',
+          description: "Wind the signal around a circle at every frequency and watch where its centre of mass goes. That is the DFT.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/03-the-dft/";
+            },},{id: "learning-the-inverse-dft-and-fourier-series",
+          title: 'The inverse DFT and Fourier series',
+          description: "Rebuilding a signal from its spectrum — spinning circles that draw a square wave, and a sign error that runs time backwards.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/04-inverse-dft/";
+            },},{id: "learning-the-fast-fourier-transform",
+          title: 'The fast Fourier transform',
+          description: "The same transform with N log N work instead of N² — the butterfly that made digital signal processing practical.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/05-fft/";
+            },},{id: "learning-convolution-and-correlation",
+          title: 'Convolution and correlation',
+          description: "Flip, slide, multiply, sum — the one operation behind every filter, and why it becomes a simple product in the frequency domain.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/06-convolution/";
+            },},{id: "learning-fir-filters-and-windows",
+          title: 'FIR filters and windows',
+          description: "Design a filter by truncating the ideal one — and choose a window to control what the truncation costs.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/07-fir-filters/";
+            },},{id: "learning-iir-filters-poles-and-zeros",
+          title: 'IIR filters, poles and zeros',
+          description: "Filters with feedback — sharper for the same cost, described by poles and zeros, and best understood as a landscape over the complex plane.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/08-iir-filters/";
+            },},{id: "learning-zero-phase-filtering",
+          title: 'Zero-phase filtering',
+          description: "Every causal filter delays the signal. Filtering forwards and then backwards cancels the delay — and needs care at the edges.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/09-zero-phase-filtering/";
+            },},{id: "learning-denoising-and-outliers",
+          title: 'Denoising and outliers',
+          description: "Mean, Gaussian and median smoothing, detrending, the Teager–Kaiser energy operator, and how to find the samples that do not belong.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/10-denoising-and-outliers/";
+            },},{id: "learning-resampling-and-interpolation",
+          title: 'Resampling and interpolation',
+          description: "Changing the sampling rate without inventing or folding frequencies — low-pass before you downsample, interpolate with care when you upsample.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/11-resampling/";
+            },},{id: "learning-spectral-analysis-in-practice",
+          title: 'Spectral analysis in practice',
+          description: "Welch&#39;s method for stable spectra, spectrograms for changing ones, and what a trend does to a spectrum — on an earthquake record and twenty years of search interest.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/12-spectral-analysis/";
+            },},{id: "learning-wavelets-and-time-frequency-analysis",
+          title: 'Wavelets and time-frequency analysis',
+          description: "Short, localised waves that ask &quot;how much of this frequency, right now?&quot; — the Morlet wavelet and the scalogram.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/signal-processing/13-wavelets/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",
