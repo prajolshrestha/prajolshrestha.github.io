@@ -121,6 +121,8 @@ instead of \\(n\\) — a 16× reduction in traffic for 16×16 tiles.
 cuBLAS wins by a wide margin, and that is the practical lesson: write the tiled
 version once to understand it, then use the vendor library in real code.
 
+{% include learning_plot.liquid id="cuda_matmul_speedup" caption="Tiling buys almost 3×; the vendor library buys three times more again." %}
+
 ## Run it
 
 ```bash

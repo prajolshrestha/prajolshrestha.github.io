@@ -108,6 +108,8 @@ unpredictable times, so that write is itself a race.
 {% include learning_anim.liquid id="histogram" script="cuda-histogram"
    caption="Switch between the two kernels. The global version sends every increment to the same seven counters; the shared version fills a private copy per block and merges once at the end." %}
 
+{% include learning_plot.liquid id="cuda_histogram_atomics" caption="Privatisation cuts global atomic traffic by about 73×." %}
+
 ## Checking the output
 
 Both versions dump their bins to a `.dat` file for gnuplot:

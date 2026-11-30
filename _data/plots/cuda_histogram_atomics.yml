@@ -1,0 +1,8 @@
+type: bars
+title: Atomic operations on global memory
+subtitle: 2^20 characters, 512 threads per block, 7 bins — computed from the two kernels. Fewer is better.
+labelHeader: Kernel
+valueHeader: Global atomics
+items:
+  - { label: "v1: every thread → global", value: 1048576, note: "one per character" }
+  - { label: "v2: shared, then merge", value: 14336, note: "7 bins × 2,048 blocks" }

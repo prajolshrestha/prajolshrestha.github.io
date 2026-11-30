@@ -1,0 +1,14 @@
+type: bars
+title: Vector addition, relative speed
+subtitle: N = 2^16 on a GTX 2080 Ti, as reported in the repository's notes. Higher is faster.
+unit: "×"
+labelHeader: Version
+valueHeader: Speed vs baseline
+baseline: 1
+baselineLabel: "baseline 1×"
+items:
+  - { label: "Baseline (cudaMemcpy)", value: 1 }
+  - { label: "Unified memory", value: 1.2 }
+  - { label: "Pinned memory", value: 1.5 }
+  - { label: "Unified + prefetch", value: 2 }
+  - { label: "cuBLAS axpy", value: 3.5, note: "reported as 3–4×" }

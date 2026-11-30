@@ -47,6 +47,9 @@ assertion failure means the kernel is wrong.
 
 ### The five ideas
 
+{% include diagram.liquid name="cuda-memory-hierarchy" alt="The CUDA memory hierarchy as a pyramid: registers private to one thread at the top, then shared memory and L1 for one block, the L2 cache shared by every block, global GPU memory for every thread, and host CPU memory across the PCIe bus at the bottom. Each tier is tagged with the lessons that use it." caption="Each tier is faster, smaller and closer to the threads than the one below it. Almost every optimisation in this course is about moving work up this pyramid." %}
+
+
 The lessons are ordered so each one introduces exactly one new part of the memory
 hierarchy — global memory, then pinned and unified memory, then shared memory,
 then constant memory, then atomics.

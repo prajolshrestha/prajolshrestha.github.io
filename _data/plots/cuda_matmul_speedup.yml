@@ -1,0 +1,13 @@
+type: bars
+title: Matrix multiplication, relative speed
+subtitle: 1024 × 1024 matrices, as reported in the repository's notes. Higher is faster.
+unit: "×"
+labelHeader: Version
+valueHeader: Speed vs naive
+baseline: 1
+baselineLabel: "naive 1×"
+items:
+  - { label: "Naive (one thread per element)", value: 1 }
+  - { label: "Aligned (coalesced)", value: 1.8 }
+  - { label: "Shared-memory tiling", value: 2.8 }
+  - { label: "cuBLAS GEMM", value: 8.5 }

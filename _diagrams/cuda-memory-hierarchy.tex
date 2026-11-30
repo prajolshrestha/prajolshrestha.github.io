@@ -1,0 +1,38 @@
+% CUDA course overview: the memory hierarchy as a pyramid. Width suggests
+% capacity and reach; height order is speed. Pills mark which lesson uses it.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  tier/.style 2 args={box={#1}{#2}, minimum height=1.05cm, inner ysep=4pt},
+  tag/.style={pill={muted}{groupfill}, font=\scriptsize, anchor=west, rounded corners=4pt},
+]
+  \node[tier={cPercept}{cPerceptFill}, minimum width=3.2cm] (reg)
+    {Registers\\{\scriptsize private to one thread}};
+  \node[tier={cPercept}{cPerceptFill}, minimum width=5.1cm, below=0.28cm of reg] (sh)
+    {Shared memory \textperiodcentered{} L1\\{\scriptsize one block, on-chip}};
+  \node[tier={cPercept}{cPerceptFill}, minimum width=7.0cm, below=0.28cm of sh] (l2)
+    {L2 cache\\{\scriptsize every block on the GPU}};
+  \node[tier={cPlan}{cPlanFill}, minimum width=8.9cm, below=0.28cm of l2] (gl)
+    {Global memory (GPU DRAM)\\{\scriptsize every thread, off-chip}};
+  \node[tier={groupline}{groupfill}, minimum width=8.9cm, below=1.05cm of gl] (host)
+    {Host memory (CPU RAM)\\{\scriptsize the other side of the PCIe bus}};
+
+  % The slow link everything starts with.
+  \draw[flow, {Stealth[round]}-{Stealth[round]}] (gl.south) --
+    node[elabel, right=3pt] {PCIe \textperiodcentered{} cudaMemcpy} (host.north);
+
+  % Speed axis on the left.
+  \draw[flow, draw=muted] ([xshift=-0.6cm]host.west |- host.south) --
+    ([xshift=-0.6cm]host.west |- reg.north)
+    node[elabel, rotate=90, anchor=south, pos=0.5, yshift=2pt] {faster \textperiodcentered{} smaller \textperiodcentered{} closer};
+
+  % One aligned column of lesson tags, just right of the widest tier.
+  \coordinate (col) at ([xshift=0.4cm]gl.east);
+  \node[tag] at (col |- sh.east) [yshift=0.27cm] {lessons 2, 3, 5: tiles, bins};
+  \node[tag] at (col |- sh.east) [yshift=-0.27cm] {lesson 4: constant cache};
+  \node[tag] at (col |- gl.east) {all lessons: inputs, outputs};
+  \node[tag] at (col |- host.east) {lesson 1: pinned, unified};
+\end{tikzpicture}
+\end{document}

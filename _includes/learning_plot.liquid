@@ -1,0 +1,10 @@
+{% comment %}
+  Renders a chart from _data/plots/<id>.yml. No external requests.
+  Usage: {% include learning_plot.liquid id="cuda_vector_add_speedup" caption="..." %}
+{% endcomment %}
+{% assign spec = site.data.plots[include.id] %}
+<figure class="lrn-plot">
+  <div class="lrn-plot-mount" data-plot="{{ spec | jsonify | escape }}"></div>
+  {% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}
+</figure>
+<script src="{{ '/assets/js/learning/plot.js' | relative_url | bust_file_cache }}" defer></script>

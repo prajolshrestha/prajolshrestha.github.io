@@ -103,6 +103,8 @@ load, so the kernel needs half as many blocks for the same array.
 {% include learning_anim.liquid id="reduction" script="cuda-reduction"
    caption="Switch between the two kernels. Both take four rounds, but watch the orange warp bands: the diverged version keeps every warp busy with almost no useful work." %}
 
+{% include learning_plot.liquid id="cuda_reduction_busy_warps" caption="Both kernels do eight rounds, but the diverged one keeps all eight warps busy for five of them: 47 warp-rounds against 12." %}
+
 ## The full progression
 
 | Version | What it fixes |

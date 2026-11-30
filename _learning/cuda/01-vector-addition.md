@@ -97,6 +97,8 @@ after `vectorAdd<<<...>>>`. The `cudaMemcpy` that follows is synchronous, so it
 doubles as the synchronisation point — which is why this program needs no explicit
 `cudaDeviceSynchronize()`.
 
+{% include learning_plot.liquid id="cuda_vector_add_speedup" caption="Every speedup here comes from how memory moves between host and device, not from the addition." %}
+
 ## Run it
 
 ```bash
