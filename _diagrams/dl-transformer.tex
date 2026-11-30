@@ -1,0 +1,72 @@
+% The encoder-decoder transformer as built in 07_transformer_translation/model.py:
+% pre-norm residual blocks (LayerNorm before each sublayer), N = 6 of each.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  op/.style 2 args={box={#1}{#2}, minimum width=3.3cm, minimum height=0.62cm, inner ysep=2pt, font=\footnotesize},
+  sum/.style={circle, draw=ink, fill=groupfill, line width=0.8pt, minimum size=0.42cm, inner sep=0pt, font=\footnotesize, text=ink},
+  io/.style={base, font=\footnotesize},
+]
+  % ---------------- encoder ----------------
+  \node[io] (src) at (0,0) {source tokens (English)};
+  \node[op={cPercept}{cPerceptFill}, above=0.35cm of src] (semb) {embedding $\times\sqrt{512}$};
+  \node[op={cPercept}{cPerceptFill}, above=0.25cm of semb] (spe) {+ positional encoding};
+  \node[op={groupline}{groupfill}, above=0.55cm of spe] (eln1) {LayerNorm};
+  \node[op={cPlan}{cPlanFill}, above=0.25cm of eln1] (esa) {multi-head self-attention};
+  \node[sum, above=0.3cm of esa] (es1) {$+$};
+  \node[op={groupline}{groupfill}, above=0.3cm of es1] (eln2) {LayerNorm};
+  \node[op={cControl}{cControlFill}, above=0.25cm of eln2] (eff) {feed-forward 512$\to$2048$\to$512};
+  \node[sum, above=0.3cm of eff] (es2) {$+$};
+  \node[op={groupline}{groupfill}, above=0.55cm of es2] (eln) {final LayerNorm};
+  \foreach \a/\b in {src/semb, semb/spe, spe/eln1, eln1/esa, esa/es1, es1/eln2, eln2/eff, eff/es2, es2/eln} \draw[flow] (\a) -- (\b);
+  \coordinate (t1) at ($(spe.north)!0.45!(eln1.south)$);
+  \draw[flow, draw=cLearn] (t1) -- ++(-2.0,0) |- (es1.west);
+  \coordinate (t2) at ($(es1.north)!0.5!(eln2.south)$);
+  \draw[flow, draw=cLearn] (t2) -- ++(-2.0,0) |- (es2.west);
+  \begin{scope}[on background layer]
+    \coordinate (egl) at ($(eln1.west)+(-2.2,0)$);
+    \coordinate (egr) at ($(eff.east)+(0.2,0)$);
+    \node[group, fit=(eln1)(es2)(egl)(egr)] (eg) {};
+  \end{scope}
+  \node[elabel, anchor=north east] at (eg.north east) {$N = 6$};
+  \node[base, font=\small\bfseries, above=0.3cm of eln] {encoder};
+
+  % ---------------- decoder ----------------
+  \begin{scope}[xshift=7.6cm]
+  \node[io] (tgt) at (0,0) {target tokens so far (Italian)};
+  \node[op={cPercept}{cPerceptFill}, above=0.35cm of tgt] (temb) {embedding $\times\sqrt{512}$};
+  \node[op={cPercept}{cPerceptFill}, above=0.25cm of temb] (tpe) {+ positional encoding};
+  \node[op={groupline}{groupfill}, above=0.55cm of tpe] (dln1) {LayerNorm};
+  \node[op={cPlan}{cPlanFill}, above=0.25cm of dln1] (dsa) {masked self-attention};
+  \node[sum, above=0.3cm of dsa] (ds1) {$+$};
+  \node[op={groupline}{groupfill}, above=0.3cm of ds1] (dln2) {LayerNorm};
+  \node[op={cPlan}{cPlanFill}, above=0.25cm of dln2] (dca) {cross-attention};
+  \node[sum, above=0.3cm of dca] (ds2) {$+$};
+  \node[op={groupline}{groupfill}, above=0.3cm of ds2] (dln3) {LayerNorm};
+  \node[op={cControl}{cControlFill}, above=0.25cm of dln3] (dff) {feed-forward};
+  \node[sum, above=0.3cm of dff] (ds3) {$+$};
+  \node[op={groupline}{groupfill}, above=0.55cm of ds3] (dln) {final LayerNorm};
+  \node[op={cLearn}{cLearnFill}, above=0.3cm of dln] (proj) {linear + log-softmax};
+  \node[io, above=0.3cm of proj] (out) {next-token probabilities};
+  \foreach \a/\b in {tgt/temb, temb/tpe, tpe/dln1, dln1/dsa, dsa/ds1, ds1/dln2, dln2/dca, dca/ds2, ds2/dln3, dln3/dff, dff/ds3, ds3/dln, dln/proj, proj/out} \draw[flow] (\a) -- (\b);
+  \coordinate (u1) at ($(tpe.north)!0.45!(dln1.south)$);
+  \draw[flow, draw=cLearn] (u1) -- ++(2.0,0) |- (ds1.east);
+  \coordinate (u2) at ($(ds1.north)!0.5!(dln2.south)$);
+  \draw[flow, draw=cLearn] (u2) -- ++(2.0,0) |- (ds2.east);
+  \coordinate (u3) at ($(ds2.north)!0.5!(dln3.south)$);
+  \draw[flow, draw=cLearn] (u3) -- ++(2.0,0) |- (ds3.east);
+  \begin{scope}[on background layer]
+    \coordinate (dgr) at ($(dln1.east)+(2.2,0)$);
+    \coordinate (dgl) at ($(dff.west)+(-0.2,0)$);
+    \node[group, fit=(dln1)(ds3)(dgr)(dgl)] (dg) {};
+  \end{scope}
+  \node[elabel, anchor=north west] at (dg.north west) {$N = 6$};
+  \node[base, font=\small\bfseries, above=0.3cm of out] {decoder};
+  \end{scope}
+
+  % encoder output feeds every decoder cross-attention as keys and values
+  \draw[flow, draw=cPlan] (eln.east) -| ($(eln.east)!0.55!(dca.west |- eln.east)$) |- node[elabel, text=cPlan, pos=0.75, below] {K, V} (dca.west);
+\end{tikzpicture}
+\end{document}

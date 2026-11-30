@@ -1,0 +1,25 @@
+% From `cargo new` to a running binary, as in hello_cargo/.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  step/.style 2 args={box={#1}{#2}, minimum width=3.3cm, minimum height=1.25cm, font=\small},
+  cmd/.style={pill={cPlan}{cPlanFill}, font=\scriptsize\ttfamily},
+]
+  \node[step={cPercept}{cPerceptFill}] (src) {\texttt{hello\_cargo/}\\[-1pt]{\scriptsize\texttt{Cargo.toml}, \texttt{src/main.rs}}};
+  \node[step={cLearn}{cLearnFill}, right=2.5cm of src] (comp) {rustc\\[-1pt]{\scriptsize borrow check, type check}};
+  \node[step={cControl}{cControlFill}, right=2.2cm of comp] (bin) {\texttt{target/debug/}\\[-1pt]{\scriptsize\texttt{hello\_cargo}}};
+
+  \draw[flow] (src) -- node[cmd, above=3pt] {cargo build} (comp);
+  \draw[flow] (comp) -- node[elabel, above=3pt] {native binary} (bin);
+
+  \node[cmd, above=0.55cm of src] (new) {cargo new hello\_cargo};
+  \draw[flow] (new) -- (src);
+  \node[cmd, below=0.65cm of bin] (run) {cargo run};
+  \draw[flow, draw=cPlan] (run.west) -| node[elabel, pos=0.25, below=2pt] {builds if anything changed, then runs} (comp.south);
+  \draw[flow] (bin) -- node[elabel, right=2pt] {\texttt{Hello, world!}} (run);
+
+  \node[elabel, below=0.55cm of src, align=center] (lone) {single file without Cargo:\\\texttt{rustc hello.rs \&\& ./hello}};
+\end{tikzpicture}
+\end{document}

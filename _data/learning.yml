@@ -13,39 +13,39 @@ tracks:
       - title: C++
         slug: cpp
         summary: Language basics through build systems, ending in an SFML snake game.
-        lessons: 18
-        status: basics done, projects in progress
-        available: false
+        lessons: 14
+        status: basics, toolchain and snake game done
+        available: true
       - title: Rust
         slug: rust
         summary: Cargo, ownership, control flow and loops from the ground up.
-        lessons: 6
+        lessons: 5
         status: basics started
-        available: false
+        available: true
       - title: Python
         slug: python
         summary: Basics to dunder methods, decorators, metaclasses and Numba.
-        lessons: 13
-        status: periodic revision
-        available: false
+        lessons: 12
+        status: basics to advanced, NumPy and GPU
+        available: true
       - title: Assembly
         slug: assembly
         summary: x86 32-bit — jumps, the stack, functions, and calling C.
-        lessons: 11
+        lessons: 7
         status: x86-32 basics done, 64-bit coming soon
-        available: false
+        available: true
       - title: Bash scripting
         slug: bash
         summary: Control flow, I/O redirection, debugging, and driving Python.
-        lessons: 6
+        lessons: 5
         status: basics completed
-        available: false
+        available: true
       - title: Data structures & patterns
         slug: data-structures-and-patterns
         summary: Linked lists plus singleton and factory patterns in C++ and Python.
-        lessons: 5
+        lessons: 4
         status: revision started
-        available: false
+        available: true
   - name: Accelerated computing
     blurb: Getting real speedups out of GPUs and many-core CPUs.
     courses:
@@ -59,8 +59,8 @@ tracks:
         slug: parallel-cpp
         summary: Splitting work across threads when jobs are uneven.
         lessons: 2
-        status: basics started, OpenMP and MPI planned
-        available: false
+        status: workload distribution done, OpenMP and MPI planned
+        available: true
   - name: Mathematics & optimization
     blurb: The maths that the rest of the work stands on, worked by hand in code.
     courses:
@@ -79,9 +79,9 @@ tracks:
       - title: Geometry
         slug: geometry
         summary: Geometric objects and predicates with Shapely.
-        lessons: 1
-        status: basics started
-        available: false
+        lessons: 4
+        status: basics done
+        available: true
   - name: Artificial intelligence
     blurb: Learning from data, built on the maths and the hardware above.
     courses:
@@ -93,8 +93,8 @@ tracks:
         available: false
       - title: Deep learning
         slug: deep-learning
-        summary: Tensors, layers and architectures in PyTorch, CUDA and LibTorch.
-        lessons: 8
+        summary: Tensors and layers to ResNets, U-Nets, transformers, diffusion and PaliGemma.
+        lessons: 17
         status: in progress
         available: true
       - title: Reinforcement learning

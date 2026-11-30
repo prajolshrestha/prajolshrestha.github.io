@@ -1,0 +1,45 @@
+% Chained decorators from 02chaining_decorators.py: @star applied on top of
+% @percent, so printer = star(percent(printer)). Calls go in through each
+% wrapper and come back out, which is why the output is nested.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  wrap/.style 2 args={draw=#1, fill=#2, line width=0.9pt, rounded corners=5pt},
+  ttl/.style={base, font=\small\bfseries, anchor=north west},
+  outl/.style={base, font=\footnotesize\ttfamily, anchor=west, text=ink},
+]
+  % Nested wrappers.
+  \draw[wrap={cPlan}{cPlanFill}] (0,0) rectangle (7.6,4.6);
+  \node[ttl, text=cPlan] at (0.15,4.5) {star.inner \normalfont\scriptsize(outermost, applied last)};
+  \draw[wrap={cLearn}{cLearnFill}] (0.5,0.45) rectangle (7.1,3.75);
+  \node[ttl, text=cLearn] at (0.65,3.65) {percent.inner};
+  \draw[wrap={cControl}{cControlFill}] (1.0,0.9) rectangle (6.6,2.9);
+  \node[ttl, text=cControl] at (1.15,2.8) {printer \normalfont\scriptsize(the original function)};
+  \node[base, font=\footnotesize\ttfamily] at (3.8,1.75) {print(msg)};
+
+  % Call path in and out.
+  \draw[flow] (-1.6,2.3) node[left, base, font=\footnotesize\ttfamily] {printer("Hello")} -- (0,2.3);
+  \draw[flow, draw=cPlan] (0.05,2.3) -- (0.5,2.3);
+  \draw[flow, draw=cLearn] (0.55,2.3) -- (1.0,2.3);
+  \draw[flow, draw=cControl, dashed] (6.6,1.4) -- (7.1,1.4);
+  \draw[flow, draw=cLearn, dashed] (7.1,1.4) -- (7.6,1.4);
+  \draw[flow, dashed] (7.6,1.4) -- (8.5,1.4) node[below=3pt, base, font=\footnotesize\ttfamily] {None};
+
+  % Output, in order.
+  \begin{scope}[shift={(9.4,4.4)}]
+    \node[base, font=\small\bfseries, anchor=north west] at (0,0.1) {output};
+    \node[outl, text=cPlan] at (0,-0.45) {***************};
+    \node[outl, text=cLearn] at (0,-0.85) {\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%};
+    \node[outl, text=cControl] at (0,-1.25) {Hello};
+    \node[outl, text=cLearn] at (0,-1.65) {\%\%\%\%\%\%\%\%\%\%\%\%\%\%\%};
+    \node[outl, text=cPlan] at (0,-2.05) {***************};
+    \node[outl, text=muted] at (0,-2.45) {None};
+    \node[elabel, anchor=north west, align=left] at (0,-3.0) {the last line comes from\\\texttt{print(printer("Hello"))}};
+  \end{scope}
+
+  \node[base, font=\footnotesize, anchor=north west, align=left] at (0,-0.25)
+    {\texttt{@star} over \texttt{@percent} means \texttt{printer = star(percent(printer))}:\\the decorator nearest the function wraps it first.};
+\end{tikzpicture}
+\end{document}

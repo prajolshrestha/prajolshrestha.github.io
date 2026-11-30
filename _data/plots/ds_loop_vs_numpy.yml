@@ -1,0 +1,19 @@
+type: bars
+title: How much faster m @ m is than indexing.py's triple loop
+subtitle: n×n random matrices, timed on the machine that built this page. The loop does n³ Python-level multiply-adds; NumPy hands the whole product to compiled BLAS.
+unit: '×'
+labelHeader: Matrix size n
+valueHeader: Speed-up of m @ m over the loop
+items:
+- label: n = 5
+  value: 68
+- label: n = 10
+  value: 283
+- label: n = 20
+  value: 356
+- label: n = 50
+  value: 492
+- label: n = 100
+  value: 638
+- label: n = 200
+  value: 696

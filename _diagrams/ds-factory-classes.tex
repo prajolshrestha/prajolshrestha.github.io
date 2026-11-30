@@ -1,0 +1,39 @@
+% Classes in 02_factory.cpp: a singleton factory that hands out Product
+% pointers, and the two concrete products behind the abstract interface.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+\newcommand{\us}{{\ttfamily\char95}}
+
+\begin{document}
+\begin{tikzpicture}[
+  cls/.style 2 args={base, draw=#1, fill=#2, line width=0.9pt, rounded corners=3pt,
+    minimum width=3.9cm, inner sep=5pt, align=left, font=\small},
+  inherit/.style={-{Triangle[open, length=7pt, width=8pt]}, line width=0.9pt, draw=ink},
+  uses/.style={-{Stealth[round]}, line width=0.9pt, draw=ink, dashed},
+]
+  \node[cls={cLearn}{cLearnFill}] (fac) at (0,0) {%
+    \textbf{ProductFactory}\\[2pt]
+    {\scriptsize\ttfamily - static instance}\\
+    {\scriptsize\ttfamily - ProductFactory()  \textit{private}}\\[2pt]
+    {\scriptsize\ttfamily + static get\us instance()}\\
+    {\scriptsize\ttfamily + createProduct(int ID)}};
+  \node[cls={cPercept}{cPerceptFill}, right=2.4cm of fac] (prod) {%
+    \textbf{Product} {\scriptsize\textit{(abstract)}}\\[2pt]
+    {\scriptsize\ttfamily + virtual print\us product() = 0}};
+  \node[cls={cControl}{cControlFill}, below left=1.5cm and -1.6cm of prod, minimum width=3.2cm] (p1) {%
+    \textbf{Product1}\\{\scriptsize\ttfamily print\us product()}};
+  \node[cls={cControl}{cControlFill}, below right=1.5cm and -1.6cm of prod, minimum width=3.2cm] (p2) {%
+    \textbf{Product2}\\{\scriptsize\ttfamily print\us product()}};
+
+  \draw[inherit] (p1.north) -- ($(prod.south)+(-0.9,0)$);
+  \draw[inherit] (p2.north) -- ($(prod.south)+(0.9,0)$);
+  \draw[uses] (fac.east) -- node[elabel, above] {returns \texttt{Product*}} (prod.west);
+
+  \node[elabel, align=left, below=0.35cm of fac.south west, anchor=north west] (ids) {%
+    \texttt{ID 0} $\rightarrow$ \texttt{new Product1}\\
+    \texttt{ID 1} $\rightarrow$ \texttt{new Product2}\\
+    \texttt{other} $\rightarrow$ \texttt{nullptr}};
+  \node[base, font=\scriptsize, text=cPlan, align=center, below=0.25cm of $(p1.south)!0.5!(p2.south)$] {%
+    no virtual destructor on \texttt{Product}: \texttt{delete p} would be undefined behaviour};
+\end{tikzpicture}
+\end{document}

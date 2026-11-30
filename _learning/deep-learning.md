@@ -2,7 +2,7 @@
 layout: learning_course
 title: Deep learning from scratch
 slug: deep-learning
-description: Tensors, layers and the architectures built from them — linear layers, convolutions, embeddings, normalisation, ResNets and U-Nets — in PyTorch and LibTorch.
+description: Tensors, layers and the architectures built from them — from ResNets and U-Nets to a framework written in NumPy, transformers, diffusion and a vision-language model.
 repo_path: Tensors
 ---
 
@@ -12,17 +12,26 @@ those operations one at a time, shows exactly what each does to the shape and th
 numbers of a tensor, and then assembles them into the two architectures that
 appear everywhere in vision: the **ResNet** and the **U-Net**.
 
-Every lesson has a live animation, and the architecture lessons check the
-scripts in the repository the hard way — by counting parameters and pushing a
-tensor through every layer. Two of the models crash on their first forward pass,
-which the scripts never show because they only `print(model)`. Finding and fixing
-those bugs is the most instructive part of the course.
+The course draws on two repositories. Lessons 1–8 come from the `Tensors` folder
+of the main practice repository linked below. Lessons 9–17 come from
+[Deep-Learning-Problems](https://github.com/prajolshrestha/Deep-Learning-Problems):
+they rebuild a small deep learning framework in plain NumPy — fully connected,
+convolutional and recurrent layers with hand-written backpropagation — then return
+to PyTorch for a classification project, attention and the transformer, Stable
+Diffusion and the PaliGemma vision-language model.
+
+Most lessons have a live animation, and the code is checked the hard way — by
+counting parameters, pushing a tensor through every layer, and comparing
+hand-written gradients with numerical ones. Several models crash or train
+incorrectly in ways their scripts never reveal; finding and fixing those bugs is
+the most instructive part of the course.
 
 ### Prerequisites
 
 - The [linear algebra course](/learning/linear-algebra/): matrix–vector
   products, composition, and why a product of matrices is still one matrix.
-- Basic Python. Lesson 8 needs a C++17 compiler and CMake.
+- Basic Python. Lesson 8 needs a C++17 compiler and CMake; lessons 9–12 need only
+  NumPy (and SciPy for the convolution layer).
 
 ### Running the code
 
@@ -31,6 +40,15 @@ cd Tensors
 pip install torch torchvision matplotlib
 jupyter notebook 00_tensor_fundamentals_pytorch.ipynb
 python deep_learning_practice/deep_learning_in_python_cuda/resnet18/resnet_18.py
+```
+
+For the second repository:
+
+```bash
+git clone https://github.com/prajolshrestha/Deep-Learning-Problems.git
+cd Deep-Learning-Problems/01_ANN/src
+pip install numpy scipy scikit-learn tabulate matplotlib
+python NeuralNetworkTests.py
 ```
 
 Everything runs on a CPU; a CUDA GPU is used when one is available. The C++

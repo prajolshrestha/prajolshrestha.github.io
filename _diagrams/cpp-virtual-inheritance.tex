@@ -1,0 +1,34 @@
+% The diamond from 29virtual_inheritance.cpp: without virtual inheritance D
+% holds two A sub-objects; with it, B and C share one.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  cls/.style 2 args={box={#1}{#2}, minimum width=1.5cm, minimum height=0.8cm},
+  inh/.style={-{Stealth[round]}, line width=1pt, draw=ink, shorten <=2pt, shorten >=2pt},
+]
+  \begin{scope}
+    \node[base, font=\small\bfseries] at (1.6,3.55) {\texttt{struct B : A}, \texttt{struct C : A}};
+    \node[cls={cPlan}{cPlanFill}] (a1) at (0,2.6) {A};
+    \node[cls={cPlan}{cPlanFill}] (a2) at (3.2,2.6) {A};
+    \node[cls={cPercept}{cPerceptFill}] (b) at (0,1.3) {B};
+    \node[cls={cPercept}{cPerceptFill}] (c) at (3.2,1.3) {C};
+    \node[cls={cControl}{cControlFill}] (d) at (1.6,0) {D};
+    \draw[inh] (b) -- (a1); \draw[inh] (c) -- (a2);
+    \draw[inh] (d) -- (b); \draw[inh] (d) -- (c);
+    \node[elabel, below=0.3cm of d, align=center, text=cPlan] {two A sub-objects:\\\texttt{A \&a = d;} is ambiguous};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \node[base, font=\small\bfseries] at (1.6,3.55) {\texttt{struct B : virtual A}, \texttt{struct C : virtual A}};
+    \node[cls={cPlan}{cPlanFill}] (a) at (1.6,2.6) {A};
+    \node[cls={cPercept}{cPerceptFill}] (b) at (0,1.3) {B};
+    \node[cls={cPercept}{cPerceptFill}] (c) at (3.2,1.3) {C};
+    \node[cls={cControl}{cControlFill}] (d) at (1.6,0) {D};
+    \draw[inh] (b) -- node[elabel, left=2pt] {virtual} (a);
+    \draw[inh] (c) -- node[elabel, right=2pt] {virtual} (a);
+    \draw[inh] (d) -- (b); \draw[inh] (d) -- (c);
+    \node[elabel, below=0.3cm of d, align=center, text=cControl] {one shared A, built once, first:\\prints A, B, C, D};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

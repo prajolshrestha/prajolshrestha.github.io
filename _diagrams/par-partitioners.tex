@@ -1,0 +1,37 @@
+% How TBB's partitioners divide blocked_range(0, N) among threads.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  blk/.style 2 args={base, draw=#1, fill=#2, line width=0.8pt, minimum height=0.8cm, inner sep=2pt, font=\footnotesize},
+  rng/.style={base, draw=groupline, fill=groupfill, line width=0.7pt, rounded corners=2pt, minimum height=0.62cm, inner xsep=3pt, font=\scriptsize},
+  hd/.style={base, font=\small\bfseries, anchor=west},
+]
+  % ---------- static ----------
+  \node[hd] at (0,1.15) {\texttt{static\_partitioner}: one contiguous block per thread, fixed up front};
+  \foreach \i/\c/\f/\lab in {0/cControl/cControlFill/{1--25},1/cPercept/cPerceptFill/{25--50},2/cLearn/cLearnFill/{50--75},3/cPlan/cPlanFill/{75--100}} {
+    \node[blk={\c}{\f}, minimum width=3.1cm, anchor=west] (s\i) at (3.2*\i,0) {thread \i};
+    \node[elabel, below=1pt of s\i] {jobs of \lab\ \textmu s};
+  }
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, draw=cPlan, line width=0.8pt]
+    ($(s3.south west)+(0,-0.45)$) -- ($(s3.south east)+(0,-0.45)$)
+    node[midway, below=6pt, text=cPlan, font=\scriptsize, align=center] {finishes last: the others sit idle};
+
+  % ---------- default ----------
+  \node[hd] at (0,-2.55) {default (\texttt{auto\_partitioner}): split in halves, idle threads steal the biggest piece};
+  \node[rng, minimum width=12.6cm, anchor=west] (r0) at (0,-3.5) {$[0, N)$};
+  \node[rng, minimum width=6.2cm, anchor=west] (a0) at (0,-4.45) {$[0, N/2)$};
+  \node[rng, minimum width=6.2cm, anchor=west, draw=cPercept, fill=cPerceptFill] (a1) at (6.4,-4.45) {$[N/2, N)$ \quad stolen by thread 1};
+  \node[rng, minimum width=3.0cm, anchor=west] (b0) at (0,-5.4) {$[0, N/4)$};
+  \node[rng, minimum width=3.0cm, anchor=west, draw=cLearn, fill=cLearnFill] (b1) at (3.2,-5.4) {stolen by thread 2};
+  \node[rng, minimum width=3.0cm, anchor=west, draw=cPercept, fill=cPerceptFill] (b2) at (6.4,-5.4) {thread 1 keeps};
+  \node[rng, minimum width=3.0cm, anchor=west, draw=cPlan, fill=cPlanFill] (b3) at (9.6,-5.4) {stolen by thread 3};
+  \foreach \k in {0,...,7} {
+    \node[rng, minimum width=1.4cm, anchor=west, font=\tiny] (c\k) at ({1.6*\k},-6.35) {chunk};
+  }
+  \foreach \p/\q in {r0/a0, r0/a1, a0/b0, a0/b1, a1/b2, a1/b3} \draw[-{Stealth[round]}, draw=muted, line width=0.6pt] (\p.south) -- (\q.north);
+  \foreach \p/\k in {b0/0, b0/1, b1/2, b1/3, b2/4, b2/5, b3/6, b3/7} \draw[-{Stealth[round]}, draw=muted, line width=0.6pt] (\p.south) -- (c\k.north);
+  \node[elabel, align=center, anchor=north] at (6.3,-6.85) {\dots\ down to small chunks; a thread that runs out steals again, so short-job threads simply do more chunks};
+\end{tikzpicture}
+\end{document}

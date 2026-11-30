@@ -1,0 +1,34 @@
+type: lines
+title: 'Speedup on uneven jobs: static vs dynamic'
+subtitle: 1_uneven_job_length with sleep_for replaced by a busy-wait, pinned to 1–16
+  CPUs with taskset. Speedup = one-thread time ÷ time.
+xlabel: threads
+x:
+- '1'
+- '2'
+- '4'
+- '8'
+- '16'
+ymin: 0
+series:
+- label: ideal
+  y:
+  - 1.0
+  - 2.0
+  - 4.0
+  - 8.0
+  - 16.0
+- label: dynamic (default)
+  y:
+  - 0.99
+  - 2.0
+  - 3.97
+  - 7.46
+  - 8.53
+- label: static_partitioner
+  y:
+  - 1.0
+  - 1.32
+  - 2.18
+  - 4.34
+  - 6.69

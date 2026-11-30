@@ -1,0 +1,33 @@
+type: bars
+title: Two threads, 100,000 increments each, plain int
+subtitle: 35atomic.cpp with std::atomic<int> replaced by int, built with -O0 on a
+  22-thread machine. Twelve runs; the correct answer is 200,000.
+labelHeader: Run
+valueHeader: Final counter
+items:
+- label: run 1
+  value: 200000
+- label: run 2
+  value: 148423
+- label: run 3
+  value: 192533
+- label: run 4
+  value: 200000
+- label: run 5
+  value: 138668
+- label: run 6
+  value: 196577
+- label: run 7
+  value: 179173
+- label: run 8
+  value: 147079
+- label: run 9
+  value: 200000
+- label: run 10
+  value: 200000
+- label: run 11
+  value: 167614
+- label: run 12
+  value: 200000
+baseline: 200000
+baselineLabel: correct 200,000

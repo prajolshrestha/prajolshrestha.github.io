@@ -1,0 +1,24 @@
+% The snake game's state stack (StateMan): which state is pushed, replaced or
+% popped on each event.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  st/.style 2 args={box={#1}{#2}, minimum width=2.7cm, minimum height=1.05cm},
+  ev/.style={elabel, align=center},
+]
+  \node[st={cPercept}{cPerceptFill}] (menu) {MainMenu\\{\scriptsize Play / Exit}};
+  \node[st={cControl}{cControlFill}, right=2.9cm of menu] (play) {GamePlay\\{\scriptsize move, eat, grow}};
+  \node[st={cLearn}{cLearnFill}, above=1.5cm of play] (pause) {PauseGame\\{\scriptsize drawn over GamePlay}};
+  \node[st={cPlan}{cPlanFill}, right=2.9cm of play] (over) {GameOver\\{\scriptsize Retry / Exit}};
+
+  \draw[flow] (menu) -- node[ev, above=2pt] {Enter on Play} node[ev, below=2pt] {\texttt{Add(..., true)}} (play);
+  \draw[flow] ([xshift=-0.45cm]play.north) -- node[ev, left=2pt] {Escape\\\texttt{Add(Pause)}} ([xshift=-0.45cm]pause.south);
+  \draw[flow] ([xshift=0.45cm]pause.south) -- node[ev, right=2pt] {Escape\\\texttt{PopCurrent()}} ([xshift=0.45cm]play.north);
+  \draw[flow] (play) -- node[ev, above=2pt] {wall or self hit} node[ev, below=2pt] {\texttt{Add(..., true)}} (over);
+  \draw[flow] (over.south) -- ++(0,-0.9) -| node[ev, below=2pt, pos=0.25] {Enter on Retry: \texttt{Add(GamePlay, true)}} (play.south);
+
+  \node[elabel, below=1.75cm of menu, align=left, text width=4.3cm] (key) {\texttt{true} = replace the top of the stack;\\without it the old state is only paused};
+\end{tikzpicture}
+\end{document}

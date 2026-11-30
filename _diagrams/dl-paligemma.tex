@@ -1,0 +1,41 @@
+% PaliGemma as assembled in 09_paligemma_from_scratch: a SigLIP vision
+% encoder and a linear projector turn the image into tokens, which join the
+% prompt's token embeddings as one sequence for the Gemma decoder.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  st/.style 2 args={box={#1}{#2}, minimum width=3.6cm, minimum height=0.95cm, font=\footnotesize},
+  tok/.style 2 args={draw=#1, fill=#2, line width=0.6pt, minimum width=0.34cm, minimum height=0.34cm, inner sep=0pt},
+]
+  % vision column
+  \node[st={groupline}{groupfill}] (img) at (0,0) {image\\{\scriptsize $224 \times 224 \times 3$}};
+  \node[st={cPercept}{cPerceptFill}] (patch) at (0,-1.45) {patch embedding\\{\scriptsize Conv2d, kernel = stride = patch}};
+  \node[st={cPercept}{cPerceptFill}] (vit) at (0,-2.9) {SigLIP encoder\\{\scriptsize ViT layers + position embedding}};
+  \node[st={cLearn}{cLearnFill}] (projn) at (0,-4.35) {linear projector\\{\scriptsize vision width $\to$ Gemma width}};
+  \foreach \a/\b in {img/patch, patch/vit, vit/projn} \draw[flow] (\a) -- (\b);
+
+  % text column
+  \node[st={cPlan}{cPlanFill}] (prompt) at (6.2,-1.45) {prompt text\\{\scriptsize e.g.\ ``caption en''}};
+  \node[st={cPlan}{cPlanFill}] (temb) at (6.2,-2.9) {tokenizer +\\Gemma token embeddings};
+  \draw[flow] (prompt) -- (temb);
+
+  % merged sequence
+  \foreach \i in {0,...,5} \node[tok={cLearn}{cLearnFill}] (im\i) at ({-0.85+\i*0.4},-5.9) {};
+  \node[font=\footnotesize, text=muted] (dots) at (3.1,-5.9) {$\cdots$};
+  \foreach \i in {0,...,4} \node[tok={cPlan}{cPlanFill}] (tx\i) at ({5.4+\i*0.4},-5.9) {};
+  \node[elabel, below=3pt of $(im2)!0.5!(im3)$] {image tokens, scaled by $1/\sqrt{d}$};
+  \node[elabel, below=3pt of tx2] {[BOS] + prompt};
+  \draw[flow, draw=cLearn] (projn) -- ($(im2)!0.5!(im3)+(0,0.17)$);
+  \draw[flow, draw=cPlan] (temb.south) -- (tx2.north);
+  \node[elabel, above=2pt of dots] {one sequence};
+
+  % decoder and generation loop
+  \node[st={cControl}{cControlFill}, minimum width=8.6cm, minimum height=1.1cm] (gemma) at (3.1,-7.75) {Gemma decoder\\{\scriptsize RMSNorm, rotary positions, KV cache; image + prompt attend to each other in full}};
+  \draw[flow] (dots.south) ++(0,-0.05) -- (gemma.north);
+  \node[st={groupline}{groupfill}] (next) at (3.1,-9.35) {next text token\\{\scriptsize sampled (temperature, top-p)}};
+  \draw[flow] (gemma) -- (next);
+  \draw[feedback] (next.east) -- ++(4.3,0) |- node[elabel, pos=0.25, right] {append and repeat} (tx4.east);
+\end{tikzpicture}
+\end{document}

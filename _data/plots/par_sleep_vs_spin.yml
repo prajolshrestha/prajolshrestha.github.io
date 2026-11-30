@@ -1,0 +1,16 @@
+type: bars
+title: 'Eight threads, uneven jobs: wall time'
+subtitle: Same partitioners, two ways of simulating work. sleep_for adds about 80
+  µs per call on this machine, which hides most of the imbalance.
+unit: s
+labelHeader: Program
+valueHeader: Seconds
+items:
+- label: sleep_for, static
+  value: 6.12
+- label: sleep_for, dynamic
+  value: 4.93
+- label: busy-wait, static
+  value: 3.06
+- label: busy-wait, dynamic
+  value: 1.78

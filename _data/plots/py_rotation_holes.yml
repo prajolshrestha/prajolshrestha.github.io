@@ -1,0 +1,12 @@
+type: lines
+title: Holes left by forward mapping
+subtitle: A 40×40 all-ones image rotated with rotate_any_matrix's forward mapping (centre fixed to (h−1)/2). Share of pixels inside the central disc of radius 15 left empty.
+xlabel: rotation angle (degrees)
+unit: "%"
+x: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90]
+ymin: 0
+series:
+  - label: forward mapping
+    y: [0.0, 0.6, 2.8, 5.0, 7.8, 11.2, 13.4, 15.6, 17.9, 18.0, 17.9, 15.6, 13.4, 11.2, 7.8, 5.0, 2.8, 0.6, 0.0]
+  - label: inverse mapping
+    y: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

@@ -1,0 +1,27 @@
+% From hello.cpp to an executable: the four phases g++ runs, with the sizes
+% measured for the repository's hello.cpp (g++ 13, x86-64 Linux).
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  file/.style 2 args={box={#1}{#2}, minimum width=2.6cm, minimum height=1.25cm, inner ysep=4pt},
+  cmd/.style={elabel, font=\scriptsize\ttfamily, text=muted},
+]
+  \node[file={cPercept}{cPerceptFill}] (cpp) {\texttt{hello.cpp}\\{\scriptsize 9 lines}};
+  \node[file={cPercept}{cPerceptFill}, right=1.55cm of cpp] (ii) {\texttt{hello.ii}\\{\scriptsize 36{,}593 lines}};
+  \node[file={cPlan}{cPlanFill}, right=1.55cm of ii] (s) {\texttt{hello.s}\\{\scriptsize 63 lines of asm}};
+  \node[file={cLearn}{cLearnFill}, right=1.55cm of s] (o) {\texttt{hello.o}\\{\scriptsize 1{,}896 bytes}};
+  \node[file={cControl}{cControlFill}, right=1.55cm of o] (exe) {\texttt{hello}\\{\scriptsize 16 KB dynamic}\\{\scriptsize 2.3 MB static}};
+
+  \draw[flow] (cpp) -- node[elabel, above=2pt] {preprocess} node[cmd, below=2pt] {-E} (ii);
+  \draw[flow] (ii) -- node[elabel, above=2pt] {compile} node[cmd, below=2pt] {-S} (s);
+  \draw[flow] (s) -- node[elabel, above=2pt] {assemble} node[cmd, below=2pt] {-c} (o);
+  \draw[flow] (o) -- node[elabel, above=2pt] {link} node[cmd, below=2pt] {(default)} (exe);
+
+  \node[elabel, below=0.35cm of ii, align=center, text width=3.2cm] {\texttt{\#include <iostream>}\\pasted in, macros expanded};
+  \node[elabel, below=0.35cm of s, align=center, text width=3.0cm] {C++ turned into\\x86-64 instructions};
+  \node[elabel, below=0.35cm of o, align=center, text width=3.0cm] {machine code;\\\texttt{std::cout} still\\an unresolved symbol};
+  \node[elabel, below=0.35cm of exe, align=center, text width=3.0cm] {symbols resolved\\against libstdc++};
+\end{tikzpicture}
+\end{document}

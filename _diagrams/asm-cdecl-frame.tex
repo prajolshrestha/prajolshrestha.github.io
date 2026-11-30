@@ -1,0 +1,42 @@
+% The cdecl stack frame of times2 in 09_pass_and_return_value.asm, right after
+% its prologue. Addresses follow the course's stepper (esp starts at 0xffffd5f0).
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  slot/.style 2 args={base, draw=#1, fill=#2, line width=0.8pt, minimum width=4.4cm, minimum height=0.95cm, font=\small, inner sep=3pt},
+  addr/.style={font=\scriptsize\ttfamily, text=muted, anchor=east},
+  off/.style={font=\small\ttfamily, text=ink, anchor=east},
+  who/.style={font=\scriptsize, text=muted, anchor=west, align=left},
+]
+  \node[slot={groupline}{groupfill}] (s0) at (0,0)     {\textit{caller's data}};
+  \node[slot={cPercept}{cPerceptFill}, below=0pt of s0] (s1) {argument: \texttt{21}};
+  \node[slot={cPlan}{cPlanFill}, below=0pt of s1] (s2) {return address \texttt{0x08049007}};
+  \node[slot={cLearn}{cLearnFill}, below=0pt of s2] (s3) {saved \texttt{ebp} (caller's)};
+  \node[slot={groupline}{groupfill}, below=0pt of s3, dashed] (s4) {locals, if any (\texttt{sub esp, n})};
+
+  % Addresses on the far left, ebp offsets just left of the slots.
+  \foreach \s/\a/\o in {s1/ffffd5ec/{[ebp+8]}, s2/ffffd5e8/{[ebp+4]}, s3/ffffd5e4/{[ebp]}} {
+    \node[off] at ($(\s.west)+(-0.15,0)$) {\o};
+    \node[addr] at ($(\s.west)+(-1.55,0)$) {\a};
+  }
+  \node[off, text=muted] at ($(s4.west)+(-0.15,0)$) {[ebp-4]};
+
+  % Who put each slot there.
+  \node[who] at ($(s1.east)+(0.25,0)$) {\texttt{push 21} \quad caller};
+  \node[who] at ($(s2.east)+(0.25,0)$) {\texttt{call times2} \quad pushes \texttt{eip}};
+  \node[who] at ($(s3.east)+(0.25,0)$) {\texttt{push ebp; mov ebp, esp}\\prologue};
+  \node[who] at ($(s4.east)+(0.25,0)$) {callee's scratch space};
+
+  % ebp and esp markers: both hold the address of the saved-ebp slot.
+  \draw[flow, draw=cLearn] ($(s3.west)+(-3.95,0)$) node[left, text=cLearn, font=\small\bfseries] {ebp, esp} -- ($(s3.west)+(-2.85,0)$);
+  \node[elabel, anchor=north east, align=right] at ($(s3.west)+(-2.85,-0.3)$) {both $=$ \texttt{0xffffd5e4}\\until locals are made};
+
+  % Growth arrow.
+  \draw[-{Stealth[round]}, line width=1pt, draw=muted] ($(s0.north east)+(4.9,0)$) -- ($(s4.south east)+(4.9,0)$)
+    node[midway, right, font=\scriptsize, text=muted, align=left] {stack grows\\toward lower\\addresses};
+  \node[font=\scriptsize, text=muted] at ($(s0.north)+(0,0.3)$) {higher addresses};
+  \node[font=\scriptsize, text=muted] at ($(s4.south)+(0,-0.3)$) {lower addresses};
+\end{tikzpicture}
+\end{document}
