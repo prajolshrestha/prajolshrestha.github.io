@@ -1,0 +1,90 @@
+# Drives the /learning/ table of contents.
+# Set `available: true` on a course once its pages exist under _learning/.
+tracks:
+  - name: Programming languages
+    blurb: Working from first principles in each language, with runnable exercises.
+    courses:
+      - title: C
+        slug: c
+        summary: Pointers, structs, manual memory, and a first taste of threads.
+        lessons: 7
+        status: working on it
+        available: false
+      - title: C++
+        slug: cpp
+        summary: Language basics through build systems, ending in an SFML snake game.
+        lessons: 18
+        status: basics done, projects in progress
+        available: false
+      - title: Rust
+        slug: rust
+        summary: Cargo, ownership, control flow and loops from the ground up.
+        lessons: 6
+        status: basics started
+        available: false
+      - title: Python
+        slug: python
+        summary: Basics to dunder methods, decorators, metaclasses and Numba.
+        lessons: 13
+        status: periodic revision
+        available: false
+      - title: Assembly
+        slug: assembly
+        summary: x86 32-bit — jumps, the stack, functions, and calling C.
+        lessons: 11
+        status: x86-32 basics done, 64-bit coming soon
+        available: false
+      - title: Bash scripting
+        slug: bash
+        summary: Control flow, I/O redirection, debugging, and driving Python.
+        lessons: 6
+        status: basics completed
+        available: false
+      - title: Data structures & patterns
+        slug: data-structures-and-patterns
+        summary: Linked lists plus singleton and factory patterns in C++ and Python.
+        lessons: 5
+        status: revision started
+        available: false
+  - name: Accelerated computing & deep learning
+    blurb: Getting real speedups out of GPUs, then building networks on top.
+    courses:
+      - title: CUDA
+        slug: cuda
+        summary: Five classic GPU kernels, each optimised step by step.
+        lessons: 5
+        status: basics started
+        available: true
+      - title: Parallel C++
+        slug: parallel-cpp
+        summary: Splitting work across threads when jobs are uneven.
+        lessons: 2
+        status: basics started, OpenMP and MPI planned
+        available: false
+      - title: Deep learning
+        slug: deep-learning
+        summary: Tensors, layers and architectures in PyTorch, CUDA and LibTorch.
+        lessons: 13
+        status: in progress
+        available: false
+  - name: Mathematics & optimization
+    blurb: The maths that the rest of the work stands on, worked by hand in code.
+    courses:
+      - title: Linear algebra
+        slug: linear-algebra
+        summary: Vectors and matrices through eigendecomposition, SVD and quadratic forms.
+        lessons: 14
+        status: advanced done, revision required
+        available: false
+      - title: Convex optimization
+        slug: convex-optimization
+        summary: Convex sets and duality up to MPC, stochastic MPC and autograd.
+        lessons: 14
+        status: in progress
+        available: false
+      - title: Geometry
+        slug: geometry
+        summary: Geometric objects and predicates with Shapely.
+        lessons: 1
+        status: basics started
+        available: false

@@ -1,0 +1,48 @@
+---
+layout: default
+---
+{% include learning_styles.liquid %}
+{% assign lessons = site.learning | where: "course", page.slug | sort: "order" %}
+
+<div class="post">
+  <nav class="lrn-crumbs" aria-label="Breadcrumb">
+    <a href="{{ '/learning/' | relative_url }}">Learning</a>
+    <span class="sep">&rsaquo;</span>
+    <span>{{ page.title }}</span>
+  </nav>
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+
+  <article>
+    {{ content }}
+
+    <h2>Lessons</h2>
+    <ol class="lrn-lessons">
+      {% for l in lessons %}
+        <li>
+          <a href="{{ l.url | relative_url }}">
+            <span class="num">{{ l.order }}</span>
+            <span class="txt">{{ l.title }}<small>{{ l.description }}</small></span>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+
+    {% if page.repo_path %}
+      <p class="lrn-src">
+        <a href="{{ site.learning_repo }}/tree/{{ site.learning_branch }}/{{ page.repo_path }}" target="_blank" rel="external nofollow noopener">Browse this course's code on GitHub &rarr;</a>
+      </p>
+    {% endif %}
+  </article>
+
+  <nav class="lrn-nav">
+    <a class="prev" href="{{ '/learning/' | relative_url }}"><span class="dir">&larr; Back</span>All courses</a>
+    {% if lessons.size > 0 %}
+      {% assign first = lessons[0] %}
+      <a class="next" href="{{ first.url | relative_url }}"><span class="dir">Start &rarr;</span>{{ first.title }}</a>
+    {% endif %}
+  </nav>
+</div>

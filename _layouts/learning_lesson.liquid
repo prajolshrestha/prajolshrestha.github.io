@@ -1,0 +1,63 @@
+---
+layout: default
+---
+{% include learning_styles.liquid %}
+{% assign course_url = '/learning/' | append: page.course | append: '/' %}
+{% assign lessons = site.learning | where: "course", page.course | sort: "order" %}
+
+<div class="post">
+  <nav class="lrn-crumbs" aria-label="Breadcrumb">
+    <a href="{{ '/learning/' | relative_url }}">Learning</a>
+    <span class="sep">&rsaquo;</span>
+    <a href="{{ course_url | relative_url }}">{{ page.course_title }}</a>
+    <span class="sep">&rsaquo;</span>
+    <span>{{ page.title }}</span>
+  </nav>
+
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+  </header>
+
+  <article>
+    {% if page.objectives %}
+      <div class="lrn-box">
+        <strong>What you'll learn</strong>
+        <ul>
+          {% for item in page.objectives %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {{ content }}
+
+    {% if page.source %}
+      <p class="lrn-src">
+        <a href="{{ site.learning_repo }}/blob/{{ site.learning_branch }}/{{ page.source }}" target="_blank" rel="external nofollow noopener">View source on GitHub &rarr;</a>
+      </p>
+    {% endif %}
+  </article>
+
+  {% assign idx = -1 %}
+  {% for l in lessons %}
+    {% if l.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}
+  {% endfor %}
+  {% assign previdx = idx | minus: 1 %}
+  {% assign nextidx = idx | plus: 1 %}
+
+  <nav class="lrn-nav">
+    {% if idx > 0 %}
+      {% assign prev = lessons[previdx] %}
+      <a class="prev" href="{{ prev.url | relative_url }}"><span class="dir">&larr; Previous</span>{{ prev.title }}</a>
+    {% else %}
+      <a class="prev" href="{{ course_url | relative_url }}"><span class="dir">&larr; Back</span>{{ page.course_title }} overview</a>
+    {% endif %}
+
+    {% if nextidx < lessons.size %}
+      {% assign next = lessons[nextidx] %}
+      <a class="next" href="{{ next.url | relative_url }}"><span class="dir">Next &rarr;</span>{{ next.title }}</a>
+    {% else %}
+      <a class="next" href="{{ '/learning/' | relative_url }}"><span class="dir">Finished &rarr;</span>Back to all courses</a>
+    {% endif %}
+  </nav>
+</div>

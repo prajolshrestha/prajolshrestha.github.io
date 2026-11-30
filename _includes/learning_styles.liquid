@@ -1,0 +1,61 @@
+{% comment %}Shared styling for the Learning section. Theme-aware via al-folio CSS variables; mobile-first.{% endcomment %}
+<style>
+  .lrn-crumbs {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    color: var(--global-text-color);
+    opacity: 0.75;
+    word-wrap: break-word;
+  }
+  .lrn-crumbs a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--global-divider-color); }
+  .lrn-crumbs a:hover { color: var(--global-theme-color, #2a78d6); }
+  .lrn-crumbs .sep { margin: 0 0.4rem; opacity: 0.6; }
+
+  .lrn-track { margin: 2.2rem 0 1rem; }
+  .lrn-track h2 { margin-bottom: 0.2rem; }
+  .lrn-track .blurb { opacity: 0.75; margin-bottom: 1rem; }
+
+  .lrn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .lrn-card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px; padding: 1rem;
+    background: var(--global-card-bg-color, transparent);
+    color: inherit; text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  a.lrn-card:hover { transform: translateY(-2px); border-color: var(--global-theme-color, #2a78d6); }
+  .lrn-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+  .lrn-card .sum { font-size: 0.88rem; opacity: 0.8; flex-grow: 1; margin-bottom: 0.7rem; }
+  .lrn-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.75rem; }
+  .lrn-pill { border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 0.1rem 0.55rem; opacity: 0.85; }
+  .lrn-pill.soon { opacity: 0.6; font-style: italic; }
+
+  .lrn-lessons { list-style: none; padding: 0; margin: 1rem 0; }
+  .lrn-lessons li { border-bottom: 1px solid var(--global-divider-color); }
+  .lrn-lessons li:first-child { border-top: 1px solid var(--global-divider-color); }
+  .lrn-lessons a { display: flex; gap: 0.75rem; padding: 0.7rem 0.2rem; color: inherit; text-decoration: none; align-items: baseline; }
+  .lrn-lessons a:hover { color: var(--global-theme-color, #2a78d6); }
+  .lrn-lessons .num { opacity: 0.55; font-variant-numeric: tabular-nums; min-width: 1.6rem; }
+  .lrn-lessons .txt small { display: block; opacity: 0.7; }
+
+  .lrn-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); }
+  .lrn-nav a {
+    flex: 1 1 45%; min-width: 150px;
+    border: 1px solid var(--global-divider-color); border-radius: 8px;
+    padding: 0.6rem 0.8rem; color: inherit; text-decoration: none; font-size: 0.85rem;
+  }
+  .lrn-nav a:hover { border-color: var(--global-theme-color, #2a78d6); color: var(--global-theme-color, #2a78d6); }
+  .lrn-nav .dir { display: block; opacity: 0.6; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .lrn-nav .next { text-align: right; }
+
+  .lrn-src { margin-top: 1.5rem; font-size: 0.85rem; }
+  .lrn-box { border-left: 3px solid var(--global-theme-color, #2a78d6); padding: 0.1rem 0 0.1rem 0.9rem; margin: 1.2rem 0; }
+  .lrn-box.try { border-left-color: #eb6834; }
+
+  @media (max-width: 576px) {
+    .lrn-grid { grid-template-columns: 1fr; }
+    .lrn-nav a { flex: 1 1 100%; }
+    .lrn-nav .next { text-align: left; }
+  }
+</style>

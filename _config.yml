@@ -188,7 +188,14 @@ newsletter:
 # Collections
 # -----------------------------------------------------------------------------
 
+# Source repo backing the /learning/ section
+learning_repo: https://github.com/prajolshrestha/programming-and-maths-Problems
+learning_branch: master
+
 collections:
+  learning:
+    output: true
+    permalink: /learning/:path/
   news:
     defaults:
       layout: post
