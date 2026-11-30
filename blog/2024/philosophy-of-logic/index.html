@@ -433,7 +433,77 @@ ninja.data = [{
             window.location.href = "/blog/2024/wsl2-tutorial/";
           
         },
-      },{id: "learning-c-from-scratch",
+      },{id: "learning-assembly-from-scratch",
+          title: 'Assembly from scratch',
+          description: "x86 32-bit assembly on Linux, one instruction at a time — registers, system calls, jumps and flags, memory, the stack, functions, and calling C.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/";
+            },},{id: "learning-registers-and-the-exit-system-call",
+          title: 'Registers and the exit system call',
+          description: "Four instructions, no libraries — a program that asks the kernel to exit with a status of its choosing.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/01-registers-and-exit/";
+            },},{id: "learning-hello-world-and-the-data-section",
+          title: 'Hello, world and the data section',
+          description: "Bytes in the data section, a write system call, and the assembler computing a string&#39;s length for you.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/02-hello-world/";
+            },},{id: "learning-jumps-flags-and-loops",
+          title: 'Jumps, flags and loops',
+          description: "There is no if and no while — only a comparison that sets flags, and a jump that reads them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/03-jumps-and-flags/";
+            },},{id: "learning-memory-and-the-stack",
+          title: 'Memory and the stack',
+          description: "Writing single bytes into the data section, then making room on the stack by moving esp.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/04-memory-and-the-stack/";
+            },},{id: "learning-functions-with-call-and-ret",
+          title: 'Functions with call and ret',
+          description: "A function call is a push and a jump; a return is a pop and a jump. Building one by hand shows exactly that.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/05-call-and-ret/";
+            },},{id: "learning-arguments-and-return-values",
+          title: 'Arguments and return values',
+          description: "Passing a value on the stack, finding it at [ebp + 8], and returning in eax — the cdecl calling convention.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/06-arguments-and-return-values/";
+            },},{id: "learning-calling-c-and-being-called-from-c",
+          title: 'Calling C, and being called from C',
+          description: "printf from assembly, an assembly function from C, and what GCC&#39;s own call site reveals about the calling convention.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/assembly/07-calling-c/";
+            },},{id: "learning-bash-scripting-from-scratch",
+          title: 'Bash scripting from scratch',
+          description: "Scripts that read input, branch, loop, fail loudly and drive other programs — with the quoting and redirection rules that trip everyone up.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/";
+            },},{id: "learning-input-output-and-redirection",
+          title: 'Input, output and redirection',
+          description: "echo, read and command substitution — then the three file descriptors every program has, and how &gt; , 2&gt;&amp;1 and | rewire them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/01-input-output-and-redirection/";
+            },},{id: "learning-conditions-test-and-case",
+          title: 'Conditions, test and case',
+          description: "if runs a command and branches on its exit status — which is why an empty answer is reported as zero.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/02-conditions/";
+            },},{id: "learning-loops",
+          title: 'Loops',
+          description: "for over a list, while with arithmetic, and why {1..$n} does not do what it looks like.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/03-loops/";
+            },},{id: "learning-exit-statuses-and-debugging",
+          title: 'Exit statuses and debugging',
+          description: "Tracing scripts with set -x, reading $? at the right moment, and making scripts stop at the first error.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/04-debugging/";
+            },},{id: "learning-driving-a-python-program-from-bash",
+          title: 'Driving a Python program from Bash',
+          description: "A launcher script that sets up and runs a Bézier curve fit — and how to make it work on any machine.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/bash/05-driving-python/";
+            },},{id: "learning-c-from-scratch",
           title: 'C from scratch',
           description: "Bytes, addresses, pointers and the heap — then recursion, function pointers and threads, each with the bug a real compiler or a real crash would teach.",
           section: "Learning",handler: () => {
@@ -528,6 +598,81 @@ ninja.data = [{
           description: "Getting exact derivatives of any function you can write in code — the tool that lets gradient descent work on problems with no formula.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/convex-optimization/11-beyond-convexity-autograd/";
+            },},{id: "learning-c-from-scratch",
+          title: 'C++ from scratch',
+          description: "From the first main() to move semantics, virtual dispatch, threads and the build toolchain — ending with a snake game you can play right here.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/";
+            },},{id: "learning-first-programs",
+          title: 'First programs',
+          description: "main, printing, variables and auto, conditions, std::array and the three kinds of loop.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/01-first-programs/";
+            },},{id: "learning-functions-overloading-and-templates",
+          title: 'Functions, overloading and templates',
+          description: "One name, many types — first by writing each version by hand, then by letting the compiler write them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/02-functions-and-templates/";
+            },},{id: "learning-iterators-algorithms-and-the-standard-library",
+          title: 'Iterators, algorithms and the standard library',
+          description: "Positions instead of indices, half-open ranges, sorting, spans, random numbers and reading files.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/03-iterators-and-algorithms/";
+            },},{id: "learning-std-vector-and-how-it-grows",
+          title: 'std::vector and how it grows',
+          description: "Size versus capacity, the doubling strategy, and why push_back is fast on average but occasionally slow.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/04-vectors/";
+            },},{id: "learning-references-and-pointers",
+          title: 'References and pointers',
+          description: "A copy is a new object, a reference is a new name, and a pointer is a new object that holds an address.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/05-references-and-pointers/";
+            },},{id: "learning-the-heap-and-smart-pointers",
+          title: 'The heap and smart pointers',
+          description: "new and delete by hand, then unique_ptr and shared_ptr, which make ownership part of the type.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/06-heap-and-smart-pointers/";
+            },},{id: "learning-classes-constructors-and-destructors",
+          title: 'Classes, constructors and destructors',
+          description: "Bundling data with behaviour, controlling how objects are created, copied and destroyed, and letting the compiler write comparisons.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/07-classes/";
+            },},{id: "learning-move-semantics-and-emplace-back",
+          title: 'Move semantics and emplace_back',
+          description: "Stealing a temporary&#39;s resources instead of copying them — and the one keyword that decides whether std::vector will let you.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/08-move-semantics/";
+            },},{id: "learning-inheritance-and-polymorphism",
+          title: 'Inheritance and polymorphism',
+          description: "Reusing a base class, then calling the right override through a base reference — what virtual really costs, and the diamond problem.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/09-inheritance-and-polymorphism/";
+            },},{id: "learning-class-templates-lambdas-constexpr-and-concepts",
+          title: 'Class templates, lambdas, constexpr and concepts',
+          description: "Generic containers, functions as objects, work done at compile time, and templates that state their requirements.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/10-generic-and-functional/";
+            },},{id: "learning-threads-mutexes-and-atomics",
+          title: 'Threads, mutexes and atomics',
+          description: "Running work in parallel, and the data race that silently loses updates when two threads share a counter.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/11-concurrency/";
+            },},{id: "learning-the-compiler-linker-make-and-cmake",
+          title: 'The compiler, linker, make and CMake',
+          description: "What g++ actually does to a source file, how headers and libraries fit together, and what optimisation levels can and cannot do.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/12-build-tools/";
+            },},{id: "learning-finding-memory-bugs",
+          title: 'Finding memory bugs',
+          description: "Off-by-one reads, leaks, double frees, use-after-free and heap overruns — and which tool catches which.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/13-debugging/";
+            },},{id: "learning-project-a-snake-game-with-sfml",
+          title: 'Project: a snake game with SFML',
+          description: "A complete game built from the course&#39;s pieces — a state stack of unique_ptrs, virtual functions, a fixed-timestep loop and a snake that recycles its tail. Playable below.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cpp/14-snake-game/";
             },},{id: "learning-cuda-from-scratch",
           title: 'CUDA from scratch',
           description: "Five classic GPU kernels — vector addition, matrix multiplication, reduction, convolution and histogram — each written naively first, then optimised step by step.",
@@ -558,9 +703,34 @@ ninja.data = [{
           description: "What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/cuda/05-histogram/";
+            },},{id: "learning-data-structures-amp-design-patterns",
+          title: 'Data structures &amp;amp; design patterns',
+          description: "Indexing and the cost of loops, a linked list built pointer by pointer, and two creational patterns — singleton and factory — in C++ and Python.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/";
+            },},{id: "learning-indexing-and-the-triple-loop",
+          title: 'Indexing and the triple loop',
+          description: "A matrix is a flat strip of numbers. Multiplying two by hand in Python shows how indices map to memory — and what n³ loop iterations cost.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/01-indexing-and-loops/";
+            },},{id: "learning-a-singly-linked-list",
+          title: 'A singly linked list',
+          description: "Nodes scattered across the heap, held together by one pointer each. Insert, delete and reverse are all a matter of rewiring.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/02-singly-linked-list/";
+            },},{id: "learning-the-singleton-pattern",
+          title: 'The singleton pattern',
+          description: "One instance, created on first use — in C++ and Python, including the race that lets two instances slip through and the one-line fix.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/03-singleton/";
+            },},{id: "learning-the-factory-pattern",
+          title: 'The factory pattern',
+          description: "Let one function decide which class to build. Plus what AddressSanitizer and two warning flags find in the repository&#39;s version, and a fix.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/data-structures-and-patterns/04-factory/";
             },},{id: "learning-deep-learning-from-scratch",
           title: 'Deep learning from scratch',
-          description: "Tensors, layers and the architectures built from them — linear layers, convolutions, embeddings, normalisation, ResNets and U-Nets — in PyTorch and LibTorch.",
+          description: "Tensors, layers and the architectures built from them — from ResNets and U-Nets to a framework written in NumPy, transformers, diffusion and a vision-language model.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/deep-learning/";
             },},{id: "learning-tensors-shapes-and-views",
@@ -603,6 +773,76 @@ ninja.data = [{
           description: "The same training loop in C++ on the GPU, and why its loss falls in a perfectly straight line.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/deep-learning/08-libtorch/";
+            },},{id: "learning-numpy-patterns-and-a-batch-generator",
+          title: 'NumPy patterns and a batch generator',
+          description: "Drawing images without a single loop, and feeding a network one shuffled, augmented batch at a time.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/09-numpy-patterns-and-batches/";
+            },},{id: "learning-a-neural-network-in-pure-numpy",
+          title: 'A neural network in pure NumPy',
+          description: "Every layer is a forward and a backward method. Write four of them and backpropagation falls out.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/10-a-network-in-numpy/";
+            },},{id: "learning-convolution-pooling-and-optimizers-in-numpy",
+          title: 'Convolution, pooling and optimizers in NumPy',
+          description: "The backward passes of convolution and max pooling, sensible weight initialisation, and SGD with momentum and Adam.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/11-convolution-and-pooling-in-numpy/";
+            },},{id: "learning-recurrent-networks-in-numpy",
+          title: 'Recurrent networks in NumPy',
+          description: "A hidden state carried through time, backpropagation through time, and why long sequences make gradients vanish.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/12-recurrent-networks/";
+            },},{id: "learning-training-a-classifier-in-pytorch",
+          title: 'Training a classifier in PyTorch',
+          description: "Cracks in solar cells — a ResNet, a data pipeline, a trainer with validation and checkpoints, and what the loss curves say.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/13-training-a-classifier/";
+            },},{id: "learning-regression-l1-loss-and-adam",
+          title: 'Regression, L1 loss and Adam',
+          description: "Fitting a straight line in PyTorch, and why the parameters never quite settle.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/14-regression-and-adam/";
+            },},{id: "learning-attention-and-the-transformer",
+          title: 'Attention and the transformer',
+          description: "Translation from English to Italian with a transformer built from its parts — attention, masks, positional encodings and pre-norm residual blocks.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/15-attention-and-the-transformer/";
+            },},{id: "learning-diffusion-models",
+          title: 'Diffusion models',
+          description: "Stable Diffusion&#39;s parts rebuilt — CLIP, a VAE, a UNet with attention, and the DDPM sampler that turns noise into an image.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/16-diffusion/";
+            },},{id: "learning-a-vision-language-model-paligemma",
+          title: 'A vision-language model — PaliGemma',
+          description: "Images become tokens, tokens join the prompt, and a decoder-only language model answers — with rotary positions, RMSNorm and a KV cache.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/17-paligemma/";
+            },},{id: "learning-geometry-from-scratch",
+          title: 'Geometry from scratch',
+          description: "Points, lines and polygons with Shapely — what each object stores, how its area, length and centroid are computed, and how to ask whether two shapes touch.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/";
+            },},{id: "learning-points-and-lines",
+          title: 'Points and lines',
+          description: "Shapely&#39;s Point and LineString, what distance means in a flat plane, and why a line&#39;s centroid is not the average of its vertices.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/01-points-and-lines/";
+            },},{id: "learning-polygons-and-holes",
+          title: 'Polygons and holes',
+          description: "How Shapely stores a polygon, how its area is computed with the shoelace formula, and what a hole does to area and centroid.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/02-polygons/";
+            },},{id: "learning-collections-convex-hulls-and-validity",
+          title: 'Collections, convex hulls and validity',
+          description: "MultiPoint, MultiLineString and MultiPolygon; computing a convex hull; and why the notebook&#39;s MultiPolygon is invalid.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/03-collections-and-validity/";
+            },},{id: "learning-spatial-predicates",
+          title: 'Spatial predicates',
+          description: "Asking whether two shapes intersect, touch, overlap or contain each other — and the DE-9IM matrix that answers all of these at once.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/geometry/04-spatial-predicates/";
             },},{id: "learning-linear-algebra-from-scratch",
           title: 'Linear algebra from scratch',
           description: "Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.",
@@ -663,6 +903,116 @@ ninja.data = [{
           description: "The surface xᵀAx — bowl, saddle or trough — and how the eigenvalues decide which.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/linear-algebra/11-quadratic-forms/";
+            },},{id: "learning-parallel-c-from-scratch",
+          title: 'Parallel C++ from scratch',
+          description: "Splitting a loop across CPU threads with oneTBB, and why the way the work is divided matters as much as the number of threads.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/parallel-cpp/";
+            },},{id: "learning-parallel-for-and-partitioners",
+          title: 'parallel_for and partitioners',
+          description: "Turning a loop into parallel work with oneTBB, and what a partitioner decides on your behalf.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/parallel-cpp/01-parallel-for-and-partitioners/";
+            },},{id: "learning-uneven-jobs-and-work-stealing",
+          title: 'Uneven jobs and work stealing',
+          description: "When job lengths vary, a fixed split leaves threads idle. Work stealing fixes it — and the measurements match the arithmetic.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/parallel-cpp/02-uneven-jobs-and-work-stealing/";
+            },},{id: "learning-python-from-scratch",
+          title: 'Python from scratch',
+          description: "From data types and iterators to decorators, metaclasses and asyncio — then NumPy, Bézier curves and the GPU.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/";
+            },},{id: "learning-data-types-and-operators",
+          title: 'Data types and operators',
+          description: "Six built-in types, which of them can change, and the difference between equal and identical.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/01-data-types-and-operators/";
+            },},{id: "learning-iterables-iterators-and-generators",
+          title: 'Iterables, iterators and generators',
+          description: "What a for loop actually calls, and why the repository&#39;s MyRange can only be used once.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/02-iterables-and-iterators/";
+            },},{id: "learning-dunder-methods-and-operator-overloading",
+          title: 'Dunder methods and operator overloading',
+          description: "How len(), [], + and &lt; find their way to methods you write yourself.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/03-dunder-methods/";
+            },},{id: "learning-references-and-copies",
+          title: 'References and copies',
+          description: "Names point at objects. Assignment, copy.copy and copy.deepcopy differ only in how many objects they create.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/04-references-and-copies/";
+            },},{id: "learning-getters-setters-and-property",
+          title: 'Getters, setters and @property',
+          description: "Adding validation to an attribute without changing a single line of the code that uses it.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/05-properties/";
+            },},{id: "learning-decorators",
+          title: 'Decorators',
+          description: "Functions that take a function and return a better one — and where the stray None in the output comes from.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/06-decorators/";
+            },},{id: "learning-metaclasses",
+          title: 'Metaclasses',
+          description: "Classes are objects too, and a metaclass decides what happens when you call one.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/07-metaclasses/";
+            },},{id: "learning-concurrency-with-asyncio",
+          title: 'Concurrency with asyncio',
+          description: "One thread, many tasks: how awaiting overlaps waits, turning ten seconds into five.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/08-asyncio/";
+            },},{id: "learning-command-line-tools-with-argparse",
+          title: 'Command-line tools with argparse',
+          description: "Turning a script into a tool with options, defaults, types and a free --help page.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/09-argparse/";
+            },},{id: "learning-rotating-an-image-with-numpy",
+          title: 'Rotating an image with NumPy',
+          description: "Rotating pixels by hand exposes two classic bugs — an off-by-half centre and holes from forward mapping.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/10-rotating-a-matrix/";
+            },},{id: "learning-bézier-curves-and-the-bernstein-matrix",
+          title: 'Bézier curves and the Bernstein matrix',
+          description: "Smooth curves from a handful of control points, built by repeated interpolation, and fitted to data with one least-squares solve.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/11-bezier-curves/";
+            },},{id: "learning-gpu-kernels-in-python-with-numba",
+          title: 'GPU kernels in Python with Numba',
+          description: "A tiled matrix multiplication with shared memory, written in Python — and three details that decide whether it is correct and how fast it looks.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/python/12-gpu-with-numba/";
+            },},{id: "learning-rust-from-scratch",
+          title: 'Rust from scratch',
+          description: "Cargo, variables and mutability, control flow as expressions, functions and loops — the foundations before ownership.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/";
+            },},{id: "learning-hello-world-and-cargo",
+          title: 'Hello, world and Cargo',
+          description: "Compiling a single file with rustc, then letting Cargo manage the project, the build and the binary.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/01-hello-cargo/";
+            },},{id: "learning-variables-mutability-and-constants",
+          title: 'Variables, mutability and constants',
+          description: "Immutable by default, typed by inference, and checked for overflow — Rust&#39;s variables are stricter than they look.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/02-variables-and-mutability/";
+            },},{id: "learning-control-flow",
+          title: 'Control flow',
+          description: "Conditions must be booleans, the first true branch wins, and if is an expression that produces a value.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/03-control-flow/";
+            },},{id: "learning-functions-statements-and-expressions",
+          title: 'Functions, statements and expressions',
+          description: "Typed parameters, return types, and why the last line of a function has no semicolon.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/04-functions/";
+            },},{id: "learning-loops-and-ranges",
+          title: 'Loops and ranges',
+          description: "loop, while and for — and the half-open range that stops one short.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/rust/05-loops/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",
