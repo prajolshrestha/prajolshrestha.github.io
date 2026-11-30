@@ -653,6 +653,51 @@ ninja.data = [{
           description: "What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/cuda/05-histogram/";
+            },},{id: "learning-deep-learning-from-scratch",
+          title: 'Deep learning from scratch',
+          description: "Tensors, layers and the architectures built from them — linear layers, convolutions, embeddings, normalisation, ResNets and U-Nets — in PyTorch and LibTorch.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/";
+            },},{id: "learning-tensors-shapes-and-views",
+          title: 'Tensors, shapes and views',
+          description: "A tensor is a strip of numbers plus a shape. Reshaping re-reads the strip; transposing changes the walk.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/01-tensors/";
+            },},{id: "learning-linear-layers-and-mlps",
+          title: 'Linear layers and MLPs',
+          description: "Why stacking linear layers buys nothing, and how one ReLU between them changes everything.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/02-linear-layers-and-mlps/";
+            },},{id: "learning-convolution-layers",
+          title: 'Convolution layers',
+          description: "A small kernel slides over the image. Kernel size, stride, padding and dilation decide how big the output is and how far each pixel sees.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/03-convolution/";
+            },},{id: "learning-embeddings-and-patch-embeddings",
+          title: 'Embeddings and patch embeddings',
+          description: "Turning words into vectors by looking up a row, and images into tokens by cutting them into patches.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/04-embeddings/";
+            },},{id: "learning-normalisation-layers",
+          title: 'Normalisation layers',
+          description: "BatchNorm, LayerNorm, InstanceNorm, GroupNorm and RMSNorm all compute the same thing — they differ only in which numbers they average.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/05-normalization/";
+            },},{id: "learning-residual-networks",
+          title: 'Residual networks',
+          description: "The skip connection that lets networks grow to a hundred layers — and a careful audit of the ResNet-18, -50 and -110 scripts.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/06-residual-networks/";
+            },},{id: "learning-u-net",
+          title: 'U-Net',
+          description: "An encoder that sees what, a decoder that recovers where, and skip connections that carry the detail across — plus a decoder bug to find and fix.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/07-u-net/";
+            },},{id: "learning-pytorch-in-c-with-libtorch",
+          title: 'PyTorch in C++ with LibTorch',
+          description: "The same training loop in C++ on the GPU, and why its loss falls in a perfectly straight line.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/deep-learning/08-libtorch/";
             },},{id: "learning-linear-algebra-from-scratch",
           title: 'Linear algebra from scratch',
           description: "Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.",
