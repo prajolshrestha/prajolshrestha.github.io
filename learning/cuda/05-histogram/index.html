@@ -80,6 +80,39 @@
     .lrn-nav a { flex: 1 1 100%; }
     .lrn-nav .next { text-align: left; }
   }
+</style> <style>
+  .lrn-anim { margin: 1.6rem 0; }
+  .lrn-anim-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.5rem 0.5rem 0.75rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-anim-canvas { display: block; width: 100%; border-radius: 4px; }
+  .lrn-anim-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .lrn-anim-btn {
+    font: inherit; font-size: 0.8rem; line-height: 1;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--global-divider-color); border-radius: 6px;
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .lrn-anim-btn:hover { border-color: var(--global-theme-color, #2a78d6); color: var(--global-theme-color, #2a78d6); }
+  .lrn-anim-status { font-size: 0.75rem; opacity: 0.75; margin-left: 0.35rem; }
+  .lrn-anim-sliders {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.4rem 1rem; margin-top: 0.6rem;
+  }
+  .lrn-anim-slider { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; opacity: 0.9; }
+  .lrn-anim-slider-label { flex: 0 0 auto; }
+  .lrn-anim-slider-value { flex: 0 0 1.8rem; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.8; }
+  .lrn-anim-input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 0.75rem; }
+  @media (max-width: 576px) {
+    .lrn-anim-status { flex-basis: 100%; margin-left: 0; }
+    .lrn-anim-sliders { grid-template-columns: 1fr; }
+  }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/cuda/">CUDA from scratch</a> <span class="sep">›</span> <span>Histogram</span> </nav> <header class="post-header"> <h1 class="post-title">Histogram</h1> <p class="post-description">What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Why a plain increment is a race condition and what atomicAdd fixes</li> <li>How contention, not correctness, becomes the bottleneck</li> <li>How per-block privatisation cuts atomic traffic by orders of magnitude</li> </ul> </div> <p>Every kernel so far had threads writing to <em>distinct</em> locations. A histogram breaks that: thousands of threads classify their element and increment a shared counter, so collisions are not an edge case — they are the entire workload.</p> <p>This program bins a million random letters into seven buckets.</p> <h2 id="why-resultbin-is-wrong">Why <code class="language-plaintext highlighter-rouge">result[bin]++</code> is wrong</h2> <p>That innocuous increment is really three operations: read the counter, add one, write it back. Two threads can read the same value before either writes, and one update is lost. With a million threads this is not a theoretical risk; counts come out wrong every run, and differently each time.</p> <p><code class="language-plaintext highlighter-rouge">atomicAdd</code> makes read-modify-write indivisible:</p> <div class="language-cuda highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">constexpr</span> <span class="kt">int</span> <span class="n">BINS</span> <span class="o">=</span> <span class="mi">7</span><span class="p">;</span>
 <span class="k">constexpr</span> <span class="kt">int</span> <span class="n">DIV</span> <span class="o">=</span> <span class="p">((</span><span class="mi">26</span> <span class="o">+</span> <span class="n">BINS</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">BINS</span><span class="p">);</span>
 
@@ -116,7 +149,7 @@
         <span class="n">atomicAdd</span><span class="p">(</span><span class="o">&amp;</span><span class="n">result</span><span class="p">[</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">],</span> <span class="n">s_result</span><span class="p">[</span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">]);</span>
     <span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></div> <p>The two <code class="language-plaintext highlighter-rouge">__syncthreads()</code> calls bracket the work for the same reasons as in the reduction lesson: the first guarantees the histogram is zeroed before anyone increments it, the second guarantees every thread has finished counting before the merge reads it.</p> <p>The arithmetic is worth doing. With 512 threads per block and \(2^{20}\) elements, the naive kernel issues about a million global atomics. The privatised version issues a million <em>shared-memory</em> atomics — far cheaper, and spread across blocks — plus only <code class="language-plaintext highlighter-rouge">BINS</code> global atomics per block. Atomics on shared memory are still serialised on collision, but they are an order of magnitude faster than global ones, and contention is divided among the blocks.</p> <p>Note that <code class="language-plaintext highlighter-rouge">atomicAdd</code> is used even for the final merge. Blocks finish at unpredictable times, so that write is itself a race.</p> <h2 id="checking-the-output">Checking the output</h2> <p>Both versions dump their bins to a <code class="language-plaintext highlighter-rouge">.dat</code> file for gnuplot:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>cuda_from_scratch/05histogram
+</code></pre></div></div> <p>The two <code class="language-plaintext highlighter-rouge">__syncthreads()</code> calls bracket the work for the same reasons as in the reduction lesson: the first guarantees the histogram is zeroed before anyone increments it, the second guarantees every thread has finished counting before the merge reads it.</p> <p>The arithmetic is worth doing. With 512 threads per block and \(2^{20}\) elements, the naive kernel issues about a million global atomics. The privatised version issues a million <em>shared-memory</em> atomics — far cheaper, and spread across blocks — plus only <code class="language-plaintext highlighter-rouge">BINS</code> global atomics per block. Atomics on shared memory are still serialised on collision, but they are an order of magnitude faster than global ones, and contention is divided among the blocks.</p> <p>Note that <code class="language-plaintext highlighter-rouge">atomicAdd</code> is used even for the final merge. Blocks finish at unpredictable times, so that write is itself a race.</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-histogram"></div> <figcaption class="caption">Switch between the two kernels. The global version sends every increment to the same seven counters; the shared version fills a private copy per block and merges once at the end.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js" defer></script> <script src="/assets/js/learning/cuda-histogram.js" defer></script> <h2 id="checking-the-output">Checking the output</h2> <p>Both versions dump their bins to a <code class="language-plaintext highlighter-rouge">.dat</code> file for gnuplot:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>cuda_from_scratch/05histogram
 nvcc <span class="nt">-o</span> hist_global 01_global_atomic.cu <span class="o">&amp;&amp;</span> ./hist_global
 nvcc <span class="nt">-o</span> hist_shared 02_shmem_atomic.cu <span class="o">&amp;&amp;</span> ./hist_shared
 diff global_mem_histogram.dat shmem_histogram.dat <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"identical"</span>
