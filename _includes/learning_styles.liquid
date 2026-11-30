@@ -59,3 +59,37 @@
     .lrn-nav .next { text-align: left; }
   }
 </style>
+<style>
+  .lrn-anim { margin: 1.6rem 0; }
+  .lrn-anim-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.5rem 0.5rem 0.75rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-anim-canvas { display: block; width: 100%; border-radius: 4px; }
+  .lrn-anim-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .lrn-anim-btn {
+    font: inherit; font-size: 0.8rem; line-height: 1;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--global-divider-color); border-radius: 6px;
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .lrn-anim-btn:hover { border-color: var(--global-theme-color, #2a78d6); color: var(--global-theme-color, #2a78d6); }
+  .lrn-anim-status { font-size: 0.75rem; opacity: 0.75; margin-left: 0.35rem; }
+  .lrn-anim-sliders {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.4rem 1rem; margin-top: 0.6rem;
+  }
+  .lrn-anim-slider { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; opacity: 0.9; }
+  .lrn-anim-slider-label { flex: 0 0 auto; }
+  .lrn-anim-slider-value { flex: 0 0 1.8rem; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.8; }
+  .lrn-anim-input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 0.75rem; }
+  @media (max-width: 576px) {
+    .lrn-anim-status { flex-basis: 100%; margin-left: 0; }
+    .lrn-anim-sliders { grid-template-columns: 1fr; }
+  }
+</style>

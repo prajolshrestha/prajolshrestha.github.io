@@ -1,0 +1,16 @@
+{% comment %}
+  Embeds a live animation. Everything is served from this repository — no CDN,
+  no external host, no dependencies beyond the two local scripts below.
+
+  Usage:
+    {% include learning_anim.liquid id="vector-add" script="cuda-vector-add"
+       caption="Optional caption." %}
+
+  `id` becomes the mount point #anim-<id> that the script looks for.
+{% endcomment %}
+<figure class="lrn-anim">
+  <div class="lrn-anim-mount" id="anim-{{ include.id }}"></div>
+  {% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}
+</figure>
+<script src="{{ '/assets/js/learning/anim-core.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/learning/' | append: include.script | append: '.js' | relative_url }}" defer></script>

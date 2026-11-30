@@ -106,6 +106,9 @@ still reading it. Remove either and you get wrong answers that vary between runs
 With a tile size of \\(T\\), each element is read from global memory \\(n/T\\) times
 instead of \\(n\\) — a 16× reduction in traffic for 16×16 tiles.
 
+{% include learning_anim.liquid id="tiled-matmul" script="cuda-tiled-matmul"
+   caption="One block computing its patch of C. Each step loads the next tile of A and B into shared memory; the faint cells are the full row and column the block needs overall." %}
+
 ## What the versions measure
 
 | Version | Technique | Speed vs. naive |

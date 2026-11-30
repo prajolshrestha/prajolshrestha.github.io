@@ -92,6 +92,9 @@ an off-by-one in CUDA reads garbage rather than crashing. Fixing it is the
 exercise below.
 </div>
 
+{% include learning_anim.liquid id="convolution" script="cuda-convolution"
+   caption="The mask slides one output element per step. At the ends, positions that fall outside the array are the zeros the boundary check supplies." %}
+
 ## Tiling, and the halo problem
 
 Shared memory worked for matrix multiplication because each block needed a clean

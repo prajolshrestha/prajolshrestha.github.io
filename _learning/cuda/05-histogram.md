@@ -105,6 +105,9 @@ ones, and contention is divided among the blocks.
 Note that `atomicAdd` is used even for the final merge. Blocks finish at
 unpredictable times, so that write is itself a race.
 
+{% include learning_anim.liquid id="histogram" script="cuda-histogram"
+   caption="Switch between the two kernels. The global version sends every increment to the same seven counters; the shared version fills a private copy per block and merges once at the end." %}
+
 ## Checking the output
 
 Both versions dump their bins to a `.dat` file for gnuplot:

@@ -100,6 +100,9 @@ with the condition `threadIdx.x < s`, which keeps the working threads packed at
 the start of the block. And the whole first round of the tree happens during the
 load, so the kernel needs half as many blocks for the same array.
 
+{% include learning_anim.liquid id="reduction" script="cuda-reduction"
+   caption="Switch between the two kernels. Both take four rounds, but watch the orange warp bands: the diverged version keeps every warp busy with almost no useful work." %}
+
 ## The full progression
 
 | Version | What it fixes |

@@ -45,6 +45,9 @@ The boundary check matters. You almost always launch slightly more threads than
 there is data, and without `if (tid < N)` the extras write past the end of the
 array — which on a GPU is silent corruption, not a crash.
 
+{% include learning_anim.liquid id="vector-add" script="cuda-vector-add"
+   caption="Blocks light up in turn. Raise N or change the threads per block and watch the launch over-shoot: the crossed cells are threads with no element to work on, which is exactly what <code>if (tid &lt; N)</code> catches." %}
+
 ## Sizing the grid
 
 ```cuda
