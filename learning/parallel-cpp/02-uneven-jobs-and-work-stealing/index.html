@@ -680,6 +680,71 @@ ninja.data = [{
           description: "Splitting a matrix multiply across CPU threads — why one thread per element crashes, and how a handful of threads with a block of rows each gets a real speedup.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/c/06-threads/";
+            },},{id: "learning-computer-vision-from-scratch",
+          title: 'Computer vision from scratch',
+          description: "From pixels and kernels to corners, homographies, two-view geometry, stereo depth and optical flow — then detection and segmentation with deep networks.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/";
+            },},{id: "learning-images-as-arrays",
+          title: 'Images as arrays',
+          description: "An image is a NumPy array of shape (height, width, 3) in BGR order. Reading, resizing, cropping and splitting channels are all array operations.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/01-images-as-arrays/";
+            },},{id: "learning-geometric-transforms-and-colour-spaces",
+          title: 'Geometric transforms and colour spaces',
+          description: "Rotation and translation as 2×3 matrices, and why HSV or LAB separate colour from brightness better than BGR.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/02-transforms-and-colour/";
+            },},{id: "learning-filtering-and-thresholding",
+          title: 'Filtering and thresholding',
+          description: "Smoothing, sharpening and differentiating are one operation with different kernels — except the median, which is not linear at all.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/03-filtering-and-thresholding/";
+            },},{id: "learning-edges-contours-and-blobs",
+          title: 'Edges, contours and blobs',
+          description: "Sobel gradients, the four stages of Canny, and turning a binary mask into outlines and objects.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/04-edges-contours-and-blobs/";
+            },},{id: "learning-harris-corners",
+          title: 'Harris corners',
+          description: "A corner is a place where the image changes in every direction. The structure tensor&#39;s eigenvalues say exactly that.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/05-harris-corners/";
+            },},{id: "learning-features-and-matching",
+          title: 'Features and matching',
+          description: "ORB keypoints with binary descriptors, brute-force nearest neighbours under Hamming distance, and Lowe&#39;s ratio test.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/06-feature-matching/";
+            },},{id: "learning-homography-ransac-and-panoramas",
+          title: 'Homography, RANSAC and panoramas',
+          description: "Four point pairs fix a homography; RANSAC finds four good ones among many bad; chaining homographies stitches a panorama.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/07-homography-and-panoramas/";
+            },},{id: "learning-two-view-geometry-and-structure-from-motion",
+          title: 'Two-view geometry and structure from motion',
+          description: "The fundamental matrix, the essential matrix, recovering the camera motion, and triangulating a 3D point cloud from two photos.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/08-structure-from-motion/";
+            },},{id: "learning-stereo-depth",
+          title: 'Stereo depth',
+          description: "With two rectified cameras, depth is inversely proportional to disparity. Finding the disparity is a matching problem along one row.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/09-stereo-depth/";
+            },},{id: "learning-optical-flow-with-lucas-kanade",
+          title: 'Optical flow with Lucas–Kanade',
+          description: "Brightness constancy, one linear system per window, Gauss–Newton iterations — and the aperture problem that makes edges ambiguous.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/10-optical-flow/";
+            },},{id: "learning-classification-detection-and-segmentation-with-deep-networks",
+          title: 'Classification, detection and segmentation with deep networks',
+          description: "Pretrained networks through torchvision and the OpenCV DNN module — what each output means, and how boxes are cleaned up with IoU and non-maximum suppression.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/11-deep-learning-for-vision/";
+            },},{id: "learning-watershed-segmentation-and-background-subtraction",
+          title: 'Watershed segmentation and background subtraction',
+          description: "Separating touching objects with markers and a distance transform, and finding moving objects with a median background model.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/computer-vision/12-watershed-and-background/";
             },},{id: "learning-convex-optimization-from-scratch",
           title: 'Convex optimization from scratch',
           description: "Why convex problems are the ones we can actually solve, how to recognise them, and how they become a controller that drives a car.",
