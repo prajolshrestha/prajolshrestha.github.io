@@ -126,6 +126,37 @@
     white-space: pre-wrap;
     word-break: break-word;
   }
+</style> <style>
+  .lrn-plot { margin: 1.6rem 0; }
+  .lrn-plot-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.8rem 0.9rem 0.6rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-plot-title { font-weight: 600; font-size: 0.92rem; }
+  .lrn-plot-subtitle { font-size: 0.78rem; opacity: 0.7; margin-bottom: 0.5rem; }
+  .lrn-plot-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.78rem; margin: 0.2rem 0 0.5rem; }
+  .lrn-plot-legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .lrn-plot-legend-key { display: inline-block; width: 14px; height: 2px; border-radius: 1px; }
+  .lrn-plot-canvas-wrap { position: relative; }
+  .lrn-plot-canvas { display: block; width: 100%; }
+  .lrn-plot-tip {
+    position: absolute; pointer-events: none; z-index: 2;
+    min-width: 90px; max-width: 240px;
+    padding: 0.4rem 0.55rem; border-radius: 6px;
+    background: var(--global-bg-color, #fff); color: var(--global-text-color);
+    border: 1px solid var(--global-divider-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    font-size: 0.75rem; line-height: 1.45;
+  }
+  .lrn-plot-tip-row { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .lrn-plot-tip-key { display: inline-block; width: 12px; height: 2px; border-radius: 1px; flex: none; }
+  .lrn-plot-tip-label { opacity: 0.7; white-space: normal; }
+  .lrn-plot-table { margin-top: 0.4rem; font-size: 0.78rem; }
+  .lrn-plot-table summary { cursor: pointer; opacity: 0.75; }
+  .lrn-plot-table table { margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <span>Linear algebra from scratch</span> </nav> <header class="post-header"> <h1 class="post-title">Linear algebra from scratch</h1> <p class="post-description">Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.</p> </header> <article> <p>Most linear algebra courses start with rules for pushing numbers around a grid. That works for passing exams and badly for intuition. This one starts from the other end: <strong>a matrix is a transformation of space</strong>, and almost every result — determinants, rank, eigenvectors, SVD — is a statement about what that transformation does to the grid.</p> <p>The animations here are live. Drag the sliders and the geometry answers back, so you can ask “what if this entry were negative?” and watch rather than compute.</p> <h3 id="prerequisites">Prerequisites</h3> <p>None beyond school algebra. Familiarity with Python helps if you want to run the notebooks alongside.</p> <h3 id="running-the-notebooks">Running the notebooks</h3> <p>The source is a series of Jupyter notebooks worked through in order:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>linear_algebra_from_scratch
 jupyter notebook
 </code></pre></div></div> <p>They use NumPy, SciPy and Matplotlib, and two data files (<code class="language-plaintext highlighter-rouge">real_matrices.mat</code> and <code class="language-plaintext highlighter-rouge">EEG_RT_data.mat</code>) for the applied sections.</p> <h2>Lessons</h2> <ol class="lrn-lessons"> <li> <a href="/learning/linear-algebra/01-matrices-as-transformations/"> <span class="num">1</span> <span class="txt">Matrices as transformations<small>What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.</small></span> </a> </li> </ol> <p class="lrn-src"> <a href="https://github.com/prajolshrestha/programming-and-maths-Problems/tree/master/linear_algebra_from_scratch" target="_blank" rel="external nofollow noopener">Browse this course's code on GitHub →</a> </p> </article> <nav class="lrn-nav"> <a class="prev" href="/learning/"><span class="dir">← Back</span>All courses</a> <a class="next" href="/learning/linear-algebra/01-matrices-as-transformations/"><span class="dir">Start →</span>Matrices as transformations</a> </nav> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>

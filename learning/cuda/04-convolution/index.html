@@ -126,6 +126,37 @@
     white-space: pre-wrap;
     word-break: break-word;
   }
+</style> <style>
+  .lrn-plot { margin: 1.6rem 0; }
+  .lrn-plot-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.8rem 0.9rem 0.6rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-plot-title { font-weight: 600; font-size: 0.92rem; }
+  .lrn-plot-subtitle { font-size: 0.78rem; opacity: 0.7; margin-bottom: 0.5rem; }
+  .lrn-plot-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.78rem; margin: 0.2rem 0 0.5rem; }
+  .lrn-plot-legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .lrn-plot-legend-key { display: inline-block; width: 14px; height: 2px; border-radius: 1px; }
+  .lrn-plot-canvas-wrap { position: relative; }
+  .lrn-plot-canvas { display: block; width: 100%; }
+  .lrn-plot-tip {
+    position: absolute; pointer-events: none; z-index: 2;
+    min-width: 90px; max-width: 240px;
+    padding: 0.4rem 0.55rem; border-radius: 6px;
+    background: var(--global-bg-color, #fff); color: var(--global-text-color);
+    border: 1px solid var(--global-divider-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    font-size: 0.75rem; line-height: 1.45;
+  }
+  .lrn-plot-tip-row { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .lrn-plot-tip-key { display: inline-block; width: 12px; height: 2px; border-radius: 1px; flex: none; }
+  .lrn-plot-tip-label { opacity: 0.7; white-space: normal; }
+  .lrn-plot-table { margin-top: 0.4rem; font-size: 0.78rem; }
+  .lrn-plot-table summary { cursor: pointer; opacity: 0.75; }
+  .lrn-plot-table table { margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/cuda/">CUDA from scratch</a> <span class="sep">›</span> <span>Convolution</span> </nav> <header class="post-header"> <h1 class="post-title">Convolution</h1> <p class="post-description">Sliding a mask over an array, and meeting constant memory — the read-only cache built for exactly this.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>How to handle boundaries when every thread reads its neighbours</li> <li>What constant memory is for, and why a convolution mask is the perfect fit</li> <li>How halo elements complicate shared-memory tiling</li> </ul> </div> <p>Convolution slides a small <strong>mask</strong> over an input array, and each output element is a weighted sum of a neighbourhood:</p> \[r[i] = \sum_{j=0}^{m-1} a[i - r + j] \cdot \text{mask}[j], \qquad r = \lfloor m/2 \rfloor\] <p>It is the operation underneath image filtering and convolutional networks, and unlike vector addition, each thread now needs data its <em>neighbours</em> also need — which is what makes the memory story interesting.</p> <h2 id="the-naive-version">The naive version</h2> <div class="language-cuda highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">__global__</span> <span class="kt">void</span> <span class="nf">convolution_1d</span><span class="p">(</span><span class="kt">int</span> <span class="o">*</span><span class="n">array</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">mask</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">result</span><span class="p">,</span> <span class="kt">int</span> <span class="n">n</span><span class="p">,</span> <span class="kt">int</span> <span class="n">m</span><span class="p">)</span> <span class="p">{</span>
     <span class="kt">int</span> <span class="n">tid</span> <span class="o">=</span> <span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">blockDim</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
 
