@@ -23,9 +23,13 @@ build_one() {
   for mode in light dark; do
     local pre=""
     [[ $mode == dark ]] && pre='\def\DARKMODE{1}'
-    (cd "$SRC" && pdflatex -interaction=nonstopmode -halt-on-error \
+    if ! (cd "$SRC" && pdflatex -interaction=nonstopmode -halt-on-error \
       -output-directory .build -jobname "$name-$mode" \
-      "$pre\input{$name.tex}" > /dev/null)
+      "$pre\input{$name.tex}" > /dev/null); then
+      echo "error: LaTeX failed on $name ($mode):" >&2
+      grep -E -A3 '^!' "$BUILD/$name-$mode.log" >&2 || tail -20 "$BUILD/$name-$mode.log" >&2
+      exit 1
+    fi
     dvisvgm --pdf --no-fonts --exact-bbox --optimize --precision=2 \
       -o "$OUT/$name-$mode.svg" "$BUILD/$name-$mode.pdf" 2> /dev/null
     echo "built $OUT/$name-$mode.svg ($(du -h "$OUT/$name-$mode.svg" | cut -f1))"

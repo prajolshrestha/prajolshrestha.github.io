@@ -73,7 +73,7 @@ tracks:
       - title: Linear algebra
         slug: linear-algebra
         summary: Vectors and matrices through eigendecomposition, SVD and quadratic forms.
-        lessons: 14
+        lessons: 11
         status: advanced done, revision required
         available: true
       - title: Convex optimization

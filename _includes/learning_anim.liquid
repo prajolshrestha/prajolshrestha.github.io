@@ -13,5 +13,6 @@
   {% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}
 </figure>
 <script src="{{ '/assets/js/learning/anim-core.js' | relative_url | bust_file_cache }}" defer></script>
+{% if include.la2d %}<script src="{{ '/assets/js/learning/la2d.js' | relative_url | bust_file_cache }}" defer></script>{% endif %}
 {% if include.engine3d %}<script src="{{ '/assets/js/learning/anim3d.js' | relative_url | bust_file_cache }}" defer></script>{% endif %}
 <script src="{{ '/assets/js/learning/' | append: include.script | append: '.js' | relative_url | bust_file_cache }}" defer></script>

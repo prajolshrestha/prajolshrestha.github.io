@@ -387,8 +387,29 @@
     yt.forEach(function (t) {
       tickW = Math.max(tickW, ctx.measureText(fmt(t)).width);
     });
-    // Room on the right for direct end-labels when there are few series.
-    var endLabels = spec.series.length <= 4;
+    var top = 10;
+    var bottom = h - (spec.xlabel ? 38 : 24);
+    function yPix(v) {
+      return bottom - ((v - ylo) / (yhi - ylo || 1)) * (bottom - top);
+    }
+
+    // Direct end-labels only when there are few series AND they don't collide.
+    // Converging lines get the legend + tooltip instead of nudged labels.
+    var endLabels = spec.series.length <= 4 && spec.endLabels !== false;
+    if (endLabels) {
+      var ends = spec.series
+        .map(function (s) {
+          for (var q = s.y.length - 1; q >= 0; q--) if (s.y[q] != null) return yPix(s.y[q]);
+          return null;
+        })
+        .filter(function (v) {
+          return v != null;
+        })
+        .sort(function (a, b) {
+          return a - b;
+        });
+      for (var e = 1; e < ends.length; e++) if (ends[e] - ends[e - 1] < 14) endLabels = false;
+    }
     var endW = 0;
     if (endLabels) {
       ctx.font = "11px " + FONT;
@@ -399,8 +420,6 @@
     }
     var left = tickW + 12;
     var right = w - (endLabels ? endW : 12);
-    var top = 10;
-    var bottom = h - (spec.xlabel ? 38 : 24);
 
     var numericX = xs.every(function (v) { return typeof v === "number"; });
     var xlo = numericX ? Math.min.apply(null, xs) : 0;

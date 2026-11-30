@@ -1,0 +1,44 @@
+% The four fundamental subspaces of an m x n matrix A of rank r.
+% Inputs live in R^n, outputs in R^m. A maps the row space one-to-one onto
+% the column space and sends the null space to zero.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  sub/.style 2 args={box={#1}{#2}, minimum width=3.9cm, minimum height=1.25cm, inner ysep=4pt},
+]
+  % Inputs.
+  \node[sub={cPercept}{cPerceptFill}] (row)
+    {Row space $C(A^{\mathsf{T}})$\\{\scriptsize dimension $r$}};
+  \node[sub={cPlan}{cPlanFill}, below=0.75cm of row] (null)
+    {Null space $N(A)$\\{\scriptsize dimension $n - r$}};
+
+  % Outputs.
+  \node[sub={cPercept}{cPerceptFill}, right=3.4cm of row] (col)
+    {Column space $C(A)$\\{\scriptsize dimension $r$}};
+  \node[sub={cPlan}{cPlanFill}, below=0.75cm of col] (lnull)
+    {Left null space $N(A^{\mathsf{T}})$\\{\scriptsize dimension $m - r$}};
+
+  % Orthogonality inside each space.
+  \node[elabel] at ($(row.south)!0.5!(null.north)$) {$\perp$};
+  \node[elabel] at ($(col.south)!0.5!(lnull.north)$) {$\perp$};
+
+  % What A does.
+  \draw[flow] (row.east) -- node[elabel, above=2pt] {$A\mathbf{x}$, one-to-one} (col.west);
+  % The zero vector sits in the gap: it is the one vector the column space and
+  % the left null space share.
+  \coordinate (zero) at ($(col.south west)!0.5!(lnull.north west) + (0.55cm, 0)$);
+  \draw[flow] (null.east) -- node[elabel, below=3pt, pos=0.42] {$A\mathbf{x} = \mathbf{0}$} (zero);
+  \fill[ink] (zero) circle (2pt);
+  \node[elabel, anchor=west, text=ink] at ([xshift=2pt]zero) {$\mathbf{0}$};
+
+  % The two spaces.
+  \begin{scope}[on background layer]
+    \node[group, fit=(row)(null), inner sep=10pt] (Rn) {};
+    \node[group, fit=(col)(lnull), inner sep=10pt] (Rm) {};
+  \end{scope}
+  \node[elabel, anchor=south] at (Rn.north) {inputs: $\mathbb{R}^n$};
+  \node[elabel, anchor=south] at (Rm.north) {outputs: $\mathbb{R}^m$};
+\end{tikzpicture}
+\end{document}

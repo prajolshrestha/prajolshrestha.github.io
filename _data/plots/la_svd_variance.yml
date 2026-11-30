@@ -1,0 +1,28 @@
+type: bars
+title: Variance captured by each singular value
+subtitle: A 30×30 matrix built as rank 3 plus small noise (seeded). The first three
+  carry almost everything.
+unit: '%'
+labelHeader: Singular value
+valueHeader: '% of variance'
+items:
+- label: σ1
+  value: 46.45
+- label: σ2
+  value: 29.22
+- label: σ3
+  value: 23.42
+- label: σ4
+  value: 0.12
+- label: σ5
+  value: 0.1
+- label: σ6
+  value: 0.09
+- label: σ7
+  value: 0.08
+- label: σ8
+  value: 0.06
+- label: σ9
+  value: 0.06
+- label: σ10
+  value: 0.05

@@ -1,0 +1,54 @@
+type: lines
+title: Three models fitted to the same eight points
+subtitle: The notebook's data. Each model is solved with XᵀXβ = Xᵀy.
+xlabel: x
+x:
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+series:
+- label: data
+  y:
+  - -4.0
+  - 0.0
+  - -3.0
+  - 1.0
+  - 2.0
+  - 8.0
+  - 5.0
+  - 8.0
+- label: mean only (SSE 146.9)
+  y:
+  - 2.125
+  - 2.125
+  - 2.125
+  - 2.125
+  - 2.125
+  - 2.125
+  - 2.125
+  - 2.125
+- label: slope only (SSE 60.4)
+  y:
+  - 0.0
+  - 0.936
+  - 1.871
+  - 2.807
+  - 3.743
+  - 4.679
+  - 5.614
+  - 6.55
+- label: intercept + slope (SSE 25.2)
+  y:
+  - -3.833
+  - -2.131
+  - -0.429
+  - 1.274
+  - 2.976
+  - 4.679
+  - 6.381
+  - 8.083
