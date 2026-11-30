@@ -5,6 +5,10 @@
   if (!host || !window.LearningAnim) return;
   var LA = window.LearningAnim;
 
+  // On a phone, 22 elements would shrink each cell below the size a number
+  // can be read at, so start with a smaller problem there.
+  var narrow = (host.clientWidth || window.innerWidth) < 560;
+
   LA.create({
     el: host,
     height: function () {
@@ -12,8 +16,8 @@
     },
     fps: 1.3,
     params: [
-      { id: "n", label: "N (elements)", min: 8, max: 32, step: 1, value: 22 },
-      { id: "tpb", label: "threads / block", min: 2, max: 10, step: 1, value: 8 },
+      { id: "n", label: "N (elements)", min: 6, max: 32, step: 1, value: narrow ? 10 : 22 },
+      { id: "tpb", label: "threads / block", min: 2, max: 10, step: 1, value: narrow ? 4 : 8 },
     ],
     init: function (p) {
       var a = [];

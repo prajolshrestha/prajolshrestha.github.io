@@ -5,6 +5,8 @@
   if (!host || !window.LearningAnim) return;
   var LA = window.LearningAnim;
 
+  var narrow = (host.clientWidth || window.innerWidth) < 560;
+
   // Layout shared by the height calculation and the draw call, so the canvas
   // is always exactly tall enough for the three grids.
   function geom(p, w) {
@@ -21,10 +23,10 @@
     },
     fps: 0.9,
     params: [
-      { id: "n", label: "matrix size n", min: 4, max: 12, step: 2, value: 8 },
+      { id: "n", label: "matrix size n", min: 4, max: 12, step: 2, value: narrow ? 4 : 8 },
       { id: "tile", label: "tile size", min: 2, max: 4, step: 2, value: 2 },
-      { id: "br", label: "block row", min: 0, max: 3, step: 1, value: 1 },
-      { id: "bc", label: "block col", min: 0, max: 3, step: 1, value: 2 },
+      { id: "br", label: "block row", min: 0, max: 3, step: 1, value: narrow ? 0 : 1 },
+      { id: "bc", label: "block col", min: 0, max: 3, step: 1, value: narrow ? 1 : 2 },
     ],
     init: function (p) {
       var tiles = Math.max(1, Math.floor(p.n / p.tile));
