@@ -599,7 +599,67 @@ ninja.data = [{
             window.location.href = "/blog/2024/wsl2-tutorial/";
           
         },
-      },{id: "learning-cuda-from-scratch",
+      },{id: "learning-convex-optimization-from-scratch",
+          title: 'Convex optimization from scratch',
+          description: "Why convex problems are the ones we can actually solve, how to recognise them, and how they become a controller that drives a car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/";
+            },},{id: "learning-the-big-picture",
+          title: 'The big picture',
+          description: "Why one kind of landscape is easy to search and every other kind is a gamble.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/01-the-big-picture/";
+            },},{id: "learning-gradient-descent",
+          title: 'Gradient descent',
+          description: "Walking downhill one step at a time — and the one number that decides whether you arrive, oscillate or fly off.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/02-gradient-descent/";
+            },},{id: "learning-affine-and-convex-sets",
+          title: 'Affine and convex sets',
+          description: "Mixing recipes in proportions that add up to 100% — and why forbidding negative amounts changes everything.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/03-affine-and-convex-sets/";
+            },},{id: "learning-convex-cones",
+          title: 'Convex cones',
+          description: "Drop the &quot;add up to one&quot; rule and keep &quot;never negative&quot; — the shape behind colour mixing and most of optimization.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/04-convex-cones/";
+            },},{id: "learning-least-squares-as-a-quadratic-program",
+          title: 'Least squares as a quadratic program',
+          description: "The same least-squares problem as in linear algebra — until you add realistic constraints and it becomes a QP.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/05-least-squares-as-a-qp/";
+            },},{id: "learning-second-order-cones",
+          title: 'Second-order cones',
+          description: "The ice-cream cone behind every &quot;stay within this distance&quot; constraint, from robot steps to safety margins.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/06-second-order-cones/";
+            },},{id: "learning-semidefinite-programming",
+          title: 'Semidefinite programming',
+          description: "Optimising over matrices that must stay positive semidefinite — with a 2×2 case you can see completely.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/07-semidefinite-programming/";
+            },},{id: "learning-duality",
+          title: 'Duality',
+          description: "Every minimisation problem casts a shadow — a maximisation that bounds it from below, and for convex problems meets it exactly.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/08-duality/";
+            },},{id: "learning-model-predictive-control",
+          title: 'Model predictive control',
+          description: "A controller that solves a fresh optimization problem every tenth of a second — running live, below, on the repo&#39;s car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/09-model-predictive-control/";
+            },},{id: "learning-stochastic-mpc",
+          title: 'Stochastic MPC',
+          description: "Planning against sampled futures — and a precise answer to when the uncertainty actually changes the decision.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/10-stochastic-mpc/";
+            },},{id: "learning-beyond-convexity-automatic-differentiation",
+          title: 'Beyond convexity: automatic differentiation',
+          description: "Getting exact derivatives of any function you can write in code — the tool that lets gradient descent work on problems with no formula.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/11-beyond-convexity-autograd/";
+            },},{id: "learning-cuda-from-scratch",
           title: 'CUDA from scratch',
           description: "Five classic GPU kernels — vector addition, matrix multiplication, reduction, convolution and histogram — each written naively first, then optimised step by step.",
           section: "Learning",handler: () => {

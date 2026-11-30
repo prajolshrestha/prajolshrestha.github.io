@@ -157,7 +157,7 @@
   .lrn-plot-table summary { cursor: pointer; opacity: 0.75; }
   .lrn-plot-table table { margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
-</style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/linear-algebra/">Linear algebra from scratch</a> <span class="sep">›</span> <span>Systems of equations and row reduction</span> </nav> <header class="post-header"> <h1 class="post-title">Systems of equations and row reduction</h1> <p class="post-description">Solving equations by row operations — and why those operations can never move the solution.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Write a system of equations as Ax = b</li> <li>Apply the three row operations and know why they are safe</li> <li>Read the solution straight off the reduced row echelon form</li> </ul> </div> <p>Two linear equations in two unknowns are two lines in the plane, and solving them means finding where the lines cross. Your notebook’s example:</p> \[y = 2x + 1, \qquad 2y = x + 3\] <p>Collect the unknowns on the left and this becomes \(A\mathbf{x} = \mathbf{b}\):</p> \[\begin{bmatrix} -2 &amp; 1 \\ -1 &amp; 2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}\] <h2 id="row-operations">Row operations</h2> <p>Three operations change a system without changing its solution:</p> <ol> <li> <strong>Swap</strong> two rows.</li> <li> <strong>Scale</strong> a row by a non-zero number.</li> <li> <strong>Add</strong> a multiple of one row to another.</li> </ol> <p>The first two are obviously harmless. The third is the workhorse, and the reason it is safe is geometric: a combination of two equations that both hold at a point also holds at that point. The new line still passes through the solution — it just pivots around it.</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-row-reduction"></div> <figcaption class="caption">Each row operation swings one line about the intersection point. After four steps the lines are vertical and horizontal, and the solution can be read straight off: x = 1/3, y = 5/3.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js?v=976285c07726b98c861e759cbf2629b9" defer></script> <script src="/assets/js/learning/la2d.js?v=e1c10a66c390ba6daad412be3b2de7f5" defer></script> <script src="/assets/js/learning/la-row-reduction.js?v=3db60b7f7a44848698fd575001e2465e" defer></script> <h2 id="echelon-forms">Echelon forms</h2> <p><strong>Row echelon form</strong> is the staircase you get by eliminating below each pivot. <strong>Reduced row echelon form</strong> (RREF) goes further: every pivot is 1 and is the only non-zero entry in its column. At that point the system <em>is</em> its own solution.</p> <p>Your notebook writes RREF from scratch, and also uses SymPy to check it:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">sympy</span> <span class="kn">import</span> <span class="n">Matrix</span>
+</style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/linear-algebra/">Linear algebra from scratch</a> <span class="sep">›</span> <span>Systems of equations and row reduction</span> </nav> <header class="post-header"> <h1 class="post-title">Systems of equations and row reduction</h1> <p class="post-description">Solving equations by row operations — and why those operations can never move the solution.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Write a system of equations as Ax = b</li> <li>Apply the three row operations and know why they are safe</li> <li>Read the solution straight off the reduced row echelon form</li> </ul> </div> <p>Two linear equations in two unknowns are two lines in the plane, and solving them means finding where the lines cross. The notebook’s example:</p> \[y = 2x + 1, \qquad 2y = x + 3\] <p>Collect the unknowns on the left and this becomes \(A\mathbf{x} = \mathbf{b}\):</p> \[\begin{bmatrix} -2 &amp; 1 \\ -1 &amp; 2 \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} 1 \\ 3 \end{bmatrix}\] <h2 id="row-operations">Row operations</h2> <p>Three operations change a system without changing its solution:</p> <ol> <li> <strong>Swap</strong> two rows.</li> <li> <strong>Scale</strong> a row by a non-zero number.</li> <li> <strong>Add</strong> a multiple of one row to another.</li> </ol> <p>The first two are obviously harmless. The third is the workhorse, and the reason it is safe is geometric: a combination of two equations that both hold at a point also holds at that point. The new line still passes through the solution — it just pivots around it.</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-row-reduction"></div> <figcaption class="caption">Each row operation swings one line about the intersection point. After four steps the lines are vertical and horizontal, and the solution can be read straight off: x = 1/3, y = 5/3.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js?v=976285c07726b98c861e759cbf2629b9" defer></script> <script src="/assets/js/learning/la2d.js?v=e1c10a66c390ba6daad412be3b2de7f5" defer></script> <script src="/assets/js/learning/la-row-reduction.js?v=3db60b7f7a44848698fd575001e2465e" defer></script> <h2 id="echelon-forms">Echelon forms</h2> <p><strong>Row echelon form</strong> is the staircase you get by eliminating below each pivot. <strong>Reduced row echelon form</strong> (RREF) goes further: every pivot is 1 and is the only non-zero entry in its column. At that point the system <em>is</em> its own solution.</p> <p>The notebook writes RREF from scratch, and also uses SymPy to check it:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">sympy</span> <span class="kn">import</span> <span class="n">Matrix</span>
 
 <span class="n">A</span> <span class="o">=</span> <span class="nc">Matrix</span><span class="p">(</span><span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 <span class="n">rrefA</span> <span class="o">=</span> <span class="n">A</span><span class="p">.</span><span class="nf">rref</span><span class="p">()</span>        <span class="c1"># (reduced matrix, pivot columns)
@@ -559,7 +559,67 @@ ninja.data = [{
             window.location.href = "/blog/2024/wsl2-tutorial/";
           
         },
-      },{id: "learning-cuda-from-scratch",
+      },{id: "learning-convex-optimization-from-scratch",
+          title: 'Convex optimization from scratch',
+          description: "Why convex problems are the ones we can actually solve, how to recognise them, and how they become a controller that drives a car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/";
+            },},{id: "learning-the-big-picture",
+          title: 'The big picture',
+          description: "Why one kind of landscape is easy to search and every other kind is a gamble.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/01-the-big-picture/";
+            },},{id: "learning-gradient-descent",
+          title: 'Gradient descent',
+          description: "Walking downhill one step at a time — and the one number that decides whether you arrive, oscillate or fly off.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/02-gradient-descent/";
+            },},{id: "learning-affine-and-convex-sets",
+          title: 'Affine and convex sets',
+          description: "Mixing recipes in proportions that add up to 100% — and why forbidding negative amounts changes everything.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/03-affine-and-convex-sets/";
+            },},{id: "learning-convex-cones",
+          title: 'Convex cones',
+          description: "Drop the &quot;add up to one&quot; rule and keep &quot;never negative&quot; — the shape behind colour mixing and most of optimization.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/04-convex-cones/";
+            },},{id: "learning-least-squares-as-a-quadratic-program",
+          title: 'Least squares as a quadratic program',
+          description: "The same least-squares problem as in linear algebra — until you add realistic constraints and it becomes a QP.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/05-least-squares-as-a-qp/";
+            },},{id: "learning-second-order-cones",
+          title: 'Second-order cones',
+          description: "The ice-cream cone behind every &quot;stay within this distance&quot; constraint, from robot steps to safety margins.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/06-second-order-cones/";
+            },},{id: "learning-semidefinite-programming",
+          title: 'Semidefinite programming',
+          description: "Optimising over matrices that must stay positive semidefinite — with a 2×2 case you can see completely.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/07-semidefinite-programming/";
+            },},{id: "learning-duality",
+          title: 'Duality',
+          description: "Every minimisation problem casts a shadow — a maximisation that bounds it from below, and for convex problems meets it exactly.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/08-duality/";
+            },},{id: "learning-model-predictive-control",
+          title: 'Model predictive control',
+          description: "A controller that solves a fresh optimization problem every tenth of a second — running live, below, on the repo&#39;s car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/09-model-predictive-control/";
+            },},{id: "learning-stochastic-mpc",
+          title: 'Stochastic MPC',
+          description: "Planning against sampled futures — and a precise answer to when the uncertainty actually changes the decision.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/10-stochastic-mpc/";
+            },},{id: "learning-beyond-convexity-automatic-differentiation",
+          title: 'Beyond convexity: automatic differentiation',
+          description: "Getting exact derivatives of any function you can write in code — the tool that lets gradient descent work on problems with no formula.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/11-beyond-convexity-autograd/";
+            },},{id: "learning-cuda-from-scratch",
           title: 'CUDA from scratch',
           description: "Five classic GPU kernels — vector addition, matrix multiplication, reduction, convolution and histogram — each written naively first, then optimised step by step.",
           section: "Learning",handler: () => {

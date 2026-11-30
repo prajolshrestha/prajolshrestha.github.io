@@ -157,12 +157,12 @@
   .lrn-plot-table summary { cursor: pointer; opacity: 0.75; }
   .lrn-plot-table table { margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
-</style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/linear-algebra/">Linear algebra from scratch</a> <span class="sep">›</span> <span>Rank and the four subspaces</span> </nav> <header class="post-header"> <h1 class="post-title">Rank and the four subspaces</h1> <p class="post-description">Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Read rank as the number of dimensions that survive a transformation</li> <li>Predict the rank of products, sums, and AᵀA without computing it</li> <li>Place any vector in one of the four fundamental subspaces</li> </ul> </div> <p>The <strong>rank</strong> of a matrix is the number of independent directions in its output. Geometrically, it is how many dimensions survive the transformation. A 3×3 matrix of rank 3 keeps space three-dimensional; rank 2 flattens it onto a plane; rank 1 crushes it onto a line.</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-rank-3d"></div> <figcaption class="caption">A cloud of points under a 3×3 matrix. Switch the rank: at rank 2 the third column is exactly the sum of the first two, so every output lands in their plane, and the determinant falls to zero.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js?v=976285c07726b98c861e759cbf2629b9" defer></script> <script src="/assets/js/learning/anim3d.js?v=4152e1e10b8d484e724cbb44f423e607" defer></script> <script src="/assets/js/learning/la-rank-3d.js?v=9f5125ccd48679d92a1ac3ff79e54b2b" defer></script> <p>Numerically, rank is one function call:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/linear-algebra/">Linear algebra from scratch</a> <span class="sep">›</span> <span>Rank and the four subspaces</span> </nav> <header class="post-header"> <h1 class="post-title">Rank and the four subspaces</h1> <p class="post-description">Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Read rank as the number of dimensions that survive a transformation</li> <li>Predict the rank of products, sums, and AᵀA without computing it</li> <li>Place any vector in one of the four fundamental subspaces</li> </ul> </div> <p>The <strong>rank</strong> of a matrix is the number of independent directions in its output. Geometrically, it is how many dimensions survive the transformation. A 3×3 matrix of rank 3 keeps space three-dimensional; rank 2 flattens it onto a plane; rank 1 crushes it onto a line.</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-rank-3d"></div> <figcaption class="caption">A cloud of points under a 3×3 matrix. Switch the rank: at rank 2 the third column is exactly the sum of the first two, so every output lands in their plane, and the determinant falls to zero.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js?v=976285c07726b98c861e759cbf2629b9" defer></script> <script src="/assets/js/learning/anim3d.js?v=ccd3ff14dc143a1aa50781837762fdd5" defer></script> <script src="/assets/js/learning/la-rank-3d.js?v=9f5125ccd48679d92a1ac3ff79e54b2b" defer></script> <p>Numerically, rank is one function call:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">matrix_rank</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>          <span class="c1"># at most min(5, 4) = 4
 </span></code></pre></div></div> <p>To make a rank-deficient matrix on purpose, copy one column into another. The copy adds no new direction, so the rank drops by one:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="nf">round</span><span class="p">(</span><span class="mi">10</span> <span class="o">*</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 <span class="n">A</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">A</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">2</span><span class="p">]</span>               <span class="c1"># last column duplicates the one before
 </span><span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">matrix_rank</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>          <span class="c1"># 3, not 4
-</span></code></pre></div></div> <h2 id="the-rules-your-notebook-verifies">The rules your notebook verifies</h2> <p>These are worth knowing by heart, because they let you reason about rank without computing anything:</p> <table> <thead> <tr> <th>Expression</th> <th>Rank</th> </tr> </thead> <tbody> <tr> <td>\(cA\), with \(c \neq 0\)</td> <td>same as \(A\) — scaling never removes a direction</td> </tr> <tr> <td>\(AB\)</td> <td>\(\le \min(\operatorname{rank}A, \operatorname{rank}B)\) — a chain is only as wide as its narrowest link</td> </tr> <tr> <td>\(A + B\)</td> <td>\(\le \operatorname{rank}A + \operatorname{rank}B\)</td> </tr> <tr> <td>\(A^{\mathsf{T}}A\) and \(AA^{\mathsf{T}}\)</td> <td>exactly \(\operatorname{rank}A\)</td> </tr> </tbody> </table> <p>The product rule explains the challenge of building a 10×10 matrix of rank 4: a \(10\times4\) times a \(4\times10\) can never have rank above 4, however random the entries.</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+</span></code></pre></div></div> <h2 id="the-rules-the-notebook-verifies">The rules the notebook verifies</h2> <p>These are worth knowing by heart, because they let you reason about rank without computing anything:</p> <table> <thead> <tr> <th>Expression</th> <th>Rank</th> </tr> </thead> <tbody> <tr> <td>\(cA\), with \(c \neq 0\)</td> <td>same as \(A\) — scaling never removes a direction</td> </tr> <tr> <td>\(AB\)</td> <td>\(\le \min(\operatorname{rank}A, \operatorname{rank}B)\) — a chain is only as wide as its narrowest link</td> </tr> <tr> <td>\(A + B\)</td> <td>\(\le \operatorname{rank}A + \operatorname{rank}B\)</td> </tr> <tr> <td>\(A^{\mathsf{T}}A\) and \(AA^{\mathsf{T}}\)</td> <td>exactly \(\operatorname{rank}A\)</td> </tr> </tbody> </table> <p>The product rule explains the challenge of building a 10×10 matrix of rank 4: a \(10\times4\) times a \(4\times10\) can never have rank above 4, however random the entries.</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">randn</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="n">C</span> <span class="o">=</span> <span class="n">A</span> <span class="o">@</span> <span class="n">B</span>                          <span class="c1"># 10 x 10, but rank 4
 </span></code></pre></div></div> <h2 id="shifting-a-matrix-to-full-rank">Shifting a matrix to full rank</h2> <p>Adding a small multiple of the identity — \(A + \lambda I\) — nudges every eigenvalue by \(\lambda\), which is usually enough to lift a rank-deficient matrix to full rank. This trick, often called <strong>regularisation</strong>, is the reason ridge regression and many numerical solvers behave when the plain problem would not.</p> <h2 id="the-four-fundamental-subspaces">The four fundamental subspaces</h2> <p>An \(m \times n\) matrix of rank \(r\) splits input and output space into four pieces:</p> <style>
@@ -580,7 +580,67 @@ ninja.data = [{
             window.location.href = "/blog/2024/wsl2-tutorial/";
           
         },
-      },{id: "learning-cuda-from-scratch",
+      },{id: "learning-convex-optimization-from-scratch",
+          title: 'Convex optimization from scratch',
+          description: "Why convex problems are the ones we can actually solve, how to recognise them, and how they become a controller that drives a car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/";
+            },},{id: "learning-the-big-picture",
+          title: 'The big picture',
+          description: "Why one kind of landscape is easy to search and every other kind is a gamble.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/01-the-big-picture/";
+            },},{id: "learning-gradient-descent",
+          title: 'Gradient descent',
+          description: "Walking downhill one step at a time — and the one number that decides whether you arrive, oscillate or fly off.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/02-gradient-descent/";
+            },},{id: "learning-affine-and-convex-sets",
+          title: 'Affine and convex sets',
+          description: "Mixing recipes in proportions that add up to 100% — and why forbidding negative amounts changes everything.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/03-affine-and-convex-sets/";
+            },},{id: "learning-convex-cones",
+          title: 'Convex cones',
+          description: "Drop the &quot;add up to one&quot; rule and keep &quot;never negative&quot; — the shape behind colour mixing and most of optimization.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/04-convex-cones/";
+            },},{id: "learning-least-squares-as-a-quadratic-program",
+          title: 'Least squares as a quadratic program',
+          description: "The same least-squares problem as in linear algebra — until you add realistic constraints and it becomes a QP.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/05-least-squares-as-a-qp/";
+            },},{id: "learning-second-order-cones",
+          title: 'Second-order cones',
+          description: "The ice-cream cone behind every &quot;stay within this distance&quot; constraint, from robot steps to safety margins.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/06-second-order-cones/";
+            },},{id: "learning-semidefinite-programming",
+          title: 'Semidefinite programming',
+          description: "Optimising over matrices that must stay positive semidefinite — with a 2×2 case you can see completely.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/07-semidefinite-programming/";
+            },},{id: "learning-duality",
+          title: 'Duality',
+          description: "Every minimisation problem casts a shadow — a maximisation that bounds it from below, and for convex problems meets it exactly.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/08-duality/";
+            },},{id: "learning-model-predictive-control",
+          title: 'Model predictive control',
+          description: "A controller that solves a fresh optimization problem every tenth of a second — running live, below, on the repo&#39;s car.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/09-model-predictive-control/";
+            },},{id: "learning-stochastic-mpc",
+          title: 'Stochastic MPC',
+          description: "Planning against sampled futures — and a precise answer to when the uncertainty actually changes the decision.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/10-stochastic-mpc/";
+            },},{id: "learning-beyond-convexity-automatic-differentiation",
+          title: 'Beyond convexity: automatic differentiation',
+          description: "Getting exact derivatives of any function you can write in code — the tool that lets gradient descent work on problems with no formula.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/convex-optimization/11-beyond-convexity-autograd/";
+            },},{id: "learning-cuda-from-scratch",
           title: 'CUDA from scratch',
           description: "Five classic GPU kernels — vector addition, matrix multiplication, reduction, convolution and histogram — each written naively first, then optimised step by step.",
           section: "Learning",handler: () => {
