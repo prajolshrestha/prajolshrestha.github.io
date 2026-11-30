@@ -41,7 +41,7 @@ non-parallel vectors in the plane, that is the whole plane.
 
 ## The dot product
 
-The dot product multiplies matching entries and adds them up. Your notebook
+The dot product multiplies matching entries and adds them up. The notebook
 computes it four ways, and they all agree:
 
 ```python

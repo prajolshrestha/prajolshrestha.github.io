@@ -23,7 +23,7 @@ $$
 (AB)_{ij} = \sum_{k} A_{ik} B_{kj}
 $$
 
-Your notebook also builds the product a different way — as a sum of
+The notebook also builds the product a different way — as a sum of
 **layers**, each one an outer product of a column of \\(A\\) with a row of
 \\(B\\):
 
@@ -56,7 +56,7 @@ The pairs that *do* commute are the exception — two rotations about the origin
 for instance: set A to *rotate 90°* and B to *rotate 45°* and both orders land in
 the same place.
 
-The same reading explains the **order of operations** your notebook checks:
+The same reading explains the **order of operations** the notebook checks:
 
 $$
 (LIVE)^{\mathsf{T}} = E^{\mathsf{T}} V^{\mathsf{T}} I^{\mathsf{T}} L^{\mathsf{T}}

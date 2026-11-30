@@ -76,7 +76,7 @@ a unit direction is a quadratic form.
 Near any minimum, a smooth function looks like a quadratic form built from its
 **Hessian** — the matrix of second derivatives. Positive definite Hessian: a true
 minimum. Indefinite: a saddle point, where gradient descent can stall. This is
-the bridge into the [convex optimization](/learning/) course, where a problem
+the bridge into the [convex optimization](/learning/convex-optimization/) course, where a problem
 whose quadratic form is positive definite everywhere is called **convex** — and
 has exactly one bottom to find.
 

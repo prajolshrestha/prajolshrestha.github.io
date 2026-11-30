@@ -13,7 +13,7 @@ objectives:
 ---
 
 Two linear equations in two unknowns are two lines in the plane, and solving
-them means finding where the lines cross. Your notebook's example:
+them means finding where the lines cross. The notebook's example:
 
 $$
 y = 2x + 1, \qquad 2y = x + 3
@@ -49,7 +49,7 @@ just pivots around it.
 **Reduced row echelon form** (RREF) goes further: every pivot is 1 and is the only
 non-zero entry in its column. At that point the system *is* its own solution.
 
-Your notebook writes RREF from scratch, and also uses SymPy to check it:
+The notebook writes RREF from scratch, and also uses SymPy to check it:
 
 ```python
 from sympy import Matrix

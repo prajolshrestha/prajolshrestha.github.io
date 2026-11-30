@@ -29,7 +29,7 @@ $$
 {% include learning_anim.liquid id="projection" script="la-projection" la2d=true
    caption="b wanders around the plane; βa follows it along the line. The read-out shows a·(b − βa) staying at zero: the error is always perpendicular to the line." %}
 
-Your notebook draws exactly this:
+The notebook draws exactly this:
 
 ```python
 b = np.array([4, 1])     # the point

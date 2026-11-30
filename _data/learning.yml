@@ -79,9 +79,9 @@ tracks:
       - title: Convex optimization
         slug: convex-optimization
         summary: Convex sets and duality up to MPC, stochastic MPC and autograd.
-        lessons: 14
+        lessons: 11
         status: in progress
-        available: false
+        available: true
       - title: Geometry
         slug: geometry
         summary: Geometric objects and predicates with Shapely.

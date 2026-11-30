@@ -1,0 +1,27 @@
+% The receding-horizon loop of model predictive control.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style 2 args={box={#1}{#2}, minimum width=4.1cm, minimum height=1.3cm, inner xsep=9pt, inner ysep=6pt},
+]
+  \node[stage={cPercept}{cPerceptFill}] (meas)
+    {Measure the state\\{\scriptsize $x_k$ from the sensors}};
+  \node[stage={cPlan}{cPlanFill}, right=2.4cm of meas] (plan)
+    {Solve the horizon QP\\{\scriptsize plan $u_k, \dots, u_{k+N-1}$}};
+  \node[stage={cControl}{cControlFill}, below=1.7cm of plan] (apply)
+    {Apply only $u_k$\\{\scriptsize discard the rest of the plan}};
+  \node[stage={groupline}{groupfill}, below=1.7cm of meas] (plant)
+    {The car moves\\{\scriptsize $x_{k+1} = A x_k + B u_k$}};
+
+  \draw[flow] (meas) -- node[elabel, above=2pt] {current state} (plan);
+  \draw[flow] (plan) -- node[elabel, right=2pt] {first input} (apply);
+  \draw[flow] (apply) -- node[elabel, below=2pt] {acceleration} (plant);
+  \draw[flow] (plant) -- node[elabel, left=2pt, align=right] {next step:\\$k \leftarrow k + 1$} (meas);
+
+  % The horizon slides forward each time round.
+  \node[elabel, text=cPlan, align=center] at ($(meas)!0.5!(apply)$)
+    {the horizon\\shifts one step\\every loop};
+\end{tikzpicture}
+\end{document}

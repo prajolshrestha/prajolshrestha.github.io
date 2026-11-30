@@ -224,6 +224,59 @@
     );
   }
 
+  /* Height colour: one hue blended continuously from its tint to full colour. */
+  function hexRGB(c) {
+    var n = parseInt(c.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function heightColor(lo, hi, u) {
+    var a = hexRGB(lo);
+    var b = hexRGB(hi);
+    var k = Math.pow(Math.max(0, Math.min(1, u)), 0.8) * 0.85;
+    return "rgb(" + [0, 1, 2].map(function (i) {
+      return Math.round(a[i] + (b[i] - a[i]) * k);
+    }).join(",") + ")";
+  }
+
+  /* A surface z = f(x, y) over [-R, R]^2 as n x n depth-sorted quads.
+     Heights are multiplied by zs for display. Returns the height range. */
+  function surface(scene, f, R, n, zs, C, opts) {
+    var o = opts || {};
+    var step = (2 * R) / n;
+    var zmin = Infinity, zmax = -Infinity;
+    var Z = [];
+    for (var i = 0; i <= n; i++) {
+      Z.push([]);
+      for (var j = 0; j <= n; j++) {
+        var z = f(-R + i * step, -R + j * step);
+        Z[i].push(z);
+        zmin = Math.min(zmin, z);
+        zmax = Math.max(zmax, z);
+      }
+    }
+    for (var a = 0; a < n; a++) {
+      for (var b = 0; b < n; b++) {
+        var x0 = -R + a * step, y0 = -R + b * step;
+        var zc = (Z[a][b] + Z[a + 1][b] + Z[a + 1][b + 1] + Z[a][b + 1]) / 4;
+        scene.poly(
+          [
+            [x0, y0, Z[a][b] * zs],
+            [x0 + step, y0, Z[a + 1][b] * zs],
+            [x0 + step, y0 + step, Z[a + 1][b + 1] * zs],
+            [x0, y0 + step, Z[a][b + 1] * zs],
+          ],
+          {
+            fill: heightColor(o.lo || C.blueFill, o.hi || C.blue, (zc - zmin) / (zmax - zmin || 1)),
+            color: C.grid,
+            width: 0.5,
+            alpha: o.alpha == null ? 0.93 : o.alpha,
+          }
+        );
+      }
+    }
+    return { zmin: zmin, zmax: zmax };
+  }
+
   // Smooth ease so transformations start and end at rest.
   function ease(t) {
     if (t <= 0) return 0;
@@ -244,6 +297,8 @@
     gridLines: gridLines,
     det3: det3,
     ease: ease,
+    surface: surface,
+    heightColor: heightColor,
     IDENT: [1, 0, 0, 0, 1, 0, 0, 0, 1],
   };
 })();

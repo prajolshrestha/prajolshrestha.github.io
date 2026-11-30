@@ -1,0 +1,33 @@
+type: lines
+title: How far SMPC's input strays from plain MPC
+subtitle: RMS difference in the applied acceleration by number of sampled scenarios,
+  over 143 random states where the input is not saturated. It follows 1/√S.
+xlabel: scenarios S
+x:
+- 1
+- 2
+- 5
+- 10
+- 20
+- 50
+- 100
+ymin: 0
+series:
+- label: measured
+  y:
+  - 0.2221
+  - 0.1592
+  - 0.0905
+  - 0.0657
+  - 0.0461
+  - 0.0264
+  - 0.0216
+- label: 1/√S from S = 1
+  y:
+  - 0.2221
+  - 0.157
+  - 0.0993
+  - 0.0702
+  - 0.0497
+  - 0.0314
+  - 0.0222

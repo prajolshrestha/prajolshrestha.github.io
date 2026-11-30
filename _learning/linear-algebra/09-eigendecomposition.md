@@ -36,7 +36,7 @@ eigenvector as the null space of \\(A - \lambda I\\). In code:
 D, V = np.linalg.eig(A)     # eigenvalues in D, eigenvectors as columns of V
 ```
 
-Your notebook's quick checks are worth remembering: the eigenvalues of a
+The notebook's quick checks are worth remembering: the eigenvalues of a
 **diagonal or triangular** matrix are just its diagonal entries, and larger
 random matrices typically have some complex eigenvalues — rotation hiding inside
 them.
@@ -79,7 +79,7 @@ step to keep the length sensible, and the vector swings onto the
 How fast? The leftover component shrinks by \\(|\lambda_2/\lambda_1|\\) per step.
 Set the off-diagonal \\(b\\) near zero with \\(a \approx d\\) and the eigenvalues
 crowd together; convergence slows to a crawl. This is the algorithm behind
-Google's original PageRank, and the reason \\(A^3\\) in your notebook has the same
+Google's original PageRank, and the reason \\(A^3\\) in the notebook has the same
 eigenvectors as \\(A\\) with the eigenvalues cubed.
 
 ## Symmetric matrices are the friendly case
@@ -92,7 +92,7 @@ $$
 A = V\Lambda V^{\mathsf{T}} = \sum_i \lambda_i \mathbf{v}_i\mathbf{v}_i^{\mathsf{T}}
 $$
 
-— a sum of rank-one layers, one per eigenvalue. Your notebook reconstructs a
+— a sum of rank-one layers, one per eigenvalue. The notebook reconstructs a
 matrix exactly this way, adding layers one at a time.
 
 <div class="lrn-box try" markdown="1">

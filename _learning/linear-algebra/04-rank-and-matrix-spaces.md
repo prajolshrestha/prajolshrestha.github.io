@@ -36,7 +36,7 @@ A[:, -1] = A[:, -2]               # last column duplicates the one before
 np.linalg.matrix_rank(A)          # 3, not 4
 ```
 
-## The rules your notebook verifies
+## The rules the notebook verifies
 
 These are worth knowing by heart, because they let you reason about rank
 without computing anything:

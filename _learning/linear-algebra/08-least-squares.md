@@ -41,7 +41,7 @@ X^{\mathsf{T}}(\mathbf{y} - X\boldsymbol\beta) = \mathbf{0}
 X^{\mathsf{T}}X\,\boldsymbol\beta = X^{\mathsf{T}}\mathbf{y}
 $$
 
-Your notebook solves it three ways and gets the same answer:
+The notebook solves it three ways and gets the same answer:
 
 ```python
 beta1 = np.array(Matrix(np.concatenate([X.T@X, X.T@y], axis=1)).rref()[0][:, -1])  # row reduction

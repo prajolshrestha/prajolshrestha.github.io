@@ -44,7 +44,7 @@ U, S, Vt = np.linalg.svd(A)     # S comes back already sorted, largest first
 The two are close relatives. The singular values of \\(A\\) are the square roots of
 the eigenvalues of \\(A^{\mathsf{T}}A\\), the columns of \\(V\\) are its
 eigenvectors, and the columns of \\(U\\) are the eigenvectors of \\(AA^{\mathsf{T}}\\).
-Your notebook confirms each of these numerically.
+The notebook confirms each of these numerically.
 
 ## Low-rank approximation
 
