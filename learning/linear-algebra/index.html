@@ -123,7 +123,8 @@
     font-size: 0.74rem;
     line-height: 1.5;
     overflow-x: auto;
-    white-space: pre;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <span>Linear algebra from scratch</span> </nav> <header class="post-header"> <h1 class="post-title">Linear algebra from scratch</h1> <p class="post-description">Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.</p> </header> <article> <p>Most linear algebra courses start with rules for pushing numbers around a grid. That works for passing exams and badly for intuition. This one starts from the other end: <strong>a matrix is a transformation of space</strong>, and almost every result — determinants, rank, eigenvectors, SVD — is a statement about what that transformation does to the grid.</p> <p>The animations here are live. Drag the sliders and the geometry answers back, so you can ask “what if this entry were negative?” and watch rather than compute.</p> <h3 id="prerequisites">Prerequisites</h3> <p>None beyond school algebra. Familiarity with Python helps if you want to run the notebooks alongside.</p> <h3 id="running-the-notebooks">Running the notebooks</h3> <p>The source is a series of Jupyter notebooks worked through in order:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>linear_algebra_from_scratch
 jupyter notebook
