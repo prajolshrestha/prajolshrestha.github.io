@@ -120,8 +120,7 @@
     var state = null;
     var playing = false;
     var finished = false;
-    var last = 0;
-    var raf = null;
+    var timer = null;
 
     function size() {
       var dpr = window.devicePixelRatio || 1;
@@ -158,29 +157,26 @@
       render();
     }
 
-    function loop(t) {
+    // These animations advance in discrete steps roughly once a second, so a
+    // timer is the right tool. A requestAnimationFrame spin would wake 60
+    // times a second to do nothing and never let the page go idle.
+    function loop() {
       if (!playing) return;
-      var interval = 1000 / (opts.fps || 4);
-      if (!last) last = t;
-      if (t - last >= interval) {
-        last = t;
-        advance();
-      }
-      raf = window.requestAnimationFrame(loop);
+      advance();
+      if (playing) timer = window.setTimeout(loop, 1000 / (opts.fps || 4));
     }
 
     function play() {
       if (finished) reset();
       playing = true;
       playBtn.textContent = "Pause";
-      last = 0;
-      raf = window.requestAnimationFrame(loop);
+      timer = window.setTimeout(loop, 1000 / (opts.fps || 4));
     }
 
     function pause() {
       playing = false;
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = null;
+      if (timer) window.clearTimeout(timer);
+      timer = null;
       if (!finished) playBtn.textContent = "Play";
     }
 
