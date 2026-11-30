@@ -441,7 +441,42 @@ ninja.data = [{
             window.location.href = "/blog/2024/wsl2-tutorial/";
           
         },
-      },{id: "learning-convex-optimization-from-scratch",
+      },{id: "learning-c-from-scratch",
+          title: 'C from scratch',
+          description: "Bytes, addresses, pointers and the heap — then recursion, function pointers and threads, each with the bug a real compiler or a real crash would teach.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/";
+            },},{id: "learning-variables-addresses-and-bytes",
+          title: 'Variables, addresses and bytes',
+          description: "A variable is a few bytes at an address. A string is bytes ending in zero. malloc hands you bytes that are yours until you free them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/01-variables-and-memory/";
+            },},{id: "learning-pointers-and-structs",
+          title: 'Pointers and structs',
+          description: "C passes everything by value. To let a function change your data, you pass the value of its address.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/02-pointers-and-structs/";
+            },},{id: "learning-the-heap-malloc-calloc-and-free",
+          title: 'The heap - malloc, calloc and free',
+          description: "Asking for memory at run time, what it contains when you get it, and the checks that keep heap code from crashing.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/03-malloc-and-calloc/";
+            },},{id: "learning-recursion-and-the-call-stack",
+          title: 'Recursion and the call stack',
+          description: "Every call gets its own stack frame. Watch factorial build a tower of them, then find the two inputs that break it.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/04-recursion/";
+            },},{id: "learning-function-pointers-and-numerical-integration",
+          title: 'Function pointers and numerical integration',
+          description: "Passing a function to a function, the trapezoidal rule it powers, and how a hand-typed π quietly caps the accuracy.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/05-function-pointers-and-integration/";
+            },},{id: "learning-threads-with-pthreads",
+          title: 'Threads with pthreads',
+          description: "Splitting a matrix multiply across CPU threads — why one thread per element crashes, and how a handful of threads with a block of rows each gets a real speedup.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/c/06-threads/";
+            },},{id: "learning-convex-optimization-from-scratch",
           title: 'Convex optimization from scratch',
           description: "Why convex problems are the ones we can actually solve, how to recognise them, and how they become a controller that drives a car.",
           section: "Learning",handler: () => {
