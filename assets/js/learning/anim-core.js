@@ -125,7 +125,9 @@
     function size() {
       var dpr = window.devicePixelRatio || 1;
       var w = host.clientWidth || 600;
-      var h = Math.round(w * (opts.aspect || 0.5));
+      // An animation can compute exactly the height it needs; otherwise fall
+      // back to a fixed aspect ratio.
+      var h = opts.height ? Math.round(opts.height(params, w)) : Math.round(w * (opts.aspect || 0.5));
       if (opts.maxHeight && h > opts.maxHeight) h = opts.maxHeight;
       canvas.style.width = "100%";
       canvas.style.height = h + "px";
@@ -212,21 +214,35 @@
       render();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-    // Pause when scrolled out of view so background tabs do no work.
-    if (window.IntersectionObserver) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting && playing) pause();
-        });
-      }).observe(host);
-    }
-
     state = opts.init(params);
     render();
 
     // Respect prefers-reduced-motion: stay paused until the reader asks.
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced && opts.autoplay !== false) play();
+    var mayAutoplay = !reduced && opts.autoplay !== false;
+
+    // Start when the animation is actually on screen, and stop when it leaves,
+    // so a reader arriving mid-page sees it running rather than already over.
+    if (window.IntersectionObserver) {
+      var started = false;
+      new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              if (!started && mayAutoplay) {
+                started = true;
+                play();
+              }
+            } else if (playing) {
+              pause();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      ).observe(host);
+    } else if (mayAutoplay) {
+      play();
+    }
   }
 
   // Helper shared by several animations: rounded rectangle.

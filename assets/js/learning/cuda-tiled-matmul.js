@@ -5,10 +5,20 @@
   if (!host || !window.LearningAnim) return;
   var LA = window.LearningAnim;
 
+  // Layout shared by the height calculation and the draw call, so the canvas
+  // is always exactly tall enough for the three grids.
+  function geom(p, w) {
+    var cw = Math.min(22, (w - 90) / (p.n * 2 + 2));
+    var bSize = p.n * cw;
+    return { cw: cw, bSize: bSize, gx: 60, gyTop: 34, gyBottom: 34 + bSize + 26 };
+  }
+
   LA.create({
     el: host,
-    aspect: 0.62,
-    maxHeight: 380,
+    height: function (p, w) {
+      var g = geom(p, w);
+      return g.gyBottom + g.bSize + 44;
+    },
     fps: 0.9,
     params: [
       { id: "n", label: "matrix size n", min: 4, max: 12, step: 2, value: 8 },
@@ -43,11 +53,12 @@
       var br = Math.min(p.br, blocksPerSide - 1);
       var bc = Math.min(p.bc, blocksPerSide - 1);
 
-      var cw = Math.min(22, (d.w - 90) / (n * 2 + 2));
-      var gx = 60; // left margin for A / C
-      var gyTop = 34; // B grid top
-      var bSize = n * cw;
-      var gyBottom = gyTop + bSize + 26;
+      var g = geom(p, d.w);
+      var cw = g.cw;
+      var gx = g.gx;
+      var gyTop = g.gyTop;
+      var bSize = g.bSize;
+      var gyBottom = g.gyBottom;
 
       function grid(ox, oy, hiCells, labelTxt, labelColor) {
         for (var r = 0; r < n; r++) {

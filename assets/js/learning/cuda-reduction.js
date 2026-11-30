@@ -10,8 +10,9 @@
 
   LA.create({
     el: host,
-    aspect: 0.55,
-    maxHeight: 340,
+    height: function () {
+      return 212;
+    },
     fps: 0.8,
     params: [
       {

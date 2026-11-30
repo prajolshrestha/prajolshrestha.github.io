@@ -7,8 +7,9 @@
 
   LA.create({
     el: host,
-    aspect: 0.5,
-    maxHeight: 320,
+    height: function () {
+      return 228;
+    },
     fps: 1.3,
     params: [
       { id: "n", label: "array length", min: 8, max: 20, step: 1, value: 14 },

@@ -11,8 +11,9 @@
 
   LA.create({
     el: host,
-    aspect: 0.6,
-    maxHeight: 360,
+    height: function (p) {
+      return p.mode === "shared" ? 320 : 250;
+    },
     fps: 1.2,
     params: [
       {
