@@ -174,12 +174,12 @@ episode, after three random ones.
 
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-nominal.png" class="img-fluid rounded z-depth-1" alt="Three panels for the textbook-model planner: an episode cost that falls and rises again; the last episode's path, which takes the low route past the sand patch and runs through the red obstacle disc while the single imagined trajectory runs straight; and a 30-step prediction error rising to about 1.2." caption="Textbook model only. Middle: the last episode takes the low route past the sand and drives through the obstacle." %}
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-nominal.png" class="img-fluid rounded z-depth-1" alt="Three panels for the textbook-model planner: an episode cost that falls and rises again; the last episode's path, which takes the low route past the sand patch and runs through the red obstacle disc while the single imagined trajectory runs straight; and a 30-step prediction error rising to about 1.2, far above the dotted noise floor." caption="Textbook model only. Middle: the last episode takes the low route past the sand and drives through the obstacle." %}
   </div>
 </div>
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Three panels for the hybrid planner: an episode cost between 156 and 167; the last episode's path curving up and around the far side of the obstacle from the sand, with a narrow bundle of imagined particles at the start; and prediction error and ensemble spread rising to about 0.035 and 0.02 by 30 steps." caption="Textbook model plus learned residual. Middle: the last episode goes around the side of the obstacle away from the sand." %}
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Three panels for the hybrid planner: an episode cost between 156 and 167; the last episode's path curving up and around the far side of the obstacle from the sand, with a narrow bundle of imagined particles at the start; and, on a log scale, the real prediction error and the total predicted spread rising together to about 0.03, with the member disagreement alone well below and a dotted true-noise floor." caption="Textbook model plus learned residual. Middle: the last episode goes around the side of the obstacle away from the sand. Right: the total predicted spread (green) tracks the real error (blue); the members' disagreement alone (orange) is far below it." %}
   </div>
 </div>
 
@@ -188,7 +188,7 @@ three planned ones — 600 transitions, 30 s of experience — the fourth planne
 episode's cost drops to its final level of about 365, and from the fifth on
 the pendulum finishes every episode upright.
 
-{% include figure.liquid loading="lazy" path="assets/img/learning/world-models/pendulum-pe.png" class="img-fluid rounded z-depth-1" alt="Three panels for the pendulum: episode cost dropping from about 620 to 365 by iteration 3; the last episode's angle from upright, which pumps through two swings and settles at zero after about 4 s; and prediction error below the ensemble spread for most horizons." caption="Pendulum swing-up learned from scratch. Middle: two pumping swings, then balance at the top from about 4 s." %}
+{% include figure.liquid loading="lazy" path="assets/img/learning/world-models/pendulum-pe.png" class="img-fluid rounded z-depth-1" alt="Three panels for the pendulum: episode cost dropping from about 620 to 365 by iteration 3; the last episode's angle from upright, which pumps through two swings and settles at zero after about 4 s; and, on a log scale, the total predicted spread lying well above the real prediction error at every horizon." caption="Pendulum swing-up learned from scratch. Middle: two pumping swings, then balance at the top from about 4 s. Right: the predicted spread (green) is several times the real error." %}
 
 ## Errors compound
 
@@ -216,29 +216,29 @@ particles spread less than reality, \\(\delta = 0.05\\) is a promise the
 planner cannot keep. So compare the ensemble's predicted spread with its
 actual error, horizon by horizon:
 
-{% include learning_plot.liquid id="wm_spread_ratio" caption="Spread divided by real error. The pendulum's ensemble is too cautious at medium horizons. On the unicycle, the members' disagreement alone looks overconfident by 2–7×, but the comparison is unfair: the real error also contains the robot's own noise." %}
+{% include learning_plot.liquid id="wm_spread_ratio" caption="Spread divided by real error. Counting both kinds of uncertainty, the unicycle hybrid stays within 0.84–1.11 at every horizon. The members' disagreement alone would read as 2–7× overconfident. The noise-free pendulum's ensemble is 2–5× too cautious." %}
 
-Two lessons, one for each robot:
+The spread has to be measured the way the planner uses it: roll out
+*sampled* particles, each following its member and drawing from that member's
+\(\sigma\_e\), and compare their spread with the real error. Two lessons come
+out of it:
 
-- **The pendulum's ensemble is too cautious.** Its simulator has no noise, so
-  the comparison is fair: between about 3 and 20 steps, the members disagree
-  1.7–3× more than they are actually wrong, and the ratio falls to 0.86 by 30
-  steps. A cautious model makes a chance-constrained planner timid. A model
-  whose calibration changes with the horizon cannot be fixed with one scale
-  factor.
-- **Compare like with like.** The project's evaluation measures spread as the
-  disagreement between the members' *mean* predictions — epistemic
-  uncertainty only. On its own, that is 1.7–7× smaller than the hybrid's real
-  error, which reads as badly overconfident. But the real error also contains
-  the robot's noise, which builds up like a random walk, about
-  \\(0.0038\sqrt{H}\\). Add it, and the ratio is 0.82–1.05 at every horizon:
-  close to calibrated. The planner itself does sample each member's
-  \\(\sigma\_e\\), so its particles include both kinds. What the project does
-  not yet check is whether the learned \\(\sigma\_e\\) matches the true noise
-  — the calculation above uses the true value.
+- **Count both kinds of uncertainty.** Measured as the disagreement between
+  the members' *mean* predictions alone — epistemic uncertainty only — the
+  hybrid's spread is 0.15–0.6 of its real error, which reads as badly
+  overconfident. But the real error also contains the robot's noise, which
+  builds up like a random walk (the dotted noise floor in the figures above).
+  With the members' learned noise included, the ratio is 0.84–1.11 at every
+  horizon for the hybrid and 0.88–1.33 for the pure ensemble: close to
+  calibrated. The learned \(\sigma\_e\) has found the true noise level.
+- **The pendulum's ensemble is too cautious.** Its simulator has no noise at
+  all, yet each member learned some, and the members also disagree more than
+  they are wrong. Together the predicted spread is 1.9–4.9 times the real
+  error. A cautious model makes a chance-constrained planner timid, and since
+  the ratio changes with the horizon, no single scale factor fixes it exactly.
 
-Either way, the rule stands: before a chance constraint can be trusted,
-measure the calibration on held-out data, and correct it if needed. One simple
+The rule: before a chance constraint can be trusted, measure the
+calibration on held-out data, and correct it if needed. One simple
 correction is to scale the spread by a factor \\(c\\), chosen so that 90 % of
 real errors fall inside \\(c\\) times the spread (split conformal prediction).
 
@@ -307,9 +307,10 @@ python run.py --env unicycle --model hybrid    # also: --model pe, --model nomin
   this in the browser first.
 - **Ensemble size.** Run `--ensemble 1 --particles 10` against the default 5.
   What happens to the spread curve when there is no one to disagree with?
-- **Calibrate.** Add the members' own \\(\sigma\_e\\) to the spread
-  measurement, then find the scale \\(c\\) that puts 90 % of held-out errors
-  inside \\(c\\) times the spread, and plan with the calibrated spread.
+- **Calibrate.** For the pendulum, find the scale \\(c\\) that puts 90 % of
+  held-out errors inside \\(c\\) times the total spread, plan with the
+  calibrated spread, and see whether the swing-up gets faster. Why did the
+  members learn noise that the simulator does not have?
 - **Dead time.** Delay the unicycle's actions by 3 steps (0.3 s) and watch the
   model fail. Then feed the last 3 actions in as extra inputs. Lesson 3,
   PlaNet, learns a recurrent state that handles this by itself.

@@ -1,7 +1,7 @@
 type: lines
 title: Does the ensemble know how wrong it is?
-subtitle: Predicted spread divided by the real prediction error, by horizon. 1 is
-  calibrated; below 1 the model is overconfident, above 1 too cautious.
+subtitle: Predicted spread of sampled particles divided by the real prediction error,
+  by horizon. 1 is calibrated; below 1 the model is overconfident, above 1 too cautious.
 xlabel: prediction horizon H (steps)
 x:
 - 1
@@ -36,39 +36,39 @@ x:
 - 30
 ymin: 0
 series:
-- label: pendulum (no noise)
+- label: pendulum, total spread
   y:
-  - 1.65
-  - 1.83
-  - 1.94
-  - 2.05
-  - 2.24
-  - 2.43
-  - 2.58
+  - 4.86
+  - 3.91
+  - 3.42
+  - 3.2
+  - 3.26
+  - 3.35
+  - 3.44
+  - 3.5
+  - 3.63
+  - 3.77
+  - 3.82
+  - 3.88
+  - 3.87
+  - 3.71
+  - 3.55
+  - 3.34
+  - 3.12
+  - 2.9
   - 2.7
-  - 2.83
-  - 2.95
-  - 3.01
-  - 3.05
-  - 3.01
-  - 2.87
-  - 2.67
-  - 2.44
-  - 2.2
-  - 1.95
-  - 1.72
-  - 1.52
-  - 1.35
-  - 1.21
-  - 1.1
-  - 1.02
-  - 0.97
-  - 0.94
-  - 0.92
-  - 0.91
-  - 0.89
-  - 0.86
-- label: unicycle, disagreement only
+  - 2.57
+  - 2.45
+  - 2.35
+  - 2.27
+  - 2.22
+  - 2.17
+  - 2.13
+  - 2.08
+  - 2.04
+  - 1.99
+  - 1.93
+- label: unicycle hybrid, disagreement only
   y:
   - 0.15
   - 0.21
@@ -100,38 +100,38 @@ series:
   - 0.59
   - 0.59
   - 0.59
-- label: unicycle, disagreement + noise
+- label: unicycle hybrid, total spread
   y:
+  - 1.0
+  - 1.11
+  - 1.03
+  - 1.01
   - 0.97
-  - 1.05
-  - 0.99
-  - 0.96
-  - 0.93
+  - 0.95
+  - 0.94
   - 0.91
   - 0.9
   - 0.87
-  - 0.87
-  - 0.83
-  - 0.86
   - 0.91
-  - 0.94
   - 0.96
-  - 0.95
-  - 0.97
+  - 0.98
   - 1.02
-  - 1.04
   - 1.0
-  - 0.95
-  - 0.91
-  - 0.89
-  - 0.82
-  - 0.82
-  - 0.86
-  - 0.87
+  - 1.01
+  - 1.06
+  - 1.08
+  - 1.03
+  - 0.97
+  - 0.93
+  - 0.9
   - 0.84
+  - 0.84
+  - 0.87
+  - 0.88
+  - 0.85
+  - 0.86
   - 0.85
   - 0.84
-  - 0.83
 - label: calibrated
   y:
   - 1.0
