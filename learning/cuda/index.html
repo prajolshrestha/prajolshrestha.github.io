@@ -113,6 +113,18 @@
     .lrn-anim-status { flex-basis: 100%; margin-left: 0; }
     .lrn-anim-sliders { grid-template-columns: 1fr; }
   }
+</style> <style>
+  .lrn-anim-detail {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    background: var(--global-code-bg-color, rgba(128, 128, 128, 0.08));
+    font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <span>CUDA from scratch</span> </nav> <header class="post-header"> <h1 class="post-title">CUDA from scratch</h1> <p class="post-description">Five classic GPU kernels — vector addition, matrix multiplication, reduction, convolution and histogram — each written naively first, then optimised step by step.</p> </header> <article> <p>A GPU is not a faster CPU. It is a machine that does the <em>same</em> small operation on thousands of pieces of data at once, and most of the skill is in feeding it: getting data into the right kind of memory, and making neighbouring threads touch neighbouring addresses.</p> <p>This course works through five problems. Each one starts with the obvious implementation, then improves it — and the interesting part is always <em>why</em> the faster version is faster, which is almost never about arithmetic.</p> <h3 id="prerequisites">Prerequisites</h3> <ul> <li>Comfortable C or C++: pointers, arrays, manual allocation.</li> <li>An NVIDIA GPU with the CUDA toolkit installed. Check with <code class="language-plaintext highlighter-rouge">nvcc --version</code>.</li> <li>No prior GPU experience assumed.</li> </ul> <h3 id="the-environment-these-were-written-on">The environment these were written on</h3> <table> <thead> <tr> <th>Component</th> <th>Version</th> </tr> </thead> <tbody> <tr> <td>OS</td> <td>Ubuntu 20.04.6 LTS</td> </tr> <tr> <td>GPU</td> <td>NVIDIA GTX 2080 Ti</td> </tr> <tr> <td>CUDA</td> <td>11.8.0</td> </tr> <tr> <td>cuDNN</td> <td>8.8.0.121-11.8</td> </tr> </tbody> </table> <p>Nothing here depends on that exact setup; any reasonably recent toolkit works.</p> <h3 id="building-and-running">Building and running</h3> <p>Every lesson is a single self-contained <code class="language-plaintext highlighter-rouge">.cu</code> file. Compile and run it directly:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>nvcc <span class="nt">-o</span> program 01vec_add_baseline.cu
 ./program
 </code></pre></div></div> <p>Add <code class="language-plaintext highlighter-rouge">-O3</code> for optimised builds, and <code class="language-plaintext highlighter-rouge">-lcublas</code> when a lesson uses cuBLAS. Most programs verify their own output and print <code class="language-plaintext highlighter-rouge">Completed Successfully</code>, so a silent assertion failure means the kernel is wrong.</p> <h3 id="the-five-ideas">The five ideas</h3> <p>The lessons are ordered so each one introduces exactly one new part of the memory hierarchy — global memory, then pinned and unified memory, then shared memory, then constant memory, then atomics.</p> <h2>Lessons</h2> <ol class="lrn-lessons"> <li> <a href="/learning/cuda/01-vector-addition/"> <span class="num">1</span> <span class="txt">Vector addition<small>The "hello world" of CUDA — and a tour of four different ways to get data onto the GPU.</small></span> </a> </li> <li> <a href="/learning/cuda/02-matrix-multiplication/"> <span class="num">2</span> <span class="txt">Matrix multiplication<small>Going 2D, then using shared memory as a hand-managed cache to cut global memory traffic.</small></span> </a> </li> <li> <a href="/learning/cuda/03-sum-reduction/"> <span class="num">3</span> <span class="txt">Sum reduction<small>Turning a whole array into one number — and four rounds of fixing the ways that goes wrong.</small></span> </a> </li> <li> <a href="/learning/cuda/04-convolution/"> <span class="num">4</span> <span class="txt">Convolution<small>Sliding a mask over an array, and meeting constant memory — the read-only cache built for exactly this.</small></span> </a> </li> <li> <a href="/learning/cuda/05-histogram/"> <span class="num">5</span> <span class="txt">Histogram<small>What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.</small></span> </a> </li> </ol> <p class="lrn-src"> <a href="https://github.com/prajolshrestha/programming-and-maths-Problems/tree/master/cuda_from_scratch" target="_blank" rel="external nofollow noopener">Browse this course's code on GitHub →</a> </p> </article> <nav class="lrn-nav"> <a class="prev" href="/learning/"><span class="dir">← Back</span>All courses</a> <a class="next" href="/learning/cuda/01-vector-addition/"><span class="dir">Start →</span>Vector addition</a> </nav> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
@@ -539,6 +551,16 @@ ninja.data = [{
           description: "What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/cuda/05-histogram/";
+            },},{id: "learning-linear-algebra-from-scratch",
+          title: 'Linear algebra from scratch',
+          description: "Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/";
+            },},{id: "learning-matrices-as-transformations",
+          title: 'Matrices as transformations',
+          description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",

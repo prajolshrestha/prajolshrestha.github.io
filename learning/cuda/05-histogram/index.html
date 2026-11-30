@@ -113,6 +113,18 @@
     .lrn-anim-status { flex-basis: 100%; margin-left: 0; }
     .lrn-anim-sliders { grid-template-columns: 1fr; }
   }
+</style> <style>
+  .lrn-anim-detail {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    background: var(--global-code-bg-color, rgba(128, 128, 128, 0.08));
+    font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/cuda/">CUDA from scratch</a> <span class="sep">›</span> <span>Histogram</span> </nav> <header class="post-header"> <h1 class="post-title">Histogram</h1> <p class="post-description">What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Why a plain increment is a race condition and what atomicAdd fixes</li> <li>How contention, not correctness, becomes the bottleneck</li> <li>How per-block privatisation cuts atomic traffic by orders of magnitude</li> </ul> </div> <p>Every kernel so far had threads writing to <em>distinct</em> locations. A histogram breaks that: thousands of threads classify their element and increment a shared counter, so collisions are not an edge case — they are the entire workload.</p> <p>This program bins a million random letters into seven buckets.</p> <h2 id="why-resultbin-is-wrong">Why <code class="language-plaintext highlighter-rouge">result[bin]++</code> is wrong</h2> <p>That innocuous increment is really three operations: read the counter, add one, write it back. Two threads can read the same value before either writes, and one update is lost. With a million threads this is not a theoretical risk; counts come out wrong every run, and differently each time.</p> <p><code class="language-plaintext highlighter-rouge">atomicAdd</code> makes read-modify-write indivisible:</p> <div class="language-cuda highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">constexpr</span> <span class="kt">int</span> <span class="n">BINS</span> <span class="o">=</span> <span class="mi">7</span><span class="p">;</span>
 <span class="k">constexpr</span> <span class="kt">int</span> <span class="n">DIV</span> <span class="o">=</span> <span class="p">((</span><span class="mi">26</span> <span class="o">+</span> <span class="n">BINS</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">BINS</span><span class="p">);</span>
 
@@ -577,6 +589,16 @@ ninja.data = [{
           description: "What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/cuda/05-histogram/";
+            },},{id: "learning-linear-algebra-from-scratch",
+          title: 'Linear algebra from scratch',
+          description: "Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/";
+            },},{id: "learning-matrices-as-transformations",
+          title: 'Matrices as transformations',
+          description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",

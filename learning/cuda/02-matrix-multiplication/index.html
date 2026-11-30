@@ -113,6 +113,18 @@
     .lrn-anim-status { flex-basis: 100%; margin-left: 0; }
     .lrn-anim-sliders { grid-template-columns: 1fr; }
   }
+</style> <style>
+  .lrn-anim-detail {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    background: var(--global-code-bg-color, rgba(128, 128, 128, 0.08));
+    font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+  }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/cuda/">CUDA from scratch</a> <span class="sep">›</span> <span>Matrix multiplication</span> </nav> <header class="post-header"> <h1 class="post-title">Matrix multiplication</h1> <p class="post-description">Going 2D, then using shared memory as a hand-managed cache to cut global memory traffic.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>How to map a 2D thread grid onto a 2D output matrix</li> <li>Why the naive kernel re-reads the same data hundreds of times</li> <li>How tiling through shared memory turns those repeats into one read</li> </ul> </div> <p>Matrix multiplication is where the GPU starts to look like a real machine, because for the first time the naive version is <em>correct but wasteful</em>, and fixing it requires knowing something about the hardware.</p> <p>Each output element is a dot product of a row and a column:</p> \[C_{ij} = \sum_{k=0}^{n-1} A_{ik} \, B_{kj}\] <h2 id="one-thread-per-output-element">One thread per output element</h2> <div class="language-cuda highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">__global__</span> <span class="kt">void</span> <span class="nf">matrixMul</span><span class="p">(</span><span class="kt">int</span> <span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">b</span><span class="p">,</span> <span class="kt">int</span> <span class="o">*</span><span class="n">c</span><span class="p">,</span> <span class="kt">int</span> <span class="n">n</span><span class="p">)</span> <span class="p">{</span>
     <span class="kt">int</span> <span class="n">row</span> <span class="o">=</span> <span class="n">blockIdx</span><span class="p">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">blockDim</span><span class="p">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">threadIdx</span><span class="p">.</span><span class="n">y</span><span class="p">;</span>
     <span class="kt">int</span> <span class="n">col</span> <span class="o">=</span> <span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">blockDim</span><span class="p">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span>
@@ -585,6 +597,16 @@ ninja.data = [{
           description: "What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/cuda/05-histogram/";
+            },},{id: "learning-linear-algebra-from-scratch",
+          title: 'Linear algebra from scratch',
+          description: "Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/";
+            },},{id: "learning-matrices-as-transformations",
+          title: 'Matrices as transformations',
+          description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",
