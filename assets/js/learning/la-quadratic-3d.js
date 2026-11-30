@@ -38,10 +38,21 @@
     return "semidefinite — a trough, flat along one direction";
   }
 
-  // Sequential colour by height: one hue, light to dark.
+  // Sequential colour by height: one hue, blended continuously from the
+  // tint to the full colour (hard buckets made isolated corner patches).
+  function hex(c) {
+    var n = parseInt(c.slice(1), 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
   function heightColor(C, z, zmin, zmax) {
     var u = zmax > zmin ? (z - zmin) / (zmax - zmin) : 0.5;
-    return u > 0.66 ? C.blue : u > 0.33 ? C.blueFill : C.idle;
+    u = Math.pow(Math.max(0, Math.min(1, u)), 0.8);
+    var a = hex(C.blueFill);
+    var b = hex(C.blue);
+    var m = a.map(function (v, i) {
+      return Math.round(v + (b[i] - v) * u * 0.85);
+    });
+    return "rgb(" + m[0] + "," + m[1] + "," + m[2] + ")";
   }
 
   LA.create({
@@ -108,19 +119,23 @@
         }
       }
 
-      // Eigen-directions drawn on the surface itself.
+      sc.render();
+
+      // Eigen-directions traced along the surface, drawn in a second pass so
+      // the surface never hides part of them.
+      var top = new A3.Scene(ctx, cam);
       var e = eig(p);
       [[e.v1, C.green], [e.v2, C.orange]].forEach(function (pair) {
         var v = pair[0];
         var prev = null;
-        for (var k = -10; k <= 10; k++) {
-          var u = (k / 10) * R;
-          var q = [v[0] * u, v[1] * u, f(p, v[0] * u, v[1] * u) * ZS + 0.01];
-          if (prev) sc.line(prev, q, { color: pair[1], width: 2.6 });
+        for (var k = -12; k <= 12; k++) {
+          var u = (k / 12) * R;
+          var q = [v[0] * u, v[1] * u, f(p, v[0] * u, v[1] * u) * ZS];
+          if (prev) top.line(prev, q, { color: pair[1], width: 2.8 });
           prev = q;
         }
       });
-      sc.render();
+      top.render();
     },
   });
 })();
