@@ -4,7 +4,12 @@
 {% endcomment %}
 {% assign spec = site.data.plots[include.id] %}
 <figure class="lrn-plot">
-  <div class="lrn-plot-mount" data-plot="{{ spec | jsonify | escape }}"></div>
+  {% comment %}
+    The spec lives in a JSON script block rather than an attribute: the site's
+    HTML minifier collapses whitespace inside attribute values, which silently
+    changed chart labels. Script blocks are left alone.
+  {% endcomment %}
+  <div class="lrn-plot-mount"><script type="application/json" class="lrn-plot-data">{{ spec | jsonify | replace: "</", "<\/" }}</script></div>
   {% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}
 </figure>
 <script src="{{ '/assets/js/learning/plot.js' | relative_url | bust_file_cache }}" defer></script>

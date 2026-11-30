@@ -125,7 +125,8 @@
   function mount(host) {
     var spec;
     try {
-      spec = JSON.parse(host.getAttribute("data-plot"));
+      var src = host.querySelector("script.lrn-plot-data");
+      spec = JSON.parse(src ? src.textContent : host.getAttribute("data-plot"));
     } catch (e) {
       return;
     }
@@ -517,7 +518,7 @@
   }
 
   function init() {
-    var nodes = document.querySelectorAll(".lrn-plot-mount[data-plot]");
+    var nodes = document.querySelectorAll(".lrn-plot-mount");
     for (var i = 0; i < nodes.length; i++) {
       if (!nodes[i]._plotted) {
         nodes[i]._plotted = true;
