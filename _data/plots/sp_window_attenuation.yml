@@ -1,0 +1,16 @@
+type: bars
+title: How far the stopband sits below the passband
+subtitle: Largest stopband ripple of a 61-tap windowed-sinc low-pass (scipy.signal.firwin),
+  by window. The number barely changes with the tap count.
+unit: ' dB'
+labelHeader: Window
+valueHeader: Attenuation (dB)
+items:
+- label: boxcar
+  value: 21.5
+- label: Hann
+  value: 43.9
+- label: Hamming
+  value: 53.1
+- label: Blackman
+  value: 75.4

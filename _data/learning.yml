@@ -62,7 +62,7 @@ tracks:
         status: workload distribution done, OpenMP and MPI planned
         available: true
   - name: Mathematics & optimization
-    blurb: The maths that the rest of the work stands on, worked by hand in code.
+    blurb: The maths that the rest of the work stands on, worked by hand in code, signals included.
     courses:
       - title: Linear algebra
         slug: linear-algebra
@@ -75,6 +75,12 @@ tracks:
         summary: Convex sets and duality up to MPC, stochastic MPC and autograd.
         lessons: 11
         status: in progress
+        available: true
+      - title: Signal processing
+        slug: signal-processing
+        summary: "Complex numbers to wavelets: the DFT and FFT, convolution, FIR and IIR filters, denoising and resampling."
+        lessons: 13
+        status: advanced topics in progress
         available: true
       - title: Geometry
         slug: geometry

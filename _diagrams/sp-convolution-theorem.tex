@@ -1,0 +1,32 @@
+% The convolution theorem: convolving in time is multiplying in frequency.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  sig/.style 2 args={box={#1}{#2}, minimum width=2.6cm, minimum height=1.0cm},
+  op/.style={base, font=\Large, text=ink},
+  tr/.style={flow, draw=cLearn},
+  trl/.style={elabel, text=cLearn},
+]
+  % time domain row
+  \node[sig={cPercept}{cPerceptFill}] (x) at (0,0) {signal $x[n]$};
+  \node[op] (conv) at (2.25,0) {$\ast$};
+  \node[sig={cPlan}{cPlanFill}] (h) at (4.5,0) {kernel $h[n]$};
+  \node[op] (eq1) at (6.75,0) {$=$};
+  \node[sig={cControl}{cControlFill}] (y) at (9,0) {output $y[n]$};
+  % frequency domain row
+  \node[sig={cPercept}{cPerceptFill}] (X) at (0,-3) {spectrum $X[k]$};
+  \node[op] (mul) at (2.25,-3) {$\times$};
+  \node[sig={cPlan}{cPlanFill}] (H) at (4.5,-3) {response $H[k]$};
+  \node[op] (eq2) at (6.75,-3) {$=$};
+  \node[sig={cControl}{cControlFill}] (Y) at (9,-3) {spectrum $Y[k]$};
+
+  \draw[tr] (x) -- node[trl, left=2pt] {FFT} (X);
+  \draw[tr] (h) -- node[trl, left=2pt] {FFT} (H);
+  \draw[tr] (Y) -- node[trl, right=2pt] {inverse FFT} (y);
+
+  \node[elabel, above=0.3cm of conv, xshift=2.25cm] {time domain: slide, multiply, sum \quad $\mathcal{O}(N M)$};
+  \node[elabel, below=0.3cm of mul, xshift=2.25cm] {frequency domain: one multiply per bin \quad $\mathcal{O}(N \log N)$ with the FFT};
+\end{tikzpicture}
+\end{document}

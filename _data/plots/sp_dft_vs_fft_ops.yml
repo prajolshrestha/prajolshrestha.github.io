@@ -1,0 +1,37 @@
+type: lines
+title: 'Complex multiplies: direct DFT against the FFT'
+subtitle: N² for the direct sum, (N/2)·log₂N for the radix-2 FFT, in thousands. At
+  N = 1024 that is 1,048,576 against 5,120.
+xlabel: N
+x:
+- '8'
+- '16'
+- '32'
+- '64'
+- '128'
+- '256'
+- '512'
+- '1024'
+ymin: 0
+unit: k
+series:
+- label: direct DFT
+  y:
+  - 0.06
+  - 0.26
+  - 1.02
+  - 4.1
+  - 16.38
+  - 65.54
+  - 262.14
+  - 1048.58
+- label: FFT
+  y:
+  - 0.012
+  - 0.032
+  - 0.08
+  - 0.192
+  - 0.448
+  - 1.024
+  - 2.304
+  - 5.12
