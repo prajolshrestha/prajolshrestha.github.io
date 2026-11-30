@@ -33,7 +33,7 @@ layout: default
 
     {% if page.source %}
       <p class="lrn-src">
-        <a href="{{ site.learning_repo }}/blob/{{ site.learning_branch }}/{{ page.source }}" target="_blank" rel="external nofollow noopener">View source on GitHub &rarr;</a>
+        <a href="{{ page.repo | default: site.learning_repo }}/blob/{{ page.branch | default: site.learning_branch }}/{{ page.source }}" target="_blank" rel="external nofollow noopener">View source on GitHub &rarr;</a>
       </p>
     {% endif %}
   </article>

@@ -1,0 +1,30 @@
+type: lines
+title: Speedup of a 1000×1000 integer matrix multiply
+subtitle: One thread per block of rows, best of three runs on a 22-thread machine.
+  Measured, so your numbers will differ.
+xlabel: threads
+x:
+- 1
+- 2
+- 4
+- 8
+- 16
+- 22
+ymin: 0
+series:
+- label: measured
+  y:
+  - 1.0
+  - 2.04
+  - 3.54
+  - 5.13
+  - 5.45
+  - 6.51
+- label: ideal
+  y:
+  - 1
+  - 2
+  - 4
+  - 8
+  - 16
+  - 22

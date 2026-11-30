@@ -7,9 +7,9 @@ tracks:
       - title: C
         slug: c
         summary: Pointers, structs, manual memory, and a first taste of threads.
-        lessons: 7
+        lessons: 6
         status: working on it
-        available: false
+        available: true
       - title: C++
         slug: cpp
         summary: Language basics through build systems, ending in an SFML snake game.

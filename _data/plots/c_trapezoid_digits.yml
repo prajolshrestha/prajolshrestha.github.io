@@ -1,0 +1,33 @@
+type: lines
+title: Correct decimal places of the trapezoid rule
+subtitle: −log₁₀ of the error for ∫ e^(−x) sin x from 0 to π/2. Each 10× more trapezoids
+  buys two digits — until the truncated π takes over.
+xlabel: trapezoids n
+x:
+- '1'
+- '10'
+- '100'
+- 1k
+- 10k
+- 100k
+- 1M
+ymin: 0
+series:
+- label: full-precision π
+  y:
+  - 0.63
+  - 2.61
+  - 4.6
+  - 6.6
+  - 8.6
+  - 10.6
+  - 12.6
+- label: π = 3.14159265
+  y:
+  - 0.63
+  - 2.61
+  - 4.6
+  - 6.6
+  - 8.54
+  - 9.4
+  - 9.43

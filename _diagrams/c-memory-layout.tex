@@ -1,0 +1,30 @@
+% A C process's address space, with where each variable in the course lives.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  seg/.style 2 args={draw=#1, fill=#2, line width=0.9pt, minimum width=3.6cm, align=center, font=\small, text=ink, inner sep=4pt},
+  note/.style={elabel, align=left, anchor=west, font=\scriptsize},
+]
+  \node[seg={cPercept}{cPerceptFill}, minimum height=1.5cm] (stack) at (0,0) {\textbf{stack}\\{\scriptsize one frame per call}};
+  \node[seg={groupline}{groupfill}, minimum height=1.6cm, below=0pt of stack, dashed] (gap) {\scriptsize free space};
+  \node[seg={cControl}{cControlFill}, minimum height=1.2cm, below=0pt of gap] (heap) {\textbf{heap}\\{\scriptsize malloc / calloc / free}};
+  \node[seg={cLearn}{cLearnFill}, minimum height=0.9cm, below=0pt of heap] (bss) {\textbf{.bss / .data}\\{\scriptsize globals}};
+  \node[seg={cPlan}{cPlanFill}, minimum height=0.8cm, below=0pt of bss] (text) {\textbf{.text}\\{\scriptsize machine code}};
+
+  \draw[flow, draw=cPercept] ($(stack.south)+(0.9,0.05)$) -- ++(0,-0.7) node[midway, right, elabel, text=cPercept] {grows down};
+  \draw[flow, draw=cControl] ($(heap.north)+(0.9,-0.05)$) -- ++(0,0.7) node[midway, right, elabel, text=cControl] {grows up};
+
+  \node[elabel, anchor=north east, align=right] at ($(stack.north west)+(-0.1,0)$) {high addresses\\{\scriptsize 0x7ffd\ldots}};
+  \node[elabel, anchor=north east, align=right] at ($(text.south west)+(-0.1,0)$) {low addresses\\{\scriptsize 0x55a3\ldots}};
+
+  \node[note] at ($(stack.east)+(0.3,0.35)$) {\texttt{int lucky}, \texttt{char *str}, \texttt{my\_person}};
+  \node[note] at ($(stack.east)+(0.3,-0.15)$) {one \texttt{factorial(n)} frame per call};
+  \node[note, text=cPlan] at ($(stack.east)+(0.3,-0.62)$) {\texttt{threads[1000][1000]} + \texttt{args}: 16 MB $>$ 8 MB limit};
+  \node[note] at ($(heap.east)+(0.3,0.15)$) {the 4 bytes of \texttt{"hey"}, each \texttt{Person}};
+  \node[note] at ($(heap.east)+(0.3,-0.3)$) {lives until \texttt{free}, not until return};
+  \node[note] at ($(bss.east)+(0.3,0)$) {\texttt{int A[N][N], B, C}: 12 MB, zero-filled};
+  \node[note] at ($(text.east)+(0.3,0)$) {\texttt{main}, \texttt{factorial}, \texttt{f} --- what \texttt{\&f} points to};
+\end{tikzpicture}
+\end{document}

@@ -31,9 +31,9 @@ layout: default
       {% endfor %}
     </ol>
 
-    {% if page.repo_path %}
+    {% if page.repo_path or page.repo %}
       <p class="lrn-src">
-        <a href="{{ site.learning_repo }}/tree/{{ site.learning_branch }}/{{ page.repo_path }}" target="_blank" rel="external nofollow noopener">Browse this course's code on GitHub &rarr;</a>
+        <a href="{{ page.repo | default: site.learning_repo }}/tree/{{ page.branch | default: site.learning_branch }}/{{ page.repo_path }}" target="_blank" rel="external nofollow noopener">Browse this course's code on GitHub &rarr;</a>
       </p>
     {% endif %}
   </article>

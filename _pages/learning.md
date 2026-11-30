@@ -10,7 +10,9 @@ nav_order: 4
 {% include learning_styles.liquid %}
 
 These are my working notes, turned into something readable. Everything here comes
-from my [practice repository]({{ site.learning_repo }}): each course is a folder I
+from my practice repositories on GitHub — the main
+[programming and maths repository]({{ site.learning_repo }}) plus dedicated ones for
+deep learning, computer vision and signal processing. Each course is material I
 worked through from first principles, and each lesson keeps the code that made the
 idea click, plus a way to run it yourself.
 
