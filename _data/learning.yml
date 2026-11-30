@@ -109,6 +109,12 @@ tracks:
         lessons: 12
         status: basics done, stereo and SfM in progress
         available: true
+      - title: World models
+        slug: world-models
+        summary: Robots that learn an internal simulator of the world, then imagine before they act.
+        lessons: 1
+        status: in progress
+        available: true
       - title: Reinforcement learning
         slug: reinforcement-learning
         summary: Agents that learn by trial and error, from bandits to policy gradients.

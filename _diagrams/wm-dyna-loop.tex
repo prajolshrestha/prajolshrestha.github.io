@@ -1,0 +1,31 @@
+% The tiny world model's loop (run.py): an inner MPC loop that plans in
+% imagination every 0.1 s, inside an outer loop that refits the model once per
+% real episode.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  stage/.style 2 args={box={#1}{#2}, minimum width=4.3cm, minimum height=1.35cm, inner xsep=9pt, inner ysep=6pt},
+]
+  \node[stage={cLearn}{cLearnFill}] (learn)
+    {Learn the world model\\{\scriptsize 5 Gaussian MLPs, NLL on bootstrap resamples}};
+  \node[stage={cPlan}{cPlanFill}, right=2.6cm of learn] (plan)
+    {Plan in imagination\\{\scriptsize CEM: 200 plans $\times$ 10 particles $\times$ 20 steps}};
+  \node[stage={cControl}{cControlFill}, below=2.0cm of plan] (act)
+    {Act on the real robot\\{\scriptsize execute the first action only}};
+  \node[stage={cPercept}{cPerceptFill}, below=2.0cm of learn] (data)
+    {Dataset of transitions\\{\scriptsize $(s_t, a_t, s_{t+1})$, all episodes so far}};
+
+  \begin{scope}[on background layer]
+    \node[group, fit=(plan)(act), inner xsep=0.9cm, inner ysep=0.55cm,
+          label={[elabel, anchor=south east, text=cPlan]north east:one episode $=$ 70 MPC steps}] {};
+  \end{scope}
+
+  \draw[flow] (learn) -- node[elabel, above=2pt] {model $\hat f$} (plan);
+  \draw[flow] ([xshift=-0.6cm]plan.south) -- node[elabel, left=2pt] {$a_t$} ([xshift=-0.6cm]act.north);
+  \draw[feedback] ([xshift=0.6cm]act.north) -- node[elabel, right=2pt, align=left] {new state $s_{t+1}$:\\re-plan every 0.1 s} ([xshift=0.6cm]plan.south);
+  \draw[flow] (act) -- node[elabel, below=2pt] {70 new transitions} (data);
+  \draw[flow] (data) -- node[elabel, left=2pt, align=right] {refit once\\per episode} (learn);
+\end{tikzpicture}
+\end{document}
