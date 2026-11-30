@@ -31,7 +31,7 @@
     el: host,
     fps: 1.1,
     height: function (p, w) {
-      return w < 520 ? 300 : 320;
+      return w < 520 ? 300 : 330;
     },
     init: function () {
       return { i: -1 };
@@ -49,58 +49,72 @@
       return "down: resolution ÷2, channels ×2 (what is there)    up: resolution ×2, channels ÷2 (where it is)\nskips hand the decoder the fine detail the bottleneck threw away";
     },
     draw: function (ctx, s, p, C, d) {
-      var L = LEVELS.length;
-      var top = 26, bottom = d.h - 30;
-      var dy = (bottom - top) / (L - 1);
-      var colW = Math.min(64, d.w / 11);
-      var leftX = 30, rightX = d.w - 30 - colW;
-      var stepX = (rightX - leftX) / (2 * (L - 1));
+      var L = LEVELS.length, narrow = d.w < 520;
+      var top = 40, bottom = d.h - 16;
+      var dy = (bottom - top) / L;
+      var left = 10, right = d.w - (narrow ? 50 : 70);
+      var boxW = Math.min(118, Math.max(56, d.w * 0.16)), boxH = Math.min(34, dy * 0.66);
+      var stepX = ((right - left) / 2 - boxW / 2) / (L - 1);
+      var font = narrow ? "10px sans-serif" : "11px sans-serif";
       function box(lv, side) {
-        var x = side === "enc" ? leftX + lv * stepX : rightX - lv * stepX;
-        if (lv === L - 1) x = (leftX + rightX) / 2;
-        var y = top + lv * dy;
-        var h = Math.max(10, (dy * 0.62) * (LEVELS[lv].hw / 224) + 10);
-        var w = colW * (0.45 + 0.55 * Math.log2(LEVELS[lv].ch / 32) / 5);
-        return { x: x + (colW - w) / 2, y: y - h / 2, w: w, h: h, cx: x + colW / 2, cy: y };
+        var x = side === "enc" ? left + lv * stepX : right - boxW - lv * stepX;
+        var y = top + lv * dy + (dy - boxH) / 2;
+        return { x: x, y: y, w: boxW, h: boxH, cx: x + boxW / 2, cy: y + boxH / 2 };
       }
       function stageIndex(side, lv) {
         for (var i = 0; i < STAGES.length; i++) if (STAGES[i].side === side && STAGES[i].lv === lv) return i;
         return -1;
       }
-      // Skip connections.
-      for (var lv = 0; lv < L - 1; lv++) {
-        var a = box(lv, "enc"), b = box(lv, "dec");
-        var lit = s.i >= stageIndex("dec", lv);
-        ctx.strokeStyle = lit ? C.violet : C.grid;
-        ctx.lineWidth = lit ? 2 : 1.2;
-        ctx.setLineDash([5, 4]);
+      function arrow(x1, y1, x2, y2, col, dash) {
+        ctx.strokeStyle = col;
+        ctx.fillStyle = col;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash(dash || []);
         ctx.beginPath();
-        ctx.moveTo(a.x + a.w, a.cy);
-        ctx.lineTo(b.x, b.cy);
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
         ctx.stroke();
         ctx.setLineDash([]);
+        var ang = Math.atan2(y2 - y1, x2 - x1);
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - 7 * Math.cos(ang - 0.4), y2 - 7 * Math.sin(ang - 0.4));
+        ctx.lineTo(x2 - 7 * Math.cos(ang + 0.4), y2 - 7 * Math.sin(ang + 0.4));
+        ctx.closePath();
+        ctx.fill();
       }
-      // Encoder and decoder blocks.
+      LA.text(ctx, "encoder: \u2193 pool, channels \u00d72", left, 16, C.blue, font);
+      LA.text(ctx, "decoder: \u2191 up-conv, concat skip", right, 16, C.green, font, "right");
+      // Skips and vertical flow arrows first, boxes on top.
+      for (var lv = 0; lv < L - 1; lv++) {
+        var ea = box(lv, "enc"), eb = box(lv + 1, lv + 1 === L - 1 ? "enc" : "enc");
+        var da = box(lv, "dec"), db = box(lv + 1, "dec");
+        if (lv + 1 === L - 1) { db = box(L - 1, "enc"); db.x = (left + right) / 2 - boxW / 2; db.cx = (left + right) / 2; eb = db; }
+        var downOn = s.i >= stageIndex("enc", lv + 1);
+        arrow(ea.cx - boxW * 0.2, ea.y + ea.h, eb.cx - boxW * 0.2, eb.y, downOn ? C.blue : C.grid);
+        var upOn = s.i >= stageIndex("dec", lv);
+        arrow(db.cx + boxW * 0.2, db.y, da.cx + boxW * 0.2, da.y + da.h, upOn ? C.green : C.grid);
+        var lit = s.i >= stageIndex("dec", lv);
+        arrow(ea.x + ea.w + 2, ea.cy, da.x - 3, da.cy, lit ? C.violet : C.grid, [5, 4]);
+      }
       for (var k = 0; k < L; k++) {
         ["enc", "dec"].forEach(function (side) {
           if (k === L - 1 && side === "dec") return;
           var bx = box(k, side);
-          var idx = stageIndex(k === L - 1 ? "enc" : side, k);
+          if (k === L - 1) { bx.x = (left + right) / 2 - boxW / 2; }
+          var idx = stageIndex(side, k);
           var on = s.i >= idx, cur = s.i === idx;
           var fill = cur ? C.orangeFill : on ? (side === "enc" ? C.blueFill : C.greenFill) : C.idle;
           var stroke = cur ? C.orange : on ? (side === "enc" ? C.blue : C.green) : C.grid;
-          LA.cell(ctx, bx.x, bx.y, bx.w, bx.h, fill, stroke, "", C.ink);
-          if (side === "enc" || k === L - 1) {
-            LA.text(ctx, LEVELS[k].ch + "@" + LEVELS[k].hw, bx.x - 4, bx.cy, C.muted, "10px sans-serif", "right");
-          }
+          LA.cell(ctx, bx.x, bx.y, bx.w, bx.h, fill, stroke, LEVELS[k].ch + " \u00d7 " + LEVELS[k].hw + "\u00b2", on ? C.ink : C.muted, font);
         });
       }
-      // Head.
+      // Head: 1x1 conv to two class maps.
       var last = box(0, "dec");
       var headOn = s.i >= STAGES.length - 1;
-      LA.cell(ctx, last.x + last.w + 10, last.cy - 8, 16, 16, headOn ? C.orangeFill : C.idle, headOn ? C.orange : C.grid, "", C.ink);
-      LA.text(ctx, "encoder", leftX, top - 14, C.blue, "11px sans-serif");
-      LA.text(ctx, "decoder", rightX + colW, top - 14, C.green, "11px sans-serif", "right");
+      var hx = last.x + last.w + 14, hw = d.w - hx - 6;
+      arrow(last.x + last.w + 1, last.cy, hx - 2, last.cy, headOn ? C.orange : C.grid);
+      LA.cell(ctx, hx, last.y, hw, last.h, headOn ? C.orangeFill : C.idle, headOn ? C.orange : C.grid, narrow ? "2 cls" : "2 \u00d7 224\u00b2", headOn ? C.ink : C.muted, font);
     },
   });
 })();

@@ -23,8 +23,8 @@
   LA.create({
     el: host,
     fps: 1.2,
-    height: function () {
-      return 380;
+    height: function (p, w) {
+      return w < 520 ? 240 : 330;
     },
     params: [
       {
@@ -61,8 +61,25 @@
         if (groups.indexOf(g) < 0) groups.push(g);
       }
       var active = groups[s.g % groups.length];
+      // Fit the scene: project its bounding box at unit scale, then size and
+      // centre it in the canvas (leaving room for the caption line).
+      var view = { yaw: -0.5, pitch: -1.05, dist: 26 };
+      var probe = new A3.Camera({ yaw: view.yaw, pitch: view.pitch, dist: view.dist, scale: 1, cx: 0, cy: 0 });
+      var xs = [], ys = [], ext = (N - 1) / 2 * (W + 2.2) + W / 2;
+      [-ext, ext].forEach(function (bx) {
+        [-(Cc / 2) - 1.6, Cc / 2].forEach(function (by) {
+          [-(H / 2) - 0.8, H / 2].forEach(function (bz) {
+            var q = probe.project([bx, by, bz]);
+            xs.push(q[0]);
+            ys.push(q[1]);
+          });
+        });
+      });
+      var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
+      var sc0 = Math.min((d.w - 24) / (x1 - x0), (d.h - 44) / (y1 - y0));
       var cam = new A3.Camera({
-        yaw: -0.55, pitch: -0.95, dist: 22, scale: Math.min(d.w * 2.6, d.h * 4.6), cx: d.w / 2, cy: d.h / 2 + 10,
+        yaw: view.yaw, pitch: view.pitch, dist: view.dist, scale: sc0,
+        cx: d.w / 2 - sc0 * (x0 + x1) / 2, cy: (d.h - 22) / 2 - sc0 * (y0 + y1) / 2,
       });
       var sc = new A3.Scene(ctx, cam);
       var cube = 0.86;

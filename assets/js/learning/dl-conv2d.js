@@ -31,7 +31,9 @@
     el: host,
     fps: 2,
     height: function (p, w) {
-      return w < 520 ? 400 : 300;
+      var o = outSize(p.n, p), N = p.n + 2 * p.pad, stacked = w < 520;
+      var cw = Math.min(30, stacked ? (w - 64) / (N + p.k) : (w - 140) / (N + o + p.k));
+      return stacked ? 30 + N * cw + 40 + o * cw + 16 : 30 + Math.max(N, o) * cw + 20;
     },
     params: [
       { id: "n", label: "image size", min: 4, max: 6, step: 1, value: 4 },

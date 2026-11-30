@@ -41,8 +41,8 @@
   LA.create({
     el: host,
     fps: 0.8,
-    height: function () {
-      return 250;
+    height: function (p, w) {
+      return 80 + 5 * Math.min(40, (w - 40) / 13);
     },
     init: function () {
       return { i: 0 };
@@ -62,12 +62,12 @@
     },
     draw: function (ctx, s, p, C, d) {
       var op = OPS[s.i];
-      var cw = Math.min(30, (d.w - 40) / 13);
+      var cw = Math.min(40, (d.w - 40) / 13);
       // The memory strip, always the same.
       var sx = (d.w - 12 * cw) / 2, sy = 26;
       LA.text(ctx, "memory (never moves)", sx, 14, C.muted, "11px sans-serif");
       for (var k = 0; k < 12; k++) {
-        LA.cell(ctx, sx + k * cw, sy, cw - 2, cw - 2, C.idle, C.grid, k, C.ink, "11px sans-serif");
+        LA.cell(ctx, sx + k * cw, sy, cw - 2, cw - 2, C.idle, C.grid, k, C.ink, cw > 32 ? "13px sans-serif" : "11px sans-serif");
       }
       // The current view.
       var rows, cols, slabs = 1;
@@ -85,7 +85,7 @@
             var y = gy + r * cw;
             var fill = op.perm === "T" ? C.orangeFill : C.blueFill;
             var stroke = op.perm === "T" ? C.orange : C.blue;
-            LA.cell(ctx, x, y, cw - 2, cw - 2, fill, stroke, v, C.ink, "11px sans-serif");
+            LA.cell(ctx, x, y, cw - 2, cw - 2, fill, stroke, v, C.ink, cw > 32 ? "13px sans-serif" : "11px sans-serif");
           }
         }
       }
