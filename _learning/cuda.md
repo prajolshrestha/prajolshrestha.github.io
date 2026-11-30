@@ -17,7 +17,7 @@ faster version is faster, which is almost never about arithmetic.
 
 ### Prerequisites
 
-- Comfortable C or C++: pointers, arrays, manual allocation. The [C course](/learning/c/) covers this.
+- Comfortable C or C++: pointers, arrays, manual allocation.
 - An NVIDIA GPU with the CUDA toolkit installed. Check with `nvcc --version`.
 - No prior GPU experience assumed.
 
