@@ -174,7 +174,7 @@
 <span class="n">vectorAdd</span><span class="o">&lt;&lt;&lt;</span><span class="n">NUM_BLOCKS</span><span class="p">,</span> <span class="n">NUM_THREADS</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">d_a</span><span class="p">,</span> <span class="n">d_b</span><span class="p">,</span> <span class="n">d_c</span><span class="p">,</span> <span class="n">N</span><span class="p">);</span>
 
 <span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">c</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span> <span class="n">d_c</span><span class="p">,</span> <span class="n">bytes</span><span class="p">,</span> <span class="n">cudaMemcpyDeviceToHost</span><span class="p">);</span>   <span class="c1">// GPU -&gt; CPU</span>
-</code></pre></div></div> <p>The arithmetic here is trivial; the transfers across the PCIe bus are not. That is the whole lesson of this chapter, and it is why the folder contains five versions of the same program:</p> <table> <thead> <tr> <th>Version</th> <th>Technique</th> <th>Relative speed</th> </tr> </thead> <tbody> <tr> <td><code class="language-plaintext highlighter-rouge">01vec_add_baseline.cu</code></td> <td> <code class="language-plaintext highlighter-rouge">cudaMalloc</code> + <code class="language-plaintext highlighter-rouge">cudaMemcpy</code> </td> <td>1× (baseline)</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">02vec_add_pinned_memory.cu</code></td> <td>page-locked host memory</td> <td>~1.5×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">03vec_add_unified_memory_baseline.cu</code></td> <td>unified memory, managed automatically</td> <td>~1.2×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">04vec_add_unified_memory_prefetch.cu</code></td> <td>unified memory + explicit prefetch</td> <td>~2×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">05cuBLAS_vec_add.cu</code></td> <td>cuBLAS <code class="language-plaintext highlighter-rouge">axpy</code> </td> <td>~3–4×</td> </tr> </tbody> </table> <p><strong>Pinned memory</strong> is host memory the OS promises never to swap out, so the GPU can read it directly instead of through a staging buffer. <strong>Unified memory</strong> gives one pointer valid on both sides and migrates pages on demand — convenient, but it migrates <em>lazily</em>, which is why adding <code class="language-plaintext highlighter-rouge">cudaMemPrefetchAsync</code> nearly doubles it again by moving the data before the kernel asks for it.</p> <p>Note the shape of that table: every speedup comes from changing how memory is handled. None of them changed the addition.</p> <p>Also worth knowing: kernel launches are <strong>asynchronous</strong>. The CPU keeps running after <code class="language-plaintext highlighter-rouge">vectorAdd&lt;&lt;&lt;...&gt;&gt;&gt;</code>. The <code class="language-plaintext highlighter-rouge">cudaMemcpy</code> that follows is synchronous, so it doubles as the synchronisation point — which is why this program needs no explicit <code class="language-plaintext highlighter-rouge">cudaDeviceSynchronize()</code>.</p> <figure class="lrn-plot"> <div class="lrn-plot-mount"><script type="application/json" class="lrn-plot-data">{"type":"bars","title":"Vector addition, relative speed","subtitle":"N = 2^16 on a GTX 2080 Ti, as reported in the repository's notes. Higher is faster.","unit":"×","labelHeader":"Version","valueHeader":"Speed vs baseline","baseline":1,"baselineLabel":"baseline 1×","items":[{"label":"Baseline (cudaMemcpy)","value":1},{"label":"Unified memory","value":1.2},{"label":"Pinned memory","value":1.5},{"label":"Unified + prefetch","value":2},{"label":"cuBLAS axpy","value":3.5,"note":"reported as 3–4×"}]}</script></div> <figcaption class="caption">Every speedup here comes from how memory moves between host and device, not from the addition.</figcaption> </figure> <script src="/assets/js/learning/plot.js?v=ea5c4aa6d7b216954ec21285b80e3157" defer></script> <h2 id="run-it">Run it</h2> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>cuda_from_scratch/01vector_addition
+</code></pre></div></div> <p>The arithmetic here is trivial; the transfers across the PCIe bus are not. That is the whole lesson of this chapter, and it is why the folder contains five versions of the same program:</p> <table> <thead> <tr> <th>Version</th> <th>Technique</th> <th>Relative speed</th> </tr> </thead> <tbody> <tr> <td><code class="language-plaintext highlighter-rouge">01vec_add_baseline.cu</code></td> <td> <code class="language-plaintext highlighter-rouge">cudaMalloc</code> + <code class="language-plaintext highlighter-rouge">cudaMemcpy</code> </td> <td>1× (baseline)</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">02vec_add_pinned_memory.cu</code></td> <td>page-locked host memory</td> <td>~1.5×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">03vec_add_unified_memory_baseline.cu</code></td> <td>unified memory, managed automatically</td> <td>~1.2×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">04vec_add_unified_memory_prefetch.cu</code></td> <td>unified memory + explicit prefetch</td> <td>~2×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">05cuBLAS_vec_add.cu</code></td> <td>cuBLAS <code class="language-plaintext highlighter-rouge">axpy</code> </td> <td>~3–4×</td> </tr> </tbody> </table> <p><strong>Pinned memory</strong> is host memory the OS promises never to swap out, so the GPU can read it directly instead of through a staging buffer. <strong>Unified memory</strong> gives one pointer valid on both sides and migrates pages on demand — convenient, but it migrates <em>lazily</em>, which is why adding <code class="language-plaintext highlighter-rouge">cudaMemPrefetchAsync</code> nearly doubles it again by moving the data before the kernel asks for it.</p> <p>Note the shape of that table: every speedup comes from changing how memory is handled. None of them changed the addition.</p> <p>Also worth knowing: kernel launches are <strong>asynchronous</strong>. The CPU keeps running after <code class="language-plaintext highlighter-rouge">vectorAdd&lt;&lt;&lt;...&gt;&gt;&gt;</code>. The <code class="language-plaintext highlighter-rouge">cudaMemcpy</code> that follows is synchronous, so it doubles as the synchronisation point — which is why this program needs no explicit <code class="language-plaintext highlighter-rouge">cudaDeviceSynchronize()</code>.</p> <figure class="lrn-plot"> <div class="lrn-plot-mount"><script type="application/json" class="lrn-plot-data">{"type":"bars","title":"Vector addition, relative speed","subtitle":"N = 2^16 on a GTX 2080 Ti, as reported in the repository's notes. Higher is faster.","unit":"×","labelHeader":"Version","valueHeader":"Speed vs baseline","baseline":1,"baselineLabel":"baseline 1×","items":[{"label":"Baseline (cudaMemcpy)","value":1},{"label":"Unified memory","value":1.2},{"label":"Pinned memory","value":1.5},{"label":"Unified + prefetch","value":2},{"label":"cuBLAS axpy","value":3.5,"note":"reported as 3–4×"}]}</script></div> <figcaption class="caption">Every speedup here comes from how memory moves between host and device, not from the addition.</figcaption> </figure> <script src="/assets/js/learning/plot.js?v=145b68aa5982d3fd3f42b388a6e6a299" defer></script> <h2 id="run-it">Run it</h2> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>cuda_from_scratch/01vector_addition
 nvcc <span class="nt">-o</span> vec_add 01vec_add_baseline.cu
 ./vec_add
 </code></pre></div></div> <p>The cuBLAS version needs its library linked:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>nvcc <span class="nt">-o</span> vec_add_cublas 05cuBLAS_vec_add.cu <span class="nt">-lcublas</span>
@@ -612,6 +612,56 @@ ninja.data = [{
           description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
+            },},{id: "learning-vectors-and-the-dot-product",
+          title: 'Vectors and the dot product',
+          description: "A vector is an arrow and a list of numbers at the same time. The dot product is where those two views meet.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/02-vectors-and-the-dot-product/";
+            },},{id: "learning-matrix-multiplication",
+          title: 'Matrix multiplication',
+          description: "Multiplying matrices is doing one transformation after another — which is why the order matters.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/03-matrix-multiplication/";
+            },},{id: "learning-rank-and-the-four-subspaces",
+          title: 'Rank and the four subspaces',
+          description: "Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/04-rank-and-matrix-spaces/";
+            },},{id: "learning-systems-of-equations-and-row-reduction",
+          title: 'Systems of equations and row reduction',
+          description: "Solving equations by row operations — and why those operations can never move the solution.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/05-systems-of-equations/";
+            },},{id: "learning-determinant-and-inverse",
+          title: 'Determinant and inverse',
+          description: "The determinant says whether a transformation can be undone. The inverse is the undo.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/06-determinant-and-inverse/";
+            },},{id: "learning-projection-and-orthogonality",
+          title: 'Projection and orthogonality',
+          description: "Finding the closest point on a line or subspace — the single idea behind least squares.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/07-projection/";
+            },},{id: "learning-least-squares",
+          title: 'Least squares',
+          description: "Fitting a model to data that no model fits exactly — which turns out to be projection in disguise.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/08-least-squares/";
+            },},{id: "learning-eigendecomposition",
+          title: 'Eigendecomposition',
+          description: "Finding the directions a matrix only stretches, and using them to make powers of a matrix easy.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/09-eigendecomposition/";
+            },},{id: "learning-singular-value-decomposition",
+          title: 'Singular value decomposition',
+          description: "Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/10-svd/";
+            },},{id: "learning-quadratic-forms-and-definiteness",
+          title: 'Quadratic forms and definiteness',
+          description: "The surface xᵀAx — bowl, saddle or trough — and how the eigenvalues decide which.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/11-quadratic-forms/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",

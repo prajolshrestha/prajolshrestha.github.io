@@ -159,7 +159,7 @@
   .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
 </style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <span>Linear algebra from scratch</span> </nav> <header class="post-header"> <h1 class="post-title">Linear algebra from scratch</h1> <p class="post-description">Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.</p> </header> <article> <p>Most linear algebra courses start with rules for pushing numbers around a grid. That works for passing exams and badly for intuition. This one starts from the other end: <strong>a matrix is a transformation of space</strong>, and almost every result — determinants, rank, eigenvectors, SVD — is a statement about what that transformation does to the grid.</p> <p>The animations here are live. Drag the sliders and the geometry answers back, so you can ask “what if this entry were negative?” and watch rather than compute.</p> <h3 id="prerequisites">Prerequisites</h3> <p>None beyond school algebra. Familiarity with Python helps if you want to run the notebooks alongside.</p> <h3 id="running-the-notebooks">Running the notebooks</h3> <p>The source is a series of Jupyter notebooks worked through in order:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>linear_algebra_from_scratch
 jupyter notebook
-</code></pre></div></div> <p>They use NumPy, SciPy and Matplotlib, and two data files (<code class="language-plaintext highlighter-rouge">real_matrices.mat</code> and <code class="language-plaintext highlighter-rouge">EEG_RT_data.mat</code>) for the applied sections.</p> <h2>Lessons</h2> <ol class="lrn-lessons"> <li> <a href="/learning/linear-algebra/01-matrices-as-transformations/"> <span class="num">1</span> <span class="txt">Matrices as transformations<small>What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.</small></span> </a> </li> </ol> <p class="lrn-src"> <a href="https://github.com/prajolshrestha/programming-and-maths-Problems/tree/master/linear_algebra_from_scratch" target="_blank" rel="external nofollow noopener">Browse this course's code on GitHub →</a> </p> </article> <nav class="lrn-nav"> <a class="prev" href="/learning/"><span class="dir">← Back</span>All courses</a> <a class="next" href="/learning/linear-algebra/01-matrices-as-transformations/"><span class="dir">Start →</span>Matrices as transformations</a> </nav> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+</code></pre></div></div> <p>They use NumPy, SciPy and Matplotlib, and two data files (<code class="language-plaintext highlighter-rouge">real_matrices.mat</code> and <code class="language-plaintext highlighter-rouge">EEG_RT_data.mat</code>) for the applied sections.</p> <h2>Lessons</h2> <ol class="lrn-lessons"> <li> <a href="/learning/linear-algebra/01-matrices-as-transformations/"> <span class="num">1</span> <span class="txt">Matrices as transformations<small>What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/02-vectors-and-the-dot-product/"> <span class="num">2</span> <span class="txt">Vectors and the dot product<small>A vector is an arrow and a list of numbers at the same time. The dot product is where those two views meet.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/03-matrix-multiplication/"> <span class="num">3</span> <span class="txt">Matrix multiplication<small>Multiplying matrices is doing one transformation after another — which is why the order matters.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/04-rank-and-matrix-spaces/"> <span class="num">4</span> <span class="txt">Rank and the four subspaces<small>Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/05-systems-of-equations/"> <span class="num">5</span> <span class="txt">Systems of equations and row reduction<small>Solving equations by row operations — and why those operations can never move the solution.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/06-determinant-and-inverse/"> <span class="num">6</span> <span class="txt">Determinant and inverse<small>The determinant says whether a transformation can be undone. The inverse is the undo.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/07-projection/"> <span class="num">7</span> <span class="txt">Projection and orthogonality<small>Finding the closest point on a line or subspace — the single idea behind least squares.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/08-least-squares/"> <span class="num">8</span> <span class="txt">Least squares<small>Fitting a model to data that no model fits exactly — which turns out to be projection in disguise.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/09-eigendecomposition/"> <span class="num">9</span> <span class="txt">Eigendecomposition<small>Finding the directions a matrix only stretches, and using them to make powers of a matrix easy.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/10-svd/"> <span class="num">10</span> <span class="txt">Singular value decomposition<small>Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.</small></span> </a> </li> <li> <a href="/learning/linear-algebra/11-quadratic-forms/"> <span class="num">11</span> <span class="txt">Quadratic forms and definiteness<small>The surface xᵀAx — bowl, saddle or trough — and how the eigenvalues decide which.</small></span> </a> </li> </ol> <p class="lrn-src"> <a href="https://github.com/prajolshrestha/programming-and-maths-Problems/tree/master/linear_algebra_from_scratch" target="_blank" rel="external nofollow noopener">Browse this course's code on GitHub →</a> </p> </article> <nav class="lrn-nav"> <a class="prev" href="/learning/"><span class="dir">← Back</span>All courses</a> <a class="next" href="/learning/linear-algebra/01-matrices-as-transformations/"><span class="dir">Start →</span>Matrices as transformations</a> </nav> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -593,6 +593,56 @@ ninja.data = [{
           description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
+            },},{id: "learning-vectors-and-the-dot-product",
+          title: 'Vectors and the dot product',
+          description: "A vector is an arrow and a list of numbers at the same time. The dot product is where those two views meet.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/02-vectors-and-the-dot-product/";
+            },},{id: "learning-matrix-multiplication",
+          title: 'Matrix multiplication',
+          description: "Multiplying matrices is doing one transformation after another — which is why the order matters.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/03-matrix-multiplication/";
+            },},{id: "learning-rank-and-the-four-subspaces",
+          title: 'Rank and the four subspaces',
+          description: "Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/04-rank-and-matrix-spaces/";
+            },},{id: "learning-systems-of-equations-and-row-reduction",
+          title: 'Systems of equations and row reduction',
+          description: "Solving equations by row operations — and why those operations can never move the solution.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/05-systems-of-equations/";
+            },},{id: "learning-determinant-and-inverse",
+          title: 'Determinant and inverse',
+          description: "The determinant says whether a transformation can be undone. The inverse is the undo.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/06-determinant-and-inverse/";
+            },},{id: "learning-projection-and-orthogonality",
+          title: 'Projection and orthogonality',
+          description: "Finding the closest point on a line or subspace — the single idea behind least squares.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/07-projection/";
+            },},{id: "learning-least-squares",
+          title: 'Least squares',
+          description: "Fitting a model to data that no model fits exactly — which turns out to be projection in disguise.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/08-least-squares/";
+            },},{id: "learning-eigendecomposition",
+          title: 'Eigendecomposition',
+          description: "Finding the directions a matrix only stretches, and using them to make powers of a matrix easy.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/09-eigendecomposition/";
+            },},{id: "learning-singular-value-decomposition",
+          title: 'Singular value decomposition',
+          description: "Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/10-svd/";
+            },},{id: "learning-quadratic-forms-and-definiteness",
+          title: 'Quadratic forms and definiteness',
+          description: "The surface xᵀAx — bowl, saddle or trough — and how the eigenvalues decide which.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/11-quadratic-forms/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",

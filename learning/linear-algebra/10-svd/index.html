@@ -1,0 +1,765 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Singular value decomposition | Prajol Shrestha </title> <meta name="author" content="Prajol Shrestha"> <meta name="description" content="Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation."> <meta name="keywords" content="robotics, machine learning, swarm robotics, model predictive control, sensor fusion, deep learning, computer vision, reinforcement learning, FAU, pattern recognition"> <meta property="og:site_name" content="Prajol Shrestha"> <meta property="og:type" content="website"> <meta property="og:title" content="Prajol Shrestha | Singular value decomposition"> <meta property="og:url" content="https://prajolshrestha.github.io/learning/linear-algebra/10-svd/"> <meta property="og:description" content="Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation."> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Singular value decomposition"> <meta name="twitter:description" content="Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation."> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Prajol Shrestha"
+        },
+        "url": "https://prajolshrestha.github.io/learning/linear-algebra/10-svd/",
+        "@type": "WebSite",
+        "description": "Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.",
+        "headline": "Singular value decomposition",
+        
+        "sameAs": ["https://scholar.google.com/citations?user=Wmqm080AAAAJ","https://orcid.org/0009-0005-9585-3800","https://github.com/prajolshrestha","https://www.linkedin.com/in/prajolshresthaa","https://www.researchgate.net/profile/Prajol-Shrestha-2/","https://huggingface.co/prajolshrestha","https://wandb.ai/prajolshrestha"],
+        
+        "name": "Prajol Shrestha",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://prajolshrestha.github.io/learning/linear-algebra/10-svd/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Prajol</span> Shrestha </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item active"> <a class="nav-link" href="/learning/">learning <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <style>
+  .lrn-crumbs {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    color: var(--global-text-color);
+    opacity: 0.75;
+    word-wrap: break-word;
+  }
+  .lrn-crumbs a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--global-divider-color); }
+  .lrn-crumbs a:hover { color: var(--global-theme-color, #2a78d6); }
+  .lrn-crumbs .sep { margin: 0 0.4rem; opacity: 0.6; }
+
+  .lrn-track { margin: 2.2rem 0 1rem; }
+  .lrn-track h2 { margin-bottom: 0.2rem; }
+  .lrn-track .blurb { opacity: 0.75; margin-bottom: 1rem; }
+
+  .lrn-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+  .lrn-card {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px; padding: 1rem;
+    background: var(--global-card-bg-color, transparent);
+    color: inherit; text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  a.lrn-card:hover { transform: translateY(-2px); border-color: var(--global-theme-color, #2a78d6); }
+  .lrn-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+  .lrn-card .sum { font-size: 0.88rem; opacity: 0.8; flex-grow: 1; margin-bottom: 0.7rem; }
+  .lrn-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; font-size: 0.75rem; }
+  .lrn-pill { border: 1px solid var(--global-divider-color); border-radius: 999px; padding: 0.1rem 0.55rem; opacity: 0.85; }
+  .lrn-pill.soon { opacity: 0.6; font-style: italic; }
+
+  .lrn-lessons { list-style: none; padding: 0; margin: 1rem 0; }
+  .lrn-lessons li { border-bottom: 1px solid var(--global-divider-color); }
+  .lrn-lessons li:first-child { border-top: 1px solid var(--global-divider-color); }
+  .lrn-lessons a { display: flex; gap: 0.75rem; padding: 0.7rem 0.2rem; color: inherit; text-decoration: none; align-items: baseline; }
+  .lrn-lessons a:hover { color: var(--global-theme-color, #2a78d6); }
+  .lrn-lessons .num { opacity: 0.55; font-variant-numeric: tabular-nums; min-width: 1.6rem; }
+  .lrn-lessons .txt small { display: block; opacity: 0.7; }
+
+  .lrn-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); }
+  .lrn-nav a {
+    flex: 1 1 45%; min-width: 150px;
+    border: 1px solid var(--global-divider-color); border-radius: 8px;
+    padding: 0.6rem 0.8rem; color: inherit; text-decoration: none; font-size: 0.85rem;
+  }
+  .lrn-nav a:hover { border-color: var(--global-theme-color, #2a78d6); color: var(--global-theme-color, #2a78d6); }
+  .lrn-nav .dir { display: block; opacity: 0.6; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .lrn-nav .next { text-align: right; }
+
+  .lrn-src { margin-top: 1.5rem; font-size: 0.85rem; }
+  .lrn-box { border-left: 3px solid var(--global-theme-color, #2a78d6); padding: 0.1rem 0 0.1rem 0.9rem; margin: 1.2rem 0; }
+  .lrn-box.try { border-left-color: #eb6834; }
+
+  @media (max-width: 576px) {
+    .lrn-grid { grid-template-columns: 1fr; }
+    .lrn-nav a { flex: 1 1 100%; }
+    .lrn-nav .next { text-align: left; }
+  }
+</style> <style>
+  .lrn-anim { margin: 1.6rem 0; }
+  .lrn-anim-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.5rem 0.5rem 0.75rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-anim-canvas { display: block; width: 100%; border-radius: 4px; }
+  .lrn-anim-controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem;
+    margin-top: 0.6rem;
+  }
+  .lrn-anim-btn {
+    font: inherit; font-size: 0.8rem; line-height: 1;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--global-divider-color); border-radius: 6px;
+    background: transparent; color: inherit; cursor: pointer;
+  }
+  .lrn-anim-btn:hover { border-color: var(--global-theme-color, #2a78d6); color: var(--global-theme-color, #2a78d6); }
+  .lrn-anim-status { font-size: 0.75rem; opacity: 0.75; margin-left: 0.35rem; }
+  .lrn-anim-sliders {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.4rem 1rem; margin-top: 0.6rem;
+  }
+  .lrn-anim-slider { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; opacity: 0.9; }
+  .lrn-anim-slider-label { flex: 0 0 auto; }
+  .lrn-anim-slider-value { flex: 0 0 1.8rem; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.8; }
+  .lrn-anim-input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 0.75rem; }
+  @media (max-width: 576px) {
+    .lrn-anim-status { flex-basis: 100%; margin-left: 0; }
+    .lrn-anim-sliders { grid-template-columns: 1fr; }
+  }
+</style> <style>
+  .lrn-anim-detail {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 6px;
+    background: var(--global-code-bg-color, rgba(128, 128, 128, 0.08));
+    font-family: SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style> <style>
+  .lrn-plot { margin: 1.6rem 0; }
+  .lrn-plot-mount {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    padding: 0.8rem 0.9rem 0.6rem;
+    background: var(--global-card-bg-color, transparent);
+  }
+  .lrn-plot-title { font-weight: 600; font-size: 0.92rem; }
+  .lrn-plot-subtitle { font-size: 0.78rem; opacity: 0.7; margin-bottom: 0.5rem; }
+  .lrn-plot-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.78rem; margin: 0.2rem 0 0.5rem; }
+  .lrn-plot-legend-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .lrn-plot-legend-key { display: inline-block; width: 14px; height: 2px; border-radius: 1px; }
+  .lrn-plot-canvas-wrap { position: relative; }
+  .lrn-plot-canvas { display: block; width: 100%; }
+  .lrn-plot-tip {
+    position: absolute; pointer-events: none; z-index: 2;
+    min-width: 90px; max-width: 240px;
+    padding: 0.4rem 0.55rem; border-radius: 6px;
+    background: var(--global-bg-color, #fff); color: var(--global-text-color);
+    border: 1px solid var(--global-divider-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    font-size: 0.75rem; line-height: 1.45;
+  }
+  .lrn-plot-tip-row { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+  .lrn-plot-tip-key { display: inline-block; width: 12px; height: 2px; border-radius: 1px; flex: none; }
+  .lrn-plot-tip-label { opacity: 0.7; white-space: normal; }
+  .lrn-plot-table { margin-top: 0.4rem; font-size: 0.78rem; }
+  .lrn-plot-table summary { cursor: pointer; opacity: 0.75; }
+  .lrn-plot-table table { margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
+</style> <div class="post"> <nav class="lrn-crumbs" aria-label="Breadcrumb"> <a href="/learning/">Learning</a> <span class="sep">›</span> <a href="/learning/linear-algebra/">Linear algebra from scratch</a> <span class="sep">›</span> <span>Singular value decomposition</span> </nav> <header class="post-header"> <h1 class="post-title">Singular value decomposition</h1> <p class="post-description">Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.</p> </header> <article> <div class="lrn-box"> <strong>What you'll learn</strong> <ul> <li>Read A = UΣVᵀ as rotate, scale, rotate</li> <li>Use singular values to compress a matrix with a low-rank approximation</li> <li>Judge how trustworthy a matrix is from its condition number</li> </ul> </div> <p>Eigendecomposition only works for some square matrices. The <strong>singular value decomposition</strong> works for every matrix there is:</p> \[A = U\,\Sigma\,V^{\mathsf{T}}\] <p>\(U\) and \(V\) are orthogonal — rotations, possibly with a reflection — and \(\Sigma\) is diagonal, with the <strong>singular values</strong> \(\sigma_1 \ge \sigma_2 \ge \dots \ge 0\) on it. Read right to left, that is a recipe for what \(A\) does to a vector: <strong>rotate</strong> by \(V^{\mathsf{T}}\), <strong>stretch</strong> each axis by its \(\sigma_i\), <strong>rotate</strong> by \(U\).</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-svd"></div> <figcaption class="caption">The unit circle goes through the three stages. V aligns the right singular vectors with the axes, Σ stretches the circle into an axis-aligned ellipse, and U turns it into place. The ellipse's semi-axes are σ₁ and σ₂.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js?v=976285c07726b98c861e759cbf2629b9" defer></script> <script src="/assets/js/learning/la2d.js?v=e1c10a66c390ba6daad412be3b2de7f5" defer></script> <script src="/assets/js/learning/la-svd.js?v=bf0c7f3a4cfa8348c00179a44198a2ae" defer></script> <p>This is the deepest picture in the course: <strong>every</strong> linear map takes the unit circle to an ellipse, and the SVD tells you its axes. \(\sigma_1\) is the most any unit vector can be stretched, and \(\sigma_1\sigma_2 = |\det A|\) is the area factor from the first lesson.</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">A</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span>
+     <span class="p">[</span><span class="mi">8</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">]]</span>
+<span class="n">U</span><span class="p">,</span> <span class="n">S</span><span class="p">,</span> <span class="n">Vt</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">linalg</span><span class="p">.</span><span class="nf">svd</span><span class="p">(</span><span class="n">A</span><span class="p">)</span>     <span class="c1"># S comes back already sorted, largest first
+</span></code></pre></div></div> <h2 id="svd-and-eigendecomposition">SVD and eigendecomposition</h2> <p>The two are close relatives. The singular values of \(A\) are the square roots of the eigenvalues of \(A^{\mathsf{T}}A\), the columns of \(V\) are its eigenvectors, and the columns of \(U\) are the eigenvectors of \(AA^{\mathsf{T}}\). Your notebook confirms each of these numerically.</p> <h2 id="low-rank-approximation">Low-rank approximation</h2> <p>Like the symmetric eigendecomposition, the SVD writes a matrix as a sum of rank-one layers, now ordered by importance:</p> \[A = \sum_i \sigma_i\,\mathbf{u}_i\mathbf{v}_i^{\mathsf{T}}\] <p>Keep only the first \(k\) layers and you get the <strong>best possible</strong> rank-\(k\) approximation to \(A\). The notebook reconstructs an image from five components:</p> <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">ncomps</span> <span class="o">=</span> <span class="mi">5</span>
+<span class="n">Ur</span> <span class="o">=</span> <span class="n">U</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">:</span><span class="n">ncomps</span><span class="p">]</span>
+<span class="n">Sr</span> <span class="o">=</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">ncomps</span><span class="p">]</span>
+<span class="n">Vr</span> <span class="o">=</span> <span class="n">V</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="n">ncomps</span><span class="p">,</span> <span class="p">:]</span>
+<span class="n">reconImage</span> <span class="o">=</span> <span class="n">Ur</span> <span class="o">@</span> <span class="n">np</span><span class="p">.</span><span class="nf">diag</span><span class="p">(</span><span class="n">Sr</span><span class="p">)</span> <span class="o">@</span> <span class="n">Vr</span>      <span class="c1"># rank 5
+</span></code></pre></div></div> <p>How many layers are enough? Square the singular values and turn them into percentages of the total — the <strong>percent variance</strong> each one explains.</p> <figure class="lrn-plot"> <div class="lrn-plot-mount"><script type="application/json" class="lrn-plot-data">{"type":"bars","title":"Variance captured by each singular value","subtitle":"A 30×30 matrix built as rank 3 plus small noise (seeded). The first three carry almost everything.","unit":"%","labelHeader":"Singular value","valueHeader":"% of variance","items":[{"label":"σ1","value":46.45},{"label":"σ2","value":29.22},{"label":"σ3","value":23.42},{"label":"σ4","value":0.12},{"label":"σ5","value":0.1},{"label":"σ6","value":0.09},{"label":"σ7","value":0.08},{"label":"σ8","value":0.06},{"label":"σ9","value":0.06},{"label":"σ10","value":0.05}]}</script></div> <figcaption class="caption">A matrix that is secretly rank 3, plus a little noise. Three singular values explain 99.1% of the variance; the fourth explains 0.1%. Keeping three layers throws away almost nothing.</figcaption> </figure> <script src="/assets/js/learning/plot.js?v=145b68aa5982d3fd3f42b388a6e6a299" defer></script> <p>That elbow is how you decide where to cut. It is also, almost word for word, <strong>principal component analysis</strong>.</p> <h2 id="condition-number">Condition number</h2> <p>The ratio \(\kappa = \sigma_{\max}/\sigma_{\min}\) is the <strong>condition number</strong>. It measures how lopsided the ellipse is: near 1, the matrix treats every direction alike; very large, it nearly crushes some direction, and solving \(A\mathbf{x} = \mathbf{b}\) amplifies errors by up to \(\kappa\). When \(\sigma_{\min} = 0\) the matrix is singular and \(\kappa\) is infinite — the determinant lesson’s “can’t undo” case, seen through the SVD.</p> <p>The <strong>pseudoinverse</strong> \(A^{+} = V\Sigma^{+}U^{\mathsf{T}}\) inverts the non-zero singular values and leaves the zeros alone. It is the least-squares solver for any matrix, square or not, singular or not.</p> <div class="lrn-box try"> <p><strong>Try it yourself.</strong> In the animation, find a matrix whose ellipse is a circle. What are \(\sigma_1\) and \(\sigma_2\), and what kind of matrix is it? Then follow the notebook’s challenge: build a matrix with condition number exactly 42 by choosing \(\Sigma\) yourself and multiplying by random orthogonal \(U\) and \(V\) (from <code class="language-plaintext highlighter-rouge">np.linalg.qr</code>).</p> </div> <p class="lrn-src"> <a href="https://github.com/prajolshrestha/programming-and-maths-Problems/blob/master/linear_algebra_from_scratch/14_SVD.ipynb" target="_blank" rel="external nofollow noopener">View source on GitHub →</a> </p> </article> <nav class="lrn-nav"> <a class="prev" href="/learning/linear-algebra/09-eigendecomposition/"><span class="dir">← Previous</span>Eigendecomposition</a> <a class="next" href="/learning/linear-algebra/11-quadratic-forms/"><span class="dir">Next →</span>Quadratic forms and definiteness</a> </nav> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-blog",
+          title: "blog",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-publications",
+          title: "publications",
+          description: "publications by categories in reversed chronological order. generated by jekyll-scholar.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Research and side projects, with the methods and results behind each.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-learning",
+          title: "learning",
+          description: "Notes from teaching myself systems programming, GPU computing and the maths underneath — each course built from scratch, with runnable code.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/learning/";
+          },
+        },{id: "nav-repositories",
+          title: "repositories",
+          description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "post-robotics",
+        
+          title: "Robotics",
+        
+        description: "Kinematics, dynamics, and control of robot manipulators, from Denavit-Hartenberg to Euler-Lagrange.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/robotics/";
+          
+        },
+      },{id: "post-philosophy-of-logic",
+        
+          title: "Philosophy of Logic",
+        
+        description: "Formal and informal logic, classical versus non-classical systems, and the nature of logical truth.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/philosophy-of-logic/";
+          
+        },
+      },{id: "post-philosophy-of-life",
+        
+          title: "Philosophy of Life",
+        
+        description: "Nihilism, absurdism, existentialism, and Stoicism as answers to how to live.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/philosophy-of-life/";
+          
+        },
+      },{id: "post-philosophy-of-ethics",
+        
+          title: "Philosophy of Ethics",
+        
+        description: "Meta, normative, and applied ethics - consequentialism, deontology, and virtue ethics.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/philosophy-of-ethics/";
+          
+        },
+      },{id: "post-types-of-reasoning",
+        
+          title: "Types of Reasoning",
+        
+        description: "Eight kinds of reasoning, from deductive to pragmatic, each with an example and an intuition.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/types-of-reasoning/";
+          
+        },
+      },{id: "post-visualization-the-art-of-perceiving",
+        
+          title: "Visualization: The Art of Perceiving",
+        
+        description: "An index of the visualization track: scientific visualization and geometry &amp; simulation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/visualization-overview/";
+          
+        },
+      },{id: "post-prerequisites",
+        
+          title: "Prerequisites",
+        
+        description: "The mathematics, programming, and systems background the rest of these notes assume.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/prerequisites/";
+          
+        },
+      },{id: "post-multimodal-signal-processing",
+        
+          title: "Multimodal Signal Processing",
+        
+        description: "Signals, vision, multi-sensor fusion, audio, and language - the modalities a perceiving system combines.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/multimodal_signal_processing/";
+          
+        },
+      },{id: "post-artificial-intelligence",
+        
+          title: "Artificial Intelligence",
+        
+        description: "An index of the intelligent autonomous systems track: machine learning, cognitive neuroscience, and deep learning.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/ai/";
+          
+        },
+      },{id: "post-psychology",
+        
+          title: "Psychology",
+        
+        description: "The scope and methods of psychology, and six theoretical traditions from structuralism to behaviourism.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/psychology/";
+          
+        },
+      },{id: "post-books",
+        
+          title: "Books",
+        
+        description: "Takeaways from books on thinking, focus, confidence, and living with uncertainty.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/books/";
+          
+        },
+      },{id: "post-transformations-in-signal-processing",
+        
+          title: "Transformations in Signal Processing",
+        
+        description: "Laplace, Fourier, STFT, z-transform, and DFT - what each transform is for.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/transformation_in_signal_processing/";
+          
+        },
+      },{id: "post-communication-systems",
+        
+          title: "Communication Systems",
+        
+        description: "SSH keys in practice - generating them, configuring hosts, and debugging connections.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/communication_system/";
+          
+        },
+      },{id: "post-computer-vision",
+        
+          title: "Computer Vision",
+        
+        description: "Imaging and camera models, feature detection, and single- and multi-view 3D reconstruction.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/computer_vision/";
+          
+        },
+      },{id: "post-audio-processing",
+        
+          title: "Audio Processing",
+        
+        description: "Speech production and hearing, source coding, speech recognition, synthesis, and signal enhancement.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/audio/";
+          
+        },
+      },{id: "post-image-amp-video-processing",
+        
+          title: "Image &amp; Video Processing",
+        
+        description: "The compression pipeline and the low-level operations behind image and video processing.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/image_and_video_processing/";
+          
+        },
+      },{id: "post-scientific-visualization",
+        
+          title: "Scientific Visualization",
+        
+        description: "Volume, flow, tensor, and uncertainty visualization - from marching cubes to feature-based flow analysis.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/visualization/";
+          
+        },
+      },{id: "post-geometry-amp-simulation",
+        
+          title: "Geometry &amp; Simulation",
+        
+        description: "Geometric modeling with Bezier, B-spline and NURBS surfaces, mesh processing, and physically-based simulation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/geometry_and_simulation/";
+          
+        },
+      },{id: "post-memory-systems",
+        
+          title: "Memory Systems",
+        
+        description: "Registers, stack, heap, static storage, program memory, and memory-mapped I/O.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/memory_system/";
+          
+        },
+      },{id: "post-productivity-amp-growth",
+        
+          title: "Productivity &amp; Growth",
+        
+        description: "Notes on decision-making, how to learn, kinds of attention, creativity, and handling stress.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/productivity/";
+          
+        },
+      },{id: "post-operating-systems",
+        
+          title: "Operating Systems",
+        
+        description: "Comparing Linux and Windows, and where WSL sits between them.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/operating-system/";
+          
+        },
+      },{id: "post-machine-learning",
+        
+          title: "Machine Learning",
+        
+        description: "A taxonomy of classical machine learning: regression, classification, clustering, dimensionality reduction, and boosting.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/machine-learning/";
+          
+        },
+      },{id: "post-computing-systems",
+        
+          title: "Computing Systems",
+        
+        description: "CPUs, GPUs, GPGPU, supercomputers, and hyper-dimensional computing.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/computing-system/";
+          
+        },
+      },{id: "post-cognitive-neuroscience",
+        
+          title: "Cognitive Neuroscience",
+        
+        description: "Brain structure, sensory systems, and memory mapped onto their machine learning analogues - and where consciousness fits.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/cognitive-neuroscience/";
+          
+        },
+      },{id: "post-how-to-install-rust-in-wsl",
+        
+          title: "How to Install Rust in WSL",
+        
+        description: "Installing the Rust toolchain inside WSL with rustup.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/install-rust-in-wsl/";
+          
+        },
+      },{id: "post-connect-github-with-wsl",
+        
+          title: "Connect GitHub with WSL",
+        
+        description: "Generating an SSH key inside WSL and connecting it to GitHub.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/connect_github_with_wsl/";
+          
+        },
+      },{id: "post-programming",
+        
+          title: "Programming",
+        
+        description: "My programming journey across MATLAB, Python, C++, Rust, and assembly, with the projects and tooling behind each.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Programming/";
+          
+        },
+      },{id: "post-philosophy",
+        
+          title: "Philosophy",
+        
+        description: "The four major branches of philosophy - epistemology, metaphysics, logic, and ethics - and where the others attach.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Philosophy/";
+          
+        },
+      },{id: "post-mathematics",
+        
+          title: "Mathematics",
+        
+        description: "A map of the mathematics behind machine learning, from linear algebra to algebraic topology, with Python tools and course links.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Mathematics/";
+          
+        },
+      },{id: "post-deep-learning",
+        
+          title: "Deep Learning",
+        
+        description: "Prerequisites, the main steps of a deep learning project, and a map of learning paradigms from supervised to meta-learning.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/Deep-Learning/";
+          
+        },
+      },{id: "post-windows-subsystem-for-linux-wsl",
+        
+          title: "Windows Subsystem for Linux (WSL)",
+        
+        description: "Installing WSL and Ubuntu on Windows, choosing a distribution, and wiring up VS Code.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/wsl2-tutorial/";
+          
+        },
+      },{id: "learning-cuda-from-scratch",
+          title: 'CUDA from scratch',
+          description: "Five classic GPU kernels — vector addition, matrix multiplication, reduction, convolution and histogram — each written naively first, then optimised step by step.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/";
+            },},{id: "learning-vector-addition",
+          title: 'Vector addition',
+          description: "The &quot;hello world&quot; of CUDA — and a tour of four different ways to get data onto the GPU.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/01-vector-addition/";
+            },},{id: "learning-matrix-multiplication",
+          title: 'Matrix multiplication',
+          description: "Going 2D, then using shared memory as a hand-managed cache to cut global memory traffic.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/02-matrix-multiplication/";
+            },},{id: "learning-sum-reduction",
+          title: 'Sum reduction',
+          description: "Turning a whole array into one number — and four rounds of fixing the ways that goes wrong.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/03-sum-reduction/";
+            },},{id: "learning-convolution",
+          title: 'Convolution',
+          description: "Sliding a mask over an array, and meeting constant memory — the read-only cache built for exactly this.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/04-convolution/";
+            },},{id: "learning-histogram",
+          title: 'Histogram',
+          description: "What to do when thousands of threads want to increment the same counter — atomics, and the privatisation trick that rescues them.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/cuda/05-histogram/";
+            },},{id: "learning-linear-algebra-from-scratch",
+          title: 'Linear algebra from scratch',
+          description: "Vectors and matrices built up from geometry rather than formulas, with live transformations you can bend yourself.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/";
+            },},{id: "learning-matrices-as-transformations",
+          title: 'Matrices as transformations',
+          description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
+            },},{id: "learning-vectors-and-the-dot-product",
+          title: 'Vectors and the dot product',
+          description: "A vector is an arrow and a list of numbers at the same time. The dot product is where those two views meet.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/02-vectors-and-the-dot-product/";
+            },},{id: "learning-matrix-multiplication",
+          title: 'Matrix multiplication',
+          description: "Multiplying matrices is doing one transformation after another — which is why the order matters.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/03-matrix-multiplication/";
+            },},{id: "learning-rank-and-the-four-subspaces",
+          title: 'Rank and the four subspaces',
+          description: "Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/04-rank-and-matrix-spaces/";
+            },},{id: "learning-systems-of-equations-and-row-reduction",
+          title: 'Systems of equations and row reduction',
+          description: "Solving equations by row operations — and why those operations can never move the solution.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/05-systems-of-equations/";
+            },},{id: "learning-determinant-and-inverse",
+          title: 'Determinant and inverse',
+          description: "The determinant says whether a transformation can be undone. The inverse is the undo.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/06-determinant-and-inverse/";
+            },},{id: "learning-projection-and-orthogonality",
+          title: 'Projection and orthogonality',
+          description: "Finding the closest point on a line or subspace — the single idea behind least squares.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/07-projection/";
+            },},{id: "learning-least-squares",
+          title: 'Least squares',
+          description: "Fitting a model to data that no model fits exactly — which turns out to be projection in disguise.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/08-least-squares/";
+            },},{id: "learning-eigendecomposition",
+          title: 'Eigendecomposition',
+          description: "Finding the directions a matrix only stretches, and using them to make powers of a matrix easy.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/09-eigendecomposition/";
+            },},{id: "learning-singular-value-decomposition",
+          title: 'Singular value decomposition',
+          description: "Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/10-svd/";
+            },},{id: "learning-quadratic-forms-and-definiteness",
+          title: 'Quadratic forms and definiteness',
+          description: "The surface xᵀAx — bowl, saddle or trough — and how the eigenvalues decide which.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/11-quadratic-forms/";
+            },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
+          title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
+          description: "",
+          section: "News",},{id: "news-our-paper-quot-automated-segmentation-and-analysis-of-cone-photoreceptors-in-multimodal-adaptive-optics-imaging-quot-was-presented-at-bvm-2025",
+          title: 'Our paper &amp;quot;Automated Segmentation and Analysis of Cone Photoreceptors in Multimodal Adaptive Optics...',
+          description: "",
+          section: "News",},{id: "news-updated-preprint-v2-on-arxiv-quot-physics-informed-digital-twin-and-onboard-control-of-a-brainbot-for-intelligent-active-matter-quot",
+          title: 'Updated preprint (v2) on arXiv: &amp;quot;Physics-informed digital twin and onboard control of a...',
+          description: "",
+          section: "News",},{id: "news-our-brainbot-paper-is-published-in-physical-review-research-8-033164-open-access",
+          title: 'Our brainbot paper is published in Physical Review Research 8, 033164 — open...',
+          description: "",
+          section: "News",},{id: "projects-brainbot-digital-twin",
+          title: 'Brainbot digital twin',
+          description: "A physics-informed digital twin and onboard model predictive control for an autonomous active particle.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/brainbot-digital-twin/";
+            },},{id: "projects-cone-photoreceptor-segmentation",
+          title: 'Cone photoreceptor segmentation',
+          description: "Automated segmentation of cone cells across two adaptive optics imaging modalities, for retinal health assessment.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/cone-photoreceptor-segmentation/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%70%72%61%6A%6F%6C.%73%68%72%65%73%74%68%61@%66%61%75.%64%65", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=Wmqm080AAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0005-9585-3800", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/prajolshrestha", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/prajolshresthaa", "_blank");
+        },
+      },{
+        id: 'social-researchgate',
+        title: 'ResearchGate',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.researchgate.net/profile/Prajol-Shrestha-2/", "_blank");
+        },
+      },{
+        id: 'social-huggingface',
+        title: 'Huggingface',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://huggingface.co/prajolshrestha", "_blank");
+        },
+      },{
+        id: 'social-wandb',
+        title: 'Wandb',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://wandb.ai/prajolshrestha", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

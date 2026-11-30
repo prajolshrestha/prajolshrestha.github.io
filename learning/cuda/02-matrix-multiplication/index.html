@@ -199,7 +199,7 @@
     <span class="p">}</span>
     <span class="n">c</span><span class="p">[(</span><span class="n">row</span> <span class="o">*</span> <span class="n">n</span><span class="p">)</span> <span class="o">+</span> <span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp_val</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></div> <p>The two <code class="language-plaintext highlighter-rouge">__syncthreads()</code> calls are the heart of it, and both are necessary for opposite reasons. The first stops a thread from reading a tile before its neighbours have finished writing it. The second stops a fast thread from racing ahead to the next iteration and overwriting the tile while slower threads are still reading it. Remove either and you get wrong answers that vary between runs.</p> <p>With a tile size of \(T\), each element is read from global memory \(n/T\) times instead of \(n\) — a 16× reduction in traffic for 16×16 tiles.</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-tiled-matmul"></div> <figcaption class="caption">One block computing its patch of C. Each step loads the next tile of A and B into shared memory; the faint cells are the full row and column the block needs overall.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js?v=976285c07726b98c861e759cbf2629b9" defer></script> <script src="/assets/js/learning/cuda-tiled-matmul.js?v=7fda1b8e6b39222d4b9092c548554b5b" defer></script> <h2 id="what-the-versions-measure">What the versions measure</h2> <table> <thead> <tr> <th>Version</th> <th>Technique</th> <th>Speed vs. naive</th> </tr> </thead> <tbody> <tr> <td><code class="language-plaintext highlighter-rouge">01matrix_mul.cu</code></td> <td>one thread per element</td> <td>1×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">02cache_tiled_matrix_mul.cu</code></td> <td>shared-memory tiling</td> <td>~2.8×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">03alignment_matrix.cu</code></td> <td>transposed for coalesced access</td> <td>~1.8×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">04cublas_matmul.cu</code></td> <td>cuBLAS GEMM</td> <td>~8.5×</td> </tr> </tbody> </table> <p>cuBLAS wins by a wide margin, and that is the practical lesson: write the tiled version once to understand it, then use the vendor library in real code.</p> <figure class="lrn-plot"> <div class="lrn-plot-mount"><script type="application/json" class="lrn-plot-data">{"type":"bars","title":"Matrix multiplication, relative speed","subtitle":"1024 × 1024 matrices, as reported in the repository's notes. Higher is faster.","unit":"×","labelHeader":"Version","valueHeader":"Speed vs naive","baseline":1,"baselineLabel":"naive 1×","items":[{"label":"Naive (one thread per element)","value":1},{"label":"Aligned (coalesced)","value":1.8},{"label":"Shared-memory tiling","value":2.8},{"label":"cuBLAS GEMM","value":8.5}]}</script></div> <figcaption class="caption">Tiling buys almost 3×; the vendor library buys three times more again.</figcaption> </figure> <script src="/assets/js/learning/plot.js?v=ea5c4aa6d7b216954ec21285b80e3157" defer></script> <h2 id="run-it">Run it</h2> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>cuda_from_scratch/02matrix_multiplication
+</code></pre></div></div> <p>The two <code class="language-plaintext highlighter-rouge">__syncthreads()</code> calls are the heart of it, and both are necessary for opposite reasons. The first stops a thread from reading a tile before its neighbours have finished writing it. The second stops a fast thread from racing ahead to the next iteration and overwriting the tile while slower threads are still reading it. Remove either and you get wrong answers that vary between runs.</p> <p>With a tile size of \(T\), each element is read from global memory \(n/T\) times instead of \(n\) — a 16× reduction in traffic for 16×16 tiles.</p> <figure class="lrn-anim"> <div class="lrn-anim-mount" id="anim-tiled-matmul"></div> <figcaption class="caption">One block computing its patch of C. Each step loads the next tile of A and B into shared memory; the faint cells are the full row and column the block needs overall.</figcaption> </figure> <script src="/assets/js/learning/anim-core.js?v=976285c07726b98c861e759cbf2629b9" defer></script> <script src="/assets/js/learning/cuda-tiled-matmul.js?v=7fda1b8e6b39222d4b9092c548554b5b" defer></script> <h2 id="what-the-versions-measure">What the versions measure</h2> <table> <thead> <tr> <th>Version</th> <th>Technique</th> <th>Speed vs. naive</th> </tr> </thead> <tbody> <tr> <td><code class="language-plaintext highlighter-rouge">01matrix_mul.cu</code></td> <td>one thread per element</td> <td>1×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">02cache_tiled_matrix_mul.cu</code></td> <td>shared-memory tiling</td> <td>~2.8×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">03alignment_matrix.cu</code></td> <td>transposed for coalesced access</td> <td>~1.8×</td> </tr> <tr> <td><code class="language-plaintext highlighter-rouge">04cublas_matmul.cu</code></td> <td>cuBLAS GEMM</td> <td>~8.5×</td> </tr> </tbody> </table> <p>cuBLAS wins by a wide margin, and that is the practical lesson: write the tiled version once to understand it, then use the vendor library in real code.</p> <figure class="lrn-plot"> <div class="lrn-plot-mount"><script type="application/json" class="lrn-plot-data">{"type":"bars","title":"Matrix multiplication, relative speed","subtitle":"1024 × 1024 matrices, as reported in the repository's notes. Higher is faster.","unit":"×","labelHeader":"Version","valueHeader":"Speed vs naive","baseline":1,"baselineLabel":"naive 1×","items":[{"label":"Naive (one thread per element)","value":1},{"label":"Aligned (coalesced)","value":1.8},{"label":"Shared-memory tiling","value":2.8},{"label":"cuBLAS GEMM","value":8.5}]}</script></div> <figcaption class="caption">Tiling buys almost 3×; the vendor library buys three times more again.</figcaption> </figure> <script src="/assets/js/learning/plot.js?v=145b68aa5982d3fd3f42b388a6e6a299" defer></script> <h2 id="run-it">Run it</h2> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>cuda_from_scratch/02matrix_multiplication
 nvcc <span class="nt">-o</span> matmul 01matrix_mul.cu
 ./matmul
 
@@ -639,6 +639,56 @@ ninja.data = [{
           description: "What a matrix really does to space — and why the determinant, rank and eigenvectors all fall out of that one picture.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/linear-algebra/01-matrices-as-transformations/";
+            },},{id: "learning-vectors-and-the-dot-product",
+          title: 'Vectors and the dot product',
+          description: "A vector is an arrow and a list of numbers at the same time. The dot product is where those two views meet.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/02-vectors-and-the-dot-product/";
+            },},{id: "learning-matrix-multiplication",
+          title: 'Matrix multiplication',
+          description: "Multiplying matrices is doing one transformation after another — which is why the order matters.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/03-matrix-multiplication/";
+            },},{id: "learning-rank-and-the-four-subspaces",
+          title: 'Rank and the four subspaces',
+          description: "Rank counts the dimensions a matrix keeps. Everything it throws away lives in the null space.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/04-rank-and-matrix-spaces/";
+            },},{id: "learning-systems-of-equations-and-row-reduction",
+          title: 'Systems of equations and row reduction',
+          description: "Solving equations by row operations — and why those operations can never move the solution.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/05-systems-of-equations/";
+            },},{id: "learning-determinant-and-inverse",
+          title: 'Determinant and inverse',
+          description: "The determinant says whether a transformation can be undone. The inverse is the undo.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/06-determinant-and-inverse/";
+            },},{id: "learning-projection-and-orthogonality",
+          title: 'Projection and orthogonality',
+          description: "Finding the closest point on a line or subspace — the single idea behind least squares.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/07-projection/";
+            },},{id: "learning-least-squares",
+          title: 'Least squares',
+          description: "Fitting a model to data that no model fits exactly — which turns out to be projection in disguise.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/08-least-squares/";
+            },},{id: "learning-eigendecomposition",
+          title: 'Eigendecomposition',
+          description: "Finding the directions a matrix only stretches, and using them to make powers of a matrix easy.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/09-eigendecomposition/";
+            },},{id: "learning-singular-value-decomposition",
+          title: 'Singular value decomposition',
+          description: "Every matrix, of any shape, is a rotation, a stretch along the axes, and another rotation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/10-svd/";
+            },},{id: "learning-quadratic-forms-and-definiteness",
+          title: 'Quadratic forms and definiteness',
+          description: "The surface xᵀAx — bowl, saddle or trough — and how the eigenvalues decide which.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/linear-algebra/11-quadratic-forms/";
             },},{id: "news-i-joined-the-pattern-recognition-lab-at-fau-erlangen-nürnberg-as-a-doctoral-researcher-working-on-applied-machine-learning-for-swarm-robotics",
           title: 'I joined the Pattern Recognition Lab at FAU Erlangen-Nürnberg as a doctoral researcher,...',
           description: "",
