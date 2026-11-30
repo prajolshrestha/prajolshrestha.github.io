@@ -256,18 +256,26 @@
 
     // Start when the animation is actually on screen, and stop when it leaves,
     // so a reader arriving mid-page sees it running rather than already over.
+    // An animation paused only because it scrolled away resumes when it comes
+    // back; one the reader paused stays paused.
     if (window.IntersectionObserver) {
       var started = false;
+      var autoPaused = false;
+      playBtn.addEventListener("click", function () {
+        autoPaused = false;
+      });
       new IntersectionObserver(
         function (entries) {
           entries.forEach(function (e) {
             if (e.isIntersecting) {
-              if (!started && mayAutoplay) {
+              if ((!started || autoPaused) && mayAutoplay && !finished) {
                 started = true;
+                autoPaused = false;
                 play();
               }
             } else if (playing) {
               pause();
+              autoPaused = true;
             }
           });
         },

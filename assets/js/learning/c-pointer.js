@@ -15,7 +15,7 @@
     el: host,
     fps: 0.8,
     height: function (p, w) {
-      return w < 560 ? 330 : 250;
+      return w < 560 ? 306 : 150;
     },
     params: [
       {
