@@ -63,7 +63,7 @@
       var active = groups[s.g % groups.length];
       // Fit the scene: project its bounding box at unit scale, then size and
       // centre it in the canvas (leaving room for the caption line).
-      var view = { yaw: -0.5, pitch: -1.05, dist: 26 };
+      var view = { yaw: -0.38, pitch: -1.12, dist: 70 };
       var probe = new A3.Camera({ yaw: view.yaw, pitch: view.pitch, dist: view.dist, scale: 1, cx: 0, cy: 0 });
       var xs = [], ys = [], ext = (N - 1) / 2 * (W + 2.2) + W / 2;
       [-ext, ext].forEach(function (bx) {
@@ -95,7 +95,7 @@
               var front = [[x - hs, y - hs, z - hs], [x + hs, y - hs, z - hs], [x + hs, y - hs, z + hs], [x - hs, y - hs, z + hs]];
               var side = [[x + hs, y - hs, z - hs], [x + hs, y + hs, z - hs], [x + hs, y + hs, z + hs], [x + hs, y - hs, z + hs]];
               [top, front, side].forEach(function (face) {
-                sc.poly(face, { fill: on ? C.orangeFill : C.idle, color: on ? C.orange : C.grid, width: on ? 1.1 : 0.6, alpha: on ? 1 : 0.85 });
+                sc.poly(face, { fill: on ? C.orangeFill : C.idle, color: on ? C.orange : C.grid, width: on ? 1.2 : 0.6, alpha: on ? 1 : 0.35 });
               });
             }
           }
