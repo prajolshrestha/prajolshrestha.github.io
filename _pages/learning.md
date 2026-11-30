@@ -14,7 +14,7 @@ from my [practice repository]({{ site.learning_repo }}): each course is a folder
 worked through from first principles, and each lesson keeps the code that made the
 idea click, plus a way to run it yourself.
 
-Courses are grouped into three tracks. Status tags are honest about how far I have
+Courses are grouped into tracks. Status tags are honest about how far I have
 actually got — several are still in progress.
 
 {% for track in site.data.learning.tracks %}
@@ -38,7 +38,7 @@ actually got — several are still in progress.
             <h3>{{ c.title }}</h3>
             <div class="sum">{{ c.summary }}</div>
             <div class="lrn-meta">
-              <span class="lrn-pill">{{ c.lessons }} lesson{% if c.lessons != 1 %}s{% endif %} planned</span>
+              {% if c.lessons > 0 %}<span class="lrn-pill">{{ c.lessons }} lesson{% if c.lessons != 1 %}s{% endif %} planned</span>{% endif %}
               <span class="lrn-pill">{{ c.status }}</span>
               <span class="lrn-pill soon">write-up coming</span>
             </div>

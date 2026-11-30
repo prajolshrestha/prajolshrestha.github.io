@@ -46,8 +46,8 @@ tracks:
         lessons: 5
         status: revision started
         available: false
-  - name: Accelerated computing & deep learning
-    blurb: Getting real speedups out of GPUs, then building networks on top.
+  - name: Accelerated computing
+    blurb: Getting real speedups out of GPUs and many-core CPUs.
     courses:
       - title: CUDA
         slug: cuda
@@ -61,12 +61,6 @@ tracks:
         lessons: 2
         status: basics started, OpenMP and MPI planned
         available: false
-      - title: Deep learning
-        slug: deep-learning
-        summary: Tensors, layers and architectures in PyTorch, CUDA and LibTorch.
-        lessons: 8
-        status: in progress
-        available: true
   - name: Mathematics & optimization
     blurb: The maths that the rest of the work stands on, worked by hand in code.
     courses:
@@ -87,4 +81,25 @@ tracks:
         summary: Geometric objects and predicates with Shapely.
         lessons: 1
         status: basics started
+        available: false
+  - name: Artificial intelligence
+    blurb: Learning from data, built on the maths and the hardware above.
+    courses:
+      - title: Machine learning
+        slug: machine-learning
+        summary: Classical models — regression, classification and clustering — from first principles.
+        lessons: 0
+        status: planned
+        available: false
+      - title: Deep learning
+        slug: deep-learning
+        summary: Tensors, layers and architectures in PyTorch, CUDA and LibTorch.
+        lessons: 8
+        status: in progress
+        available: true
+      - title: Reinforcement learning
+        slug: reinforcement-learning
+        summary: Agents that learn by trial and error, from bandits to policy gradients.
+        lessons: 0
+        status: planned
         available: false
