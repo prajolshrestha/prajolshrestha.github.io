@@ -33,7 +33,7 @@
     el: host,
     continuous: true,
     height: function () {
-      return 380;
+      return 420;
     },
     params: [
       { id: "xx", label: "a₁₁", min: -2, max: 2, step: 0.25, value: 1 },
@@ -72,10 +72,12 @@
       var cam = new A3.Camera({
         yaw: t * p.spin * 0.5 + 0.6,
         pitch: -0.42,
-        dist: 6.2,
-        scale: Math.min(d.w, d.h) * 0.52,
+        dist: 5.0,
+        // Fill the canvas: tie the scale to both dimensions so the scene is
+        // large on a wide screen without overflowing a narrow one.
+        scale: Math.min(d.w * 0.6, d.h * 1.3),
         cx: d.w / 2,
-        cy: d.h / 2 + 12,
+        cy: d.h / 2 + 10,
       });
       var scene = new A3.Scene(ctx, cam);
 
