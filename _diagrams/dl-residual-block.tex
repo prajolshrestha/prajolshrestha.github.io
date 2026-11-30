@@ -1,0 +1,57 @@
+% ResNet basic block, as in resnet_18.py: identity skip (left) and the
+% projection skip used when a stage downsamples (right).
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  op/.style 2 args={box={#1}{#2}, minimum width=2.9cm, minimum height=0.72cm, inner ysep=3pt},
+  sum/.style={circle, draw=ink, fill=groupfill, line width=0.9pt, minimum size=0.62cm, inner sep=0pt, font=\normalsize, text=ink},
+  io/.style={base, font=\small\bfseries},
+  shp/.style={elabel, text=muted},
+]
+  % ---------- identity block ----------
+  \begin{scope}
+    \node[io] (x) at (0,0) {$x$};
+    \node[shp, right=2pt of x] {(64, 56, 56)};
+    \node[op={cPercept}{cPerceptFill}, below=0.55cm of x] (c1) {conv $3{\times}3$, stride 1};
+    \node[op={cPercept}{cPerceptFill}, below=0.32cm of c1] (b1) {BatchNorm};
+    \node[op={cControl}{cControlFill}, below=0.32cm of b1] (r1) {ReLU};
+    \node[op={cPercept}{cPerceptFill}, below=0.32cm of r1] (c2) {conv $3{\times}3$, stride 1};
+    \node[op={cPercept}{cPerceptFill}, below=0.32cm of c2] (b2) {BatchNorm};
+    \node[sum, below=0.5cm of b2] (s) {$+$};
+    \node[op={cControl}{cControlFill}, below=0.45cm of s] (r2) {ReLU};
+    \node[io, below=0.45cm of r2] (y) {out};
+    \node[shp, right=2pt of y] {(64, 56, 56)};
+    \foreach \a/\b in {x/c1, c1/b1, b1/r1, r1/c2, c2/b2, b2/s, s/r2, r2/y} \draw[flow] (\a) -- (\b);
+    \coordinate (tap) at ($(x)!0.45!(c1)$);
+    \draw[flow, draw=cLearn] (tap) -- ++(-2.1,0) |- node[elabel, text=cLearn, pos=0.25, left=1pt, align=right] {identity\\skip} (s.west);
+    \node[base, font=\small\bfseries, above=0.5cm of x] {same shape: skip is the identity};
+    \draw[decorate, decoration={brace, amplitude=5pt}, draw=cPercept, line width=0.8pt]
+      ($(c1.north east)+(0.15,0)$) -- ($(b2.south east)+(0.15,0)$)
+      node[midway, right=7pt, text=cPercept, font=\small] {$F(x)$};
+  \end{scope}
+
+  % ---------- downsampling block ----------
+  \begin{scope}[xshift=9.0cm]
+    \node[io] (x) at (0,0) {$x$};
+    \node[shp, right=2pt of x] {(64, 56, 56)};
+    \node[op={cPlan}{cPlanFill}, below=0.55cm of x] (c1) {conv $3{\times}3$, stride 2};
+    \node[op={cPercept}{cPerceptFill}, below=0.32cm of c1] (b1) {BatchNorm};
+    \node[op={cControl}{cControlFill}, below=0.32cm of b1] (r1) {ReLU};
+    \node[op={cPercept}{cPerceptFill}, below=0.32cm of r1] (c2) {conv $3{\times}3$, stride 1};
+    \node[op={cPercept}{cPerceptFill}, below=0.32cm of c2] (b2) {BatchNorm};
+    \node[sum, below=0.5cm of b2] (s) {$+$};
+    \node[op={cControl}{cControlFill}, below=0.45cm of s] (r2) {ReLU};
+    \node[io, below=0.45cm of r2] (y) {out};
+    \node[shp, right=2pt of y] {(128, 28, 28)};
+    \foreach \a/\b in {x/c1, c1/b1, b1/r1, r1/c2, c2/b2, b2/s, s/r2, r2/y} \draw[flow] (\a) -- (\b);
+    \node[op={cPlan}{cPlanFill}, minimum width=2.3cm, left=1.0cm of r1, align=center] (proj) {conv $1{\times}1$, stride 2\\+ BatchNorm};
+    \coordinate (tap) at ($(x)!0.45!(c1)$);
+    \draw[flow, draw=cLearn] (tap) -| (proj.north);
+    \draw[flow, draw=cLearn] (proj.south) |- (s.west);
+    \node[elabel, text=cLearn, align=center, below=2pt of proj] {projection skip:\\matches channels and size};
+    \node[base, font=\small\bfseries, above=0.5cm of x] {stage boundary: skip must change shape};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

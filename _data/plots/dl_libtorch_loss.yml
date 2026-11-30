@@ -1,0 +1,29 @@
+type: lines
+title: LibTorch training log on the GPU
+subtitle: L1 loss as printed in 02_linear_regression_gpu/readme.md. It falls by a steady 0.138 per 1,000 epochs until it nears zero.
+xlabel: epoch
+x:
+- 1
+- 1001
+- 2001
+- 3001
+- 4001
+- 5001
+- 6001
+- 7001
+- 8001
+- 9001
+ymin: 0
+series:
+- label: L1 loss
+  y:
+  - 1.13392
+  - 0.997051
+  - 0.85894
+  - 0.720829
+  - 0.582714
+  - 0.444595
+  - 0.306476
+  - 0.168354
+  - 0.0686464
+  - 0.000178218

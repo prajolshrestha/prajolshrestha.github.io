@@ -64,9 +64,9 @@ tracks:
       - title: Deep learning
         slug: deep-learning
         summary: Tensors, layers and architectures in PyTorch, CUDA and LibTorch.
-        lessons: 13
+        lessons: 8
         status: in progress
-        available: false
+        available: true
   - name: Mathematics & optimization
     blurb: The maths that the rest of the work stands on, worked by hand in code.
     courses:

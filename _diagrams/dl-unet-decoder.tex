@@ -1,0 +1,43 @@
+% One U-Net decoder step: as written in unet.py (left, crashes) and fixed
+% (right): up-convolve first, then concatenate the skip, then convolve.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  t/.style 2 args={box={#1}{#2}, minimum width=3.3cm, minimum height=0.95cm, inner ysep=3pt},
+  shp/.style={font=\scriptsize, text=muted},
+]
+  % ---------- as written ----------
+  \begin{scope}
+    \node[base, font=\small\bfseries] (h1) at (1.9,1.0) {as written in \texttt{unet.py}};
+    \node[t={cPercept}{cPerceptFill}] (b) at (0,0) {bottleneck $b$\\{\scriptsize (1024, 14, 14)}};
+    \node[t={cPercept}{cPerceptFill}] (e4) at (3.8,0) {skip $e_4$\\{\scriptsize (512, 28, 28)}};
+    \node[t={groupline}{groupfill}, below=0.75cm of b] (up) {Upsample $\times 2$\\{\scriptsize (1024, 28, 28)}};
+    \node[t={cLearn}{cLearnFill}] (cat) at ($(up.south)!0.5!(e4.south |- up.south) + (0,-1.35)$) {concatenate\\{\scriptsize (\textbf{1536}, 28, 28)}};
+    \node[t={cPlan}{cPlanFill}, below=0.75cm of cat] (tc) {ConvTranspose2d(1024, 512)\\{\scriptsize expects 1024 channels}};
+    \node[base, text=cPlan, font=\small\bfseries, below=0.35cm of tc] (err) {RuntimeError: got 1536 channels};
+    \node[elabel, below=0.05cm of err, align=center] {and had it run, it would double the size again\\to 56$\times$56, one level too large};
+    \draw[flow] (b) -- (up);
+    \draw[flow] (up.south) |- ($(cat.north)+(-0.6,0.35)$) -- ($(cat.north)+(-0.6,0)$);
+    \draw[flow, draw=cLearn] (e4.south) |- ($(cat.north)+(0.6,0.35)$) -- ($(cat.north)+(0.6,0)$);
+    \draw[flow, draw=cPlan] (cat) -- (tc);
+  \end{scope}
+
+  % ---------- fixed ----------
+  \begin{scope}[xshift=8.6cm]
+    \node[base, font=\small\bfseries] (h2) at (1.9,1.0) {fixed};
+    \node[t={cPercept}{cPerceptFill}] (b) at (0,0) {bottleneck $b$\\{\scriptsize (1024, 14, 14)}};
+    \node[t={cPercept}{cPerceptFill}] (e4) at (3.8,0) {skip $e_4$\\{\scriptsize (512, 28, 28)}};
+    \node[t={cControl}{cControlFill}, below=0.75cm of b] (up) {ConvTranspose2d(1024, 512)\\{\scriptsize (512, 28, 28)}};
+    \node[t={cLearn}{cLearnFill}] (cat) at ($(up.south)!0.5!(e4.south |- up.south) + (0,-1.35)$) {concatenate\\{\scriptsize (1024, 28, 28)}};
+    \node[t={cControl}{cControlFill}, below=0.75cm of cat] (cb) {conv\_block(1024, 512)\\{\scriptsize (512, 28, 28)}};
+    \node[base, text=cControl, font=\small\bfseries, below=0.35cm of cb] (ok) {shapes line up at every level};
+    \node[elabel, below=0.05cm of ok, align=center] {one upsampling per level, done by the\\learned transposed convolution};
+    \draw[flow] (b) -- (up);
+    \draw[flow] (up.south) |- ($(cat.north)+(-0.6,0.35)$) -- ($(cat.north)+(-0.6,0)$);
+    \draw[flow, draw=cLearn] (e4.south) |- ($(cat.north)+(0.6,0.35)$) -- ($(cat.north)+(0.6,0)$);
+    \draw[flow, draw=cControl] (cat) -- (cb);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

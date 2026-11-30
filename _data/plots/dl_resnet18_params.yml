@@ -1,0 +1,20 @@
+type: bars
+title: Where ResNet-18's parameters live
+subtitle: Counted from resnet_18.py (convolutions keep their default bias). Total
+  11.69 million.
+unit: M
+labelHeader: Part
+valueHeader: Parameters (millions)
+items:
+- label: stem (7×7 conv)
+  value: 0.01
+- label: stage 1 (64 ch)
+  value: 0.148
+- label: stage 2 (128 ch)
+  value: 0.526
+- label: stage 3 (256 ch)
+  value: 2.101
+- label: stage 4 (512 ch)
+  value: 8.396
+- label: classifier (fc)
+  value: 0.513
