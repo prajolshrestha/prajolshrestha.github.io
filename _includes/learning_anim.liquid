@@ -12,6 +12,6 @@
   <div class="lrn-anim-mount" id="anim-{{ include.id }}"></div>
   {% if include.caption %}<figcaption class="caption">{{ include.caption }}</figcaption>{% endif %}
 </figure>
-<script src="{{ '/assets/js/learning/anim-core.js' | relative_url }}" defer></script>
-{% if include.engine3d %}<script src="{{ '/assets/js/learning/anim3d.js' | relative_url }}" defer></script>{% endif %}
-<script src="{{ '/assets/js/learning/' | append: include.script | append: '.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/learning/anim-core.js' | relative_url | bust_file_cache }}" defer></script>
+{% if include.engine3d %}<script src="{{ '/assets/js/learning/anim3d.js' | relative_url | bust_file_cache }}" defer></script>{% endif %}
+<script src="{{ '/assets/js/learning/' | append: include.script | append: '.js' | relative_url | bust_file_cache }}" defer></script>

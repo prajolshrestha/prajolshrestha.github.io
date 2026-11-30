@@ -37,6 +37,11 @@
     return [1, 0, 0, 0, c, -s, 0, s, c];
   }
 
+  function rotZ(a) {
+    var c = Math.cos(a), s = Math.sin(a);
+    return [c, -s, 0, s, c, 0, 0, 0, 1];
+  }
+
   function lerpM(a, b, t) {
     var out = new Array(a.length);
     for (var i = 0; i < a.length; i++) out[i] = a[i] + (b[i] - a[i]) * t;
@@ -53,8 +58,10 @@
     this.cy = opts.cy || 0;
   }
 
+  // Yaw orbits about the z axis, so the xy-plane reads as the ground plane and
+  // never collapses to a line. Pitch then tips the camera down towards it.
   Camera.prototype.view = function () {
-    return matmul(rotX(this.pitch), rotY(this.yaw));
+    return matmul(rotX(this.pitch), rotZ(this.yaw));
   };
 
   // Returns [screenX, screenY, depth]; depth is distance from the camera.
@@ -231,6 +238,7 @@
     matmul: matmul,
     rotX: rotX,
     rotY: rotY,
+    rotZ: rotZ,
     lerpM: lerpM,
     axes: axes,
     gridLines: gridLines,

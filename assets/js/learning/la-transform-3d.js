@@ -71,7 +71,7 @@
 
       var cam = new A3.Camera({
         yaw: t * p.spin * 0.5 + 0.6,
-        pitch: -0.42,
+        pitch: -1.08,
         dist: 5.0,
         // Fill the canvas: tie the scale to both dimensions so the scene is
         // large on a wide screen without overflowing a narrow one.
