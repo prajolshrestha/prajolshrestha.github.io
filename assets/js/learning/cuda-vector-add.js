@@ -8,106 +8,126 @@
   LA.create({
     el: host,
     height: function () {
-      return 170;
+      return 250;
     },
-    fps: 1.6,
+    fps: 1.3,
     params: [
-      { id: "n", label: "N (elements)", min: 8, max: 40, step: 1, value: 26 },
+      { id: "n", label: "N (elements)", min: 8, max: 32, step: 1, value: 22 },
       { id: "tpb", label: "threads / block", min: 2, max: 10, step: 1, value: 8 },
     ],
     init: function (p) {
-      var blocks = Math.ceil(p.n / p.tpb);
-      return { block: -1, blocks: blocks };
+      var a = [];
+      var b = [];
+      for (var i = 0; i < p.n; i++) {
+        a.push(((i * 13) % 9) + 1);
+        b.push(((i * 7) % 8) + 1);
+      }
+      return { a: a, b: b, c: new Array(p.n).fill(null), block: -1, blocks: Math.ceil(p.n / p.tpb) };
     },
     done: function (s) {
       return s.block >= s.blocks - 1;
     },
-    step: function (s) {
-      if (s.block < s.blocks - 1) s.block++;
+    step: function (s, p) {
+      if (s.block >= s.blocks - 1) return;
+      s.block++;
+      for (var t = s.block * p.tpb; t < (s.block + 1) * p.tpb; t++) {
+        if (t < p.n) s.c[t] = s.a[t] + s.b[t]; // the boundary check in action
+      }
     },
     label: function (s, p) {
       var blocks = Math.ceil(p.n / p.tpb);
-      var launched = blocks * p.tpb;
       return (
         "NUM_BLOCKS = (" + p.n + " + " + p.tpb + " - 1) / " + p.tpb + " = " + blocks +
-        "   →   " + launched + " threads launched for " + p.n + " elements"
+        "   →   " + blocks * p.tpb + " threads launched for " + p.n + " elements"
       );
+    },
+    detail: function (s, p) {
+      if (s.block < 0) return "c[tid] = a[tid] + b[tid]";
+      var out = [];
+      for (var t = s.block * p.tpb; t < (s.block + 1) * p.tpb; t++) {
+        if (t < p.n) {
+          out.push("c[" + t + "] = " + s.a[t] + " + " + s.b[t] + " = " + s.c[t]);
+        } else {
+          out.push("tid " + t + " ≥ N, skipped");
+        }
+      }
+      return "block " + s.block + ":  " + out.join("   ");
     },
     draw: function (ctx, s, p, C, d) {
       var blocks = Math.ceil(p.n / p.tpb);
       var total = blocks * p.tpb;
-      var pad = 10;
+      var pad = 26;
       var gap = 3;
-      var cw = Math.min(34, (d.w - 2 * pad - (total - 1) * gap) / total);
-      var startX = pad;
-      var y = 64;
-      var ch = 30;
+      var cw = Math.min(30, (d.w - 2 * pad - (total - 1) * gap) / total);
+      var ch = 24;
+      var rowY = [58, 92, 136];
+      var names = ["a", "b", "c"];
 
-      LA.text(ctx, "one thread per element", pad, 20, C.muted, "12px sans-serif");
+      LA.text(ctx, "one thread per element", 10, 20, C.muted, "12px sans-serif");
 
-      for (var t = 0; t < total; t++) {
-        var x = startX + t * (cw + gap);
-        var blk = Math.floor(t / p.tpb);
-        var inRange = t < p.n;
-        var doneBlk = blk <= s.block;
-        var fill = C.idle;
-        var stroke = C.grid;
-        var txt = C.muted;
+      for (var r = 0; r < 3; r++) {
+        LA.text(ctx, names[r], 10, rowY[r] + ch / 2, C.muted, "12px monospace");
+        for (var t = 0; t < total; t++) {
+          var x = pad + t * (cw + gap);
+          var blk = Math.floor(t / p.tpb);
+          var inRange = t < p.n;
+          var computed = blk <= s.block;
+          var nextUp = blk === s.block + 1;
 
-        if (!inRange) {
-          fill = C.idle;
-          stroke = C.orange;
-          txt = C.orange;
-        } else if (doneBlk) {
-          fill = C.greenFill;
-          stroke = C.green;
-          txt = C.ink;
-        } else if (blk === s.block + 1) {
-          fill = C.blueFill;
-          stroke = C.blue;
-          txt = C.ink;
-        }
+          var fill = C.idle;
+          var stroke = C.grid;
+          var val = "";
 
-        LA.cell(ctx, x, y, cw, ch, fill, stroke, cw > 18 ? t : "", txt, "10px sans-serif");
+          if (!inRange) {
+            stroke = C.orange;
+          } else if (r < 2) {
+            val = r === 0 ? s.a[t] : s.b[t];
+            fill = nextUp ? C.blueFill : C.idle;
+            stroke = nextUp ? C.blue : C.grid;
+          } else {
+            val = s.c[t] == null ? "" : s.c[t];
+            fill = computed ? C.greenFill : nextUp ? C.blueFill : C.idle;
+            stroke = computed ? C.green : nextUp ? C.blue : C.grid;
+          }
 
-        // Threads past the end of the array are the ones `if (tid < N)` stops.
-        if (!inRange) {
-          ctx.save();
-          ctx.strokeStyle = C.orange;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.moveTo(x + 4, y + 4);
-          ctx.lineTo(x + cw - 4, y + ch - 4);
-          ctx.stroke();
-          ctx.restore();
+          LA.cell(ctx, x, rowY[r], cw, ch, fill, stroke, cw > 14 ? val : "", C.ink, "10px sans-serif");
+
+          if (!inRange) {
+            ctx.save();
+            ctx.strokeStyle = C.orange;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x + 3, rowY[r] + 3);
+            ctx.lineTo(x + cw - 3, rowY[r] + ch - 3);
+            ctx.stroke();
+            ctx.restore();
+          }
         }
       }
 
-      // Block brackets underneath
+      // Plus and equals signs between the rows make the arithmetic obvious.
+      LA.text(ctx, "+", 13, rowY[1] - 10, C.muted, "12px sans-serif");
+      LA.text(ctx, "=", 13, rowY[2] - 10, C.muted, "12px sans-serif");
+
+      // Block brackets under the result row.
       for (var b = 0; b < blocks; b++) {
-        var bx = startX + b * p.tpb * (cw + gap);
+        var bx = pad + b * p.tpb * (cw + gap);
         var bw = p.tpb * (cw + gap) - gap;
         var active = b <= s.block;
         ctx.strokeStyle = active ? C.green : C.grid;
         ctx.lineWidth = active ? 1.6 : 1;
         ctx.beginPath();
-        ctx.moveTo(bx, y + ch + 7);
-        ctx.lineTo(bx, y + ch + 12);
-        ctx.lineTo(bx + bw, y + ch + 12);
-        ctx.lineTo(bx + bw, y + ch + 7);
+        ctx.moveTo(bx, rowY[2] + ch + 6);
+        ctx.lineTo(bx, rowY[2] + ch + 11);
+        ctx.lineTo(bx + bw, rowY[2] + ch + 11);
+        ctx.lineTo(bx + bw, rowY[2] + ch + 6);
         ctx.stroke();
-        if (bw > 34) {
-          LA.text(ctx, "block " + b, bx + bw / 2, y + ch + 24, active ? C.green : C.muted, "10px sans-serif", "center");
+        if (bw > 30) {
+          LA.text(ctx, "block " + b, bx + bw / 2, rowY[2] + ch + 23, active ? C.green : C.muted, "10px sans-serif", "center");
         }
       }
 
-      var legendY = y + ch + 48;
-      LA.text(ctx, "computed", pad + 12, legendY, C.muted, "11px sans-serif");
-      LA.cell(ctx, pad, legendY - 6, 10, 12, C.greenFill, C.green, "", C.ink);
-      LA.text(ctx, "next block", pad + 100, legendY, C.muted, "11px sans-serif");
-      LA.cell(ctx, pad + 88, legendY - 6, 10, 12, C.blueFill, C.blue, "", C.ink);
-      LA.text(ctx, "tid >= N, skipped by the boundary check", pad + 190, legendY, C.orange, "11px sans-serif");
-      LA.cell(ctx, pad + 178, legendY - 6, 10, 12, C.idle, C.orange, "", C.ink);
+      LA.text(ctx, "crossed cells are threads with tid ≥ N — what if (tid < N) stops", 10, d.h - 10, C.orange, "10px sans-serif");
     },
   });
 })();

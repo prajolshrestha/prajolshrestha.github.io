@@ -82,6 +82,20 @@
         (s.merged ? ", then " + s.globalAtomics + " global atomics to merge" : " — no global traffic yet")
       );
     },
+    detail: function (s, p) {
+      if (s.i < 0) return "atomicAdd(&result[bin], 1)";
+      if (s.merged) {
+        return "merge: each block adds its 7 private counts into the global histogram  \u2192  [" + s.global.join(", ") + "]";
+      }
+      var it = s.items[s.i];
+      var arr = p.mode === "shared" ? s.priv[it.block] : s.global;
+      var where = p.mode === "shared" ? "s_result" : "result";
+      return (
+        "block " + it.block + " thread " + (s.i % 4) + " \u2192 bin " + it.bin +
+        "   atomicAdd(&" + where + "[" + it.bin + "], 1)  \u2192  " + arr[it.bin] +
+        "     global = [" + s.global.join(", ") + "]"
+      );
+    },
     draw: function (ctx, s, p, C, d) {
       var pad = 10;
       var shared = p.mode === "shared";

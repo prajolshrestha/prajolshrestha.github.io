@@ -23,12 +23,13 @@ actually got — several are still in progress.
     <p class="blurb">{{ track.blurb }}</p>
     <div class="lrn-grid">
       {% for c in track.courses %}
+        {% assign built = site.learning | where: "course", c.slug %}
         {% if c.available %}
           <a class="lrn-card" href="{{ '/learning/' | append: c.slug | append: '/' | relative_url }}">
             <h3>{{ c.title }}</h3>
             <div class="sum">{{ c.summary }}</div>
             <div class="lrn-meta">
-              <span class="lrn-pill">{{ c.lessons }} lesson{% if c.lessons != 1 %}s{% endif %}</span>
+              <span class="lrn-pill">{{ built.size }} lesson{% if built.size != 1 %}s{% endif %}{% if c.lessons > built.size %} of {{ c.lessons }}{% endif %}</span>
               <span class="lrn-pill">{{ c.status }}</span>
             </div>
           </a>

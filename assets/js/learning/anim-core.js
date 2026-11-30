@@ -80,6 +80,10 @@
     controls.appendChild(status);
     host.appendChild(controls);
 
+    // Shows the arithmetic behind the current step, as real numbers.
+    var detail = el("div", "lrn-anim-detail", "");
+    if (opts.detail) host.appendChild(detail);
+
     var sliders = el("div", "lrn-anim-sliders");
     (opts.params || []).forEach(function (p) {
       var wrap = el("label", "lrn-anim-slider");
@@ -146,6 +150,7 @@
       ctx.fillRect(0, 0, dims.w, dims.h);
       opts.draw(ctx, state, params, C, dims);
       if (opts.label) status.textContent = opts.label(state, params);
+      if (opts.detail) detail.textContent = opts.detail(state, params) || "\u00a0";
     }
 
     function advance() {
@@ -159,26 +164,48 @@
       render();
     }
 
-    // These animations advance in discrete steps roughly once a second, so a
-    // timer is the right tool. A requestAnimationFrame spin would wake 60
-    // times a second to do nothing and never let the page go idle.
+    // Two timing modes. Discrete animations advance in steps roughly once a
+    // second, so a timer is right: a rAF spin would wake 60 times a second to
+    // do nothing. Continuous ones animate a smooth function of time and need
+    // rAF, with dt measured so motion is frame-rate independent.
+    var raf = null;
+    var lastT = 0;
+
     function loop() {
       if (!playing) return;
       advance();
       if (playing) timer = window.setTimeout(loop, 1000 / (opts.fps || 4));
     }
 
+    function frameLoop(now) {
+      if (!playing) return;
+      if (!lastT) lastT = now;
+      var dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      state.t = (state.t || 0) + dt;
+      if (opts.frame) opts.frame(state, params, dt);
+      render();
+      raf = window.requestAnimationFrame(frameLoop);
+    }
+
     function play() {
       if (finished) reset();
       playing = true;
       playBtn.textContent = "Pause";
-      timer = window.setTimeout(loop, 1000 / (opts.fps || 4));
+      if (opts.continuous) {
+        lastT = 0;
+        raf = window.requestAnimationFrame(frameLoop);
+      } else {
+        timer = window.setTimeout(loop, 1000 / (opts.fps || 4));
+      }
     }
 
     function pause() {
       playing = false;
       if (timer) window.clearTimeout(timer);
       timer = null;
+      if (raf) window.cancelAnimationFrame(raf);
+      raf = null;
       if (!finished) playBtn.textContent = "Play";
     }
 
@@ -196,7 +223,13 @@
     });
     stepBtn.addEventListener("click", function () {
       pause();
-      advance();
+      if (opts.continuous) {
+        state.t = (state.t || 0) + (opts.stepSeconds || 0.25);
+        if (opts.frame) opts.frame(state, params, opts.stepSeconds || 0.25);
+        render();
+      } else {
+        advance();
+      }
     });
     resetBtn.addEventListener("click", reset);
 

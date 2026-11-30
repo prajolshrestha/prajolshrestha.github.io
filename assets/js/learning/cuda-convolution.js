@@ -47,6 +47,18 @@
         (oob ? ", " + oob + " position(s) off the end → treated as 0" : "")
       );
     },
+    detail: function (s, p) {
+      if (s.i < 0) return "result[i] = sum of array[i-r+j] * mask[j]";
+      var r = Math.floor(p.m / 2);
+      var start = s.i - r;
+      var terms = [];
+      for (var j = 0; j < p.m; j++) {
+        var k = start + j;
+        var a = k >= 0 && k < p.n ? s.arr[k] : 0;
+        terms.push(a + "\u00b7" + s.mask[j]);
+      }
+      return "result[" + s.i + "] = " + terms.join(" + ") + " = " + s.out[s.i];
+    },
     draw: function (ctx, s, p, C, d) {
       var n = p.n;
       var m = p.m;

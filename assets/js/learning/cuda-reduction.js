@@ -77,6 +77,14 @@
         (p.mode === "diverged" ? "  — every warp pays full price" : "  — idle warps retire")
       );
     },
+    detail: function (s) {
+      if (!s.lastPairs.length) return "partial_sum[] = 1 2 3 \u2026 16";
+      return s.lastPairs
+        .map(function (pr) {
+          return "partial[" + pr[0] + "] += partial[" + pr[1] + "]  \u2192  " + s.vals[pr[0]];
+        })
+        .join("   ");
+    },
     draw: function (ctx, s, p, C, d) {
       var pad = 10;
       var gap = 4;
