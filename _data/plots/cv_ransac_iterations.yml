@@ -1,0 +1,39 @@
+type: lines
+title: RANSAC iterations for 99% confidence
+subtitle: 'N = log(1 − 0.99) / log(1 − wˢ): s = 4 matches per homography sample, s
+  = 8 per fundamental-matrix sample. Shown as log₁₀ N.'
+xlabel: inlier ratio w
+x:
+- '0.1'
+- '0.2'
+- '0.3'
+- '0.4'
+- '0.5'
+- '0.6'
+- '0.7'
+- '0.8'
+- '0.9'
+ymin: 0
+series:
+- label: homography (s = 4)
+  y:
+  - 4.66
+  - 3.46
+  - 2.75
+  - 2.25
+  - 1.86
+  - 1.53
+  - 1.23
+  - 0.95
+  - 0.7
+- label: fundamental (s = 8)
+  y:
+  - 8.66
+  - 6.26
+  - 4.85
+  - 3.85
+  - 3.07
+  - 2.43
+  - 1.89
+  - 1.41
+  - 0.95

@@ -1,0 +1,16 @@
+type: bars
+title: Removing salt-and-pepper noise
+subtitle: PSNR against the clean image (higher is better), img.png at 400×225 with
+  8% of pixels set to black or white.
+unit: ' dB'
+labelHeader: Filter
+valueHeader: PSNR (dB)
+items:
+- label: noisy input
+  value: 16.09
+- label: box 5×5
+  value: 23.08
+- label: Gaussian 5×5
+  value: 23.64
+- label: median 5
+  value: 24.83

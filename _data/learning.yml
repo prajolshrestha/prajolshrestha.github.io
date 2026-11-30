@@ -103,6 +103,12 @@ tracks:
         lessons: 17
         status: in progress
         available: true
+      - title: Computer vision
+        slug: computer-vision
+        summary: Pixels and filters to corners, homographies, two-view geometry, stereo, optical flow and deep detectors.
+        lessons: 12
+        status: basics done, stereo and SfM in progress
+        available: true
       - title: Reinforcement learning
         slug: reinforcement-learning
         summary: Agents that learn by trial and error, from bandits to policy gradients.

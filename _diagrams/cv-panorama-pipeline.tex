@@ -1,0 +1,24 @@
+% The panorama pipeline in 02_Panorama_Stitching, with the settings the code uses.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  st/.style 2 args={box={#1}{#2}, minimum width=3.0cm, minimum height=1.45cm, text width=2.75cm, inner xsep=5pt},
+  sub/.style={font=\scriptsize, text=muted},
+]
+  \node[st={cPercept}{cPerceptFill}] (f) {Detect features\\[1pt]{\scriptsize ORB, 500 per image\\\texttt{utils.py}}};
+  \node[st={cPercept}{cPerceptFill}, right=0.75cm of f] (m) {Match pairs\\[1pt]{\scriptsize 2 nearest neighbours,\\ratio test 0.7}};
+  \node[st={cPlan}{cPlanFill}, right=0.75cm of m] (r) {Fit homography\\[1pt]{\scriptsize RANSAC: 1000 draws\\of 4 matches, 2 px}};
+  \node[st={cLearn}{cLearnFill}, below=1.1cm of r] (c) {Chain to centre\\[1pt]{\scriptsize $H_{i\to \mathrm{ref}} =$\\$H_{i+1\to\mathrm{ref}}\,H_{i\to i+1}$}};
+  \node[st={cControl}{cControlFill}, left=0.75cm of c] (b) {Bound the canvas\\[1pt]{\scriptsize project every image's\\corners, shift to (0,0)}};
+  \node[st={cControl}{cControlFill}, left=0.75cm of b] (w) {Warp and paste\\[1pt]{\scriptsize \texttt{warpPerspective},\\centre image first}};
+  \draw[flow] (f) -- (m);
+  \draw[flow] (m) -- (r);
+  \draw[flow] (r) -- (c);
+  \draw[flow] (c) -- (b);
+  \draw[flow] (b) -- (w);
+  \node[elabel, above=2pt] at ($(f)!0.5!(m)+(0,0.72)$) {keypoints + 32-byte descriptors};
+  \node[elabel, above=2pt] at ($(m)!0.5!(r)+(0,0.72)$) {Hamming distance};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,31 @@
+type: lines
+title: 'Ratio test: matches kept against matches correct'
+subtitle: ORB features of img.png and a copy warped by a known homography, matched
+  with matching.py. A match counts as correct if it lands within 3 px of where the
+  true homography sends it.
+xlabel: ratio threshold
+x:
+- '0.5'
+- '0.6'
+- '0.7'
+- '0.8'
+- '0.9'
+- '1.0'
+ymin: 0
+series:
+- label: matches kept
+  y:
+  - 82
+  - 100
+  - 119
+  - 136
+  - 202
+  - 476
+- label: correct
+  y:
+  - 81
+  - 99
+  - 115
+  - 123
+  - 127
+  - 133

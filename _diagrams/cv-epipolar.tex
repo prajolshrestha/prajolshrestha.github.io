@@ -1,0 +1,55 @@
+% Two-view (epipolar) geometry: a 3D point X, two camera centres, their image
+% planes, the baseline, the epipoles and the epipolar line in image 2.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+
+\begin{document}
+\begin{tikzpicture}[
+  plane/.style 2 args={draw=#1, fill=#2, line width=0.9pt, opacity=0.95},
+  ray/.style={draw=ink, line width=0.9pt},
+  pt/.style={circle, fill=#1, inner sep=1.7pt},
+]
+  % camera centres and the 3D point
+  \coordinate (C1) at (0,0);
+  \coordinate (C2) at (7.6,0);
+  \coordinate (X) at (3.8,4.6);
+  % image planes, placed so the baseline pierces them (that is where the epipoles live)
+  \coordinate (a1) at (1.2,-0.7); \coordinate (a2) at (3.0,-0.2);
+  \coordinate (a3) at (3.0,2.9);  \coordinate (a4) at (1.2,2.4);
+  \coordinate (b1) at (6.4,-0.7); \coordinate (b2) at (4.6,-0.2);
+  \coordinate (b3) at (4.6,2.9);  \coordinate (b4) at (6.4,2.4);
+  \fill[cLearnFill, opacity=0.6] (C1)--(C2)--(X)--cycle;
+  \draw[plane={cPercept}{cPerceptFill}, fill opacity=0.75] (a1)--(a2)--(a3)--(a4)--cycle;
+  \draw[plane={cControl}{cControlFill}, fill opacity=0.75] (b1)--(b2)--(b3)--(b4)--cycle;
+  \draw[ray] (C1)--(X);
+  \draw[ray] (C2)--(X);
+  \draw[draw=cPlan, line width=1.1pt] (C1)--(C2);
+  \node[elabel, text=cPlan, below=2pt] at (3.8,0) {baseline};
+  \coordinate (x1) at ($(C1)!0.5!(X)$);
+  \coordinate (x2) at ($(C2)!0.5!(X)$);
+  \coordinate (e1) at (2.4,0);
+  \coordinate (e2) at (5.2,0);
+  \draw[draw=cPlan, dashed, line width=1.2pt] ($(e1)!-0.12!(x1)$) -- ($(e1)!1.08!(x1)$);
+  \draw[draw=cPlan, dashed, line width=1.2pt] ($(e2)!-0.12!(x2)$) -- ($(e2)!1.08!(x2)$);
+  \node[pt=ink] at (X) {};
+  \node[pt=cPercept] at (x1) {};
+  \node[pt=cControl] at (x2) {};
+  \node[pt=cPlan] at (e1) {};
+  \node[pt=cPlan] at (e2) {};
+  \node[pt=ink] at (C1) {};
+  \node[pt=ink] at (C2) {};
+  \node[base, above=3pt] at (X) {3D point $X$};
+  \node[base, left=3pt] at (x1) {$x_1$};
+  \node[base, right=3pt] at (x2) {$x_2$};
+  \node[base, below=3pt] at (C1) {camera 1};
+  \node[base, below=3pt] at (C2) {camera 2};
+  \node[elabel, text=cPlan, right=2pt] at (e1) {$e_1$};
+  \node[elabel, text=cPlan, left=2pt] at (e2) {$e_2$};
+  \node[elabel, text=cPercept, anchor=north] at ($(a1)!0.5!(a2)+(0,-0.08)$) {image 1};
+  \node[elabel, text=cControl, anchor=north] at ($(b1)!0.5!(b2)+(0,-0.08)$) {image 2};
+  \node[elabel, text=cPlan, align=left, anchor=west] (lab) at (7.0,1.6) {epipolar line\\$\ell_2 = F x_1$};
+  \draw[draw=cPlan, line width=0.6pt, -{Stealth[round]}] (lab.west) -- ($(e2)!0.72!(x2)+(0.06,0)$);
+  \node[elabel, text=cLearn] at (3.8,1.35) {epipolar plane};
+  \node[base, font=\small, text=ink, anchor=north] at (3.8,-1.35) {$x_2^{\mathsf T} F\, x_1 = 0$ \quad for every true match};
+\end{tikzpicture}
+\end{document}
