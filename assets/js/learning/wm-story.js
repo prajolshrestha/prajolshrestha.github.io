@@ -446,9 +446,9 @@
         if (s.inSand && (ch === 4.5 || ch === 5)) LA.text(ctx, "slip…", X(s.st[0]) + rr + 4, Y(s.st[1]) + 14, C.orange, "italic 11px sans-serif");
         // Thought cloud.
         if (thinking) {
-          var tx = X(s.st[0]) - 26, ty = Y(s.st[1]) - 30;
+          var tx = Math.min(X(s.st[0]) + 34, rx + side - 34), ty = Math.max(Y(s.st[1]) - 30, ry + 16);
           ctx.fillStyle = C.idle; ctx.strokeStyle = C.grid; ctx.lineWidth = 1;
-          [[tx + 18, ty + 18, 3], [tx + 10, ty + 10, 4.5]].forEach(function (b) { ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); });
+          [[tx - 22, ty + 18, 3], [tx - 14, ty + 10, 4.5]].forEach(function (b) { ctx.beginPath(); ctx.arc(b[0], b[1], b[2], 0, 2 * Math.PI); ctx.fill(); ctx.stroke(); });
           ctx.beginPath(); ctx.ellipse(tx - 6, ty - 6, 26, 12, 0, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
           for (var b2 = 0; b2 < 5; b2++) { ctx.fillStyle = BC[b2]; ctx.beginPath(); ctx.arc(tx - 22 + b2 * 8, ty - 6 + (f + b2) % 2, 3, 0, 2 * Math.PI); ctx.fill(); }
         }
