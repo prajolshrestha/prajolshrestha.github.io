@@ -153,7 +153,7 @@
     if (start > 1) { wanderAll(s); s.nEp = 3; brains(s); s.night = 1; }
     if (start >= 3) { startDay(s); }
     if (start >= 5) { s.diary = 280; s.nEp = 4; s.days.push({ crash: false, goal: true }); brains(s); s.jumped = true; }
-    if (start >= 6) { s.diary = 770; s.nEp = 11; }
+    if (start >= 6) { s.diary = 770; s.nEp = 11; s.days = []; brains(s); }
     var map = { 1: 0, 2: 1, 3: 2, 5: 5, 6: 6 };
     s.sc = map[start] || 0;
     enter(s);
