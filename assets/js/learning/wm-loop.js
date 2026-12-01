@@ -193,7 +193,10 @@
         ctx.beginPath(); ctx.moveTo(b[0] + 4 * b[1], y0); ctx.lineTo(b[0], y0); ctx.lineTo(b[0], yy + 2); ctx.lineTo(b[0] + 4 * b[1], yy + 2); ctx.stroke();
       });
     }
-    return yy + 10;
+    return yy + 22;
+  }
+  function hdr(groups) {
+    return groups.map(function (g) { return g.map(function (n) { return n.padStart(5); }).join(" "); }).join(" │ ");
   }
 
   function contextRows(s, p, C, narrow) {
@@ -215,8 +218,8 @@
       var r0 = s.ev[0].rows;
       title = L === 5 ? "b. imagine sequence s0: obs_{t+1} = net(obs_t, a_t), 20 times" : "c. cost and collided for s0's 10 particles (formulas, not nets)";
       var f = r0[0].first, o = obs(s.st), o1 = obs(f);
-      rows.push({ t: "p0/net0 t=0: obs " + o.map(f2).join("") + "  a [" + f2(s.seqs[0][0][0]) + "," + f2(s.seqs[0][0][1]) + "]", c: C.muted });
-      rows.push({ t: "       → obs₁ " + o1.map(f2).join(""), c: C.muted });
+      rows.push({ t: "p0/net0 t=0: obs " + o.map(f2).join(" ") + "  a [" + f2(s.seqs[0][0][0]) + "," + f2(s.seqs[0][0][1]) + "]", c: C.muted });
+      rows.push({ t: "       → obs₁ " + o1.map(f2).join(" "), c: C.muted });
       head = "p  net      x₂₀     y₂₀  " + (L === 6 ? "  Σcost  collided" : "");
       r0.forEach(function (r, j) {
         rows.push({ t: j + "    net" + r.m + " " + f2(r.x) + "   " + f2(r.y) + (L === 6 ? "   " + r.cost.toFixed(2).padStart(6) + "   " + (r.hit ? "✕" : "✓") : ""), c: L === 6 && r.hit ? C.orange : C.ink });
@@ -238,8 +241,8 @@
     } else if (L === 9) {
       title = "execute μ[0] on the real robot, then shift μ to warm-start";
       rows.push({ t: "a   = [" + f2(s.exec.a[0]) + "," + f2(s.exec.a[1]) + "]   (v m/s, ω rad/s)", b: true });
-      rows.push("obs  = " + s.exec.o.map(f2).join(""));
-      rows.push("obs′ = " + s.exec.o2.map(f2).join("") + "   (real robot)");
+      rows.push("obs  = " + s.exec.o.map(f2).join(" "));
+      rows.push("obs′ = " + s.exec.o2.map(f2).join(" ") + "   (real robot)");
       rows.push({ t: "imagined P(collision) of the plan: " + s.plan.pv.toFixed(1), c: C.muted });
       rows.push({ t: "real steps inside the obstacle so far: " + s.viol, c: s.viol ? C.orange : C.muted });
     } else if (L === 10) {
@@ -364,11 +367,12 @@
       var N = s.D.length, dr = [];
       for (var k = Math.max(0, N - 4); k < N; k++) {
         var row = s.D[k];
-        var txt = (narrow ? [row[0], row[1], row[4], row[5], row[6], row[7]] : row).map(f2).join("");
+        var g = row.map(f2);
+        var txt = narrow ? g.slice(0, 2).join(" ") + " │ " + g.slice(4, 6).join(" ") + " │ " + g.slice(6, 8).join(" ") : g.slice(0, 4).join(" ") + " │ " + g.slice(4, 6).join(" ") + " │ " + g.slice(6).join(" ");
         dr.push({ t: txt, bg: k === s.fresh ? C.greenFill : null, c: k === s.fresh ? C.green : C.ink });
       }
       ry = block(ctx, C, rx, ry, rw, "D: all real transitions, shape (" + N + ", 10)", [{ t: "⋮", c: C.muted }].concat(dr), {
-        head: narrow ? "   x     y  │  v     ω  │  x′    y′" : "   x     y    cos   sin │  v     ω  │  x′    y′   cos′  sin′",
+        head: narrow ? hdr([["x", "y"], ["v", "ω"], ["x′", "y′"]]) : hdr([["x", "y", "cos", "sin"], ["v", "ω"], ["x′", "y′", "cos′", "sin′"]]),
         matrix: true, hot: s.line === 10 || s.line === 11, narrow: narrow,
       });
       // Members.
