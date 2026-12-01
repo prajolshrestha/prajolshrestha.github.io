@@ -147,6 +147,23 @@ cost = cost + 1e3 * (p_viol > self.delta) + 10.0 * p_viol
 elite = seqs[np.argsort(cost)[: self.ne]]
 ```
 
+<div class="lrn-box" markdown="1">
+**A bug worth knowing about.** The first version of the planner built its
+particle batch candidate by candidate — all 10 particles of candidate 0, then
+all 10 of candidate 1 — and then cut the batch into 5 contiguous blocks, one
+per member. So every particle of a candidate went to the *same* member:
+candidates 0–39 to member 0, 40–79 to member 1, and so on. Member
+disagreement never reached the expected cost or the chance constraint, and CEM
+could favour candidates that happened to be scored by an optimistic member.
+The plots looked fine, because plotting scores a single candidate, whose 10
+particles do split two per member. The fix is a particle-major layout:
+particle \\(p\\) of *every* candidate goes to member \\(p \bmod 5\\). With it, the
+pendulum finishes upright from the third planned episode instead of the
+fifth, and its 30-step error falls from 0.008 to 0.003; the unicycle results barely move, within what one seed can resolve.
+The lesson: when particles are pinned to members, test the assignment
+directly, not through a plot.
+</div>
+
 Each CEM iteration rolls out 200 sequences × 10 particles × 20 steps, so one
 control step imagines about 160,000 transitions.
 
@@ -161,15 +178,15 @@ runs 8 planned episodes of 7 s, refitting the model before each one (seed 0):
 | Planner's model | Episodes reaching the goal | Episodes with a collision | 1-step error | 30-step error |
 |---|---|---|---|---|
 | textbook model, no learning | 8/8 | **5/8** | 0.035 | **1.23** |
-| pure learned ensemble | 7/8 | 2/8 (the 1st and 3rd) | 0.0036 | 0.045 |
-| hybrid: textbook + learned residual | 7/8 | **0/8** | 0.0039 | **0.035** |
+| pure learned ensemble | 6/8 | 3/8 (the first three) | 0.0036 | 0.043 |
+| hybrid: textbook + learned residual | 7/8 | **0/8** | 0.0038 | **0.038** |
 
 The textbook planner plans a path *around* the obstacle every time and then
 drives *through* it, because it does not know about the bias. All five of its
 "members" are the same model, so its particles never spread: it sees a
 collision probability of exactly 0 or 1, and nothing in between to be careful
-about. The pure ensemble collides twice while its data is still thin, then
-stops. The hybrid never collides. It misses the goal only in the first planned
+about. The pure ensemble collides in its first three planned episodes, while its
+data is still thin, then stops. The hybrid never collides. It misses the goal only in the first planned
 episode, after three random ones.
 
 <div class="row mt-3">
@@ -179,16 +196,16 @@ episode, after three random ones.
 </div>
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Three panels for the hybrid planner: an episode cost between 156 and 167; the last episode's path curving up and around the far side of the obstacle from the sand, with a narrow bundle of imagined particles at the start; and, on a log scale, the real prediction error and the total predicted spread rising together to about 0.03, with the member disagreement alone well below and a dotted true-noise floor." caption="Textbook model plus learned residual. Middle: the last episode goes around the side of the obstacle away from the sand. Right: the total predicted spread (green) tracks the real error (blue); the members' disagreement alone (orange) is far below it." %}
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Three panels for the hybrid planner: an episode cost between 156 and 163; the last episode's path curving up and around the far side of the obstacle from the sand, with a narrow bundle of imagined particles at the start; and, on a log scale, the real prediction error and the total predicted spread rising together to about 0.03–0.04, with the member disagreement alone well below and a dotted true-noise floor." caption="Textbook model plus learned residual. Middle: the last episode goes around the side of the obstacle away from the sand. Right: the total predicted spread (green) tracks the real error (blue); the members' disagreement alone (orange) is far below it." %}
   </div>
 </div>
 
 The pendulum has no textbook model at all. After three random episodes and
-three planned ones — 600 transitions, 30 s of experience — the fourth planned
-episode's cost drops to its final level of about 365, and from the fifth on
-the pendulum finishes every episode upright.
+two planned ones — 500 transitions, 25 s of experience — the third planned
+episode already swings up, and from then on the pendulum finishes every
+episode upright: 6 of the 8 planned episodes.
 
-{% include figure.liquid loading="lazy" path="assets/img/learning/world-models/pendulum-pe.png" class="img-fluid rounded z-depth-1" alt="Three panels for the pendulum: episode cost dropping from about 620 to 365 by iteration 3; the last episode's angle from upright, which pumps through two swings and settles at zero after about 4 s; and, on a log scale, the total predicted spread lying well above the real prediction error at every horizon." caption="Pendulum swing-up learned from scratch. Middle: two pumping swings, then balance at the top from about 4 s. Right: the predicted spread (green) is several times the real error." %}
+{% include figure.liquid loading="lazy" path="assets/img/learning/world-models/pendulum-pe.png" class="img-fluid rounded z-depth-1" alt="Three panels for the pendulum: episode cost dropping from about 620 to about 365 by iteration 2, with one lower episode at iteration 3; the last episode's angle from upright, which pumps through two swings and settles at zero after about 4 s; and, on a log scale, the total predicted spread lying well above the real prediction error at every horizon." caption="Pendulum swing-up learned from scratch. Middle: two pumping swings, then balance at the top from about 4 s. Right: the predicted spread (green) is several times the real error." %}
 
 ## Errors compound
 
@@ -196,14 +213,14 @@ A model that is wrong by a little at every step is wrong by a lot after many.
 Run each model open loop for \\(H\\) steps on fresh trajectories and compare
 with what really happened:
 
-{% include learning_plot.liquid id="wm_compounding_error" caption="Open-loop prediction error against horizon on the unicycle. The textbook model's error grows almost linearly; the learned models' errors are 30× smaller at 30 steps." %}
+{% include learning_plot.liquid id="wm_compounding_error" caption="Open-loop prediction error against horizon on the unicycle. The textbook model's error grows almost linearly; the learned models' errors are about 30× smaller at 30 steps." %}
 
 Almost all of the textbook model's error is heading. The bias turns the robot
 0.035 rad per step without the model knowing, so after 30 steps the predicted
 heading is off by 1.05 rad (60°). On the unit circle that is a chord of 1.0 in
 \\((\cos\theta, \sin\theta)\\) alone, and the position error is added on top.
 
-The learned models' 1-step errors, 0.0036 and 0.0039, are as small as they can
+The learned models' 1-step errors, 0.0036 and 0.0038, are as small as they can
 get. The real robot's position noise is 0.003 per axis, which gives an
 expected error of \\(0.003\sqrt{\pi/2} \approx 0.0038\\) for a perfect
 model. Over the 20-step planning horizon, both learned models stay within
@@ -216,7 +233,7 @@ particles spread less than reality, \\(\delta = 0.05\\) is a promise the
 planner cannot keep. So compare the ensemble's predicted spread with its
 actual error, horizon by horizon:
 
-{% include learning_plot.liquid id="wm_spread_ratio" caption="Spread divided by real error. Counting both kinds of uncertainty, the unicycle hybrid stays within 0.84–1.11 at every horizon. The members' disagreement alone would read as 2–7× overconfident. The noise-free pendulum's ensemble is 2–5× too cautious." %}
+{% include learning_plot.liquid id="wm_spread_ratio" caption="Spread divided by real error. Counting both kinds of uncertainty, the unicycle hybrid stays within 0.76–1.10 at every horizon. The members' disagreement alone would read as 2–8× overconfident. The noise-free pendulum's ensemble is 3–6.5× too cautious." %}
 
 The spread has to be measured the way the planner uses it: roll out
 *sampled* particles, each following its member and drawing from that member's
@@ -225,15 +242,16 @@ out of it:
 
 - **Count both kinds of uncertainty.** Measured as the disagreement between
   the members' *mean* predictions alone — epistemic uncertainty only — the
-  hybrid's spread is 0.15–0.6 of its real error, which reads as badly
+  hybrid's spread is 0.13–0.58 of its real error, which reads as badly
   overconfident. But the real error also contains the robot's noise, which
   builds up like a random walk (the dotted noise floor in the figures above).
-  With the members' learned noise included, the ratio is 0.84–1.11 at every
-  horizon for the hybrid and 0.88–1.33 for the pure ensemble: close to
-  calibrated. The learned \(\sigma\_e\) has found the true noise level.
+  With the members' learned noise included, the ratio is 0.76–1.10 at every
+  horizon for the hybrid — slightly overconfident beyond about 22 steps — and
+  0.87–1.51 for the pure ensemble, which is somewhat cautious at medium
+  horizons: both close to calibrated. The learned \(\sigma\_e\) has found the true noise level.
 - **The pendulum's ensemble is too cautious.** Its simulator has no noise at
   all, yet each member learned some, and the members also disagree more than
-  they are wrong. Together the predicted spread is 1.9–4.9 times the real
+  they are wrong. Together the predicted spread is 3.1–6.5 times the real
   error. A cautious model makes a chance-constrained planner timid, and since
   the ratio changes with the horizon, no single scale factor fixes it exactly.
 
