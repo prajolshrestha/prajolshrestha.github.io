@@ -200,7 +200,7 @@
       var lx = padL + 8, ly = 14;
       ctx.strokeStyle = C.blue; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 16, ly); ctx.stroke();
-      LA.text(ctx, "5 members", lx + 20, ly + 4, C.ink, "11px sans-serif");
+      LA.text(ctx, "5 models", lx + 20, ly + 4, C.ink, "11px sans-serif");
       ctx.fillStyle = C.blueFill; ctx.fillRect(lx + 92, ly - 5, 16, 10);
       LA.text(ctx, "±2 × disagreement", lx + 112, ly + 4, C.ink, "11px sans-serif");
       ctx.setLineDash([5, 4]); ctx.strokeStyle = C.muted;

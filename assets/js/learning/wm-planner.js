@@ -169,12 +169,19 @@
     ep.action = a;
   }
 
-  var core = { newEpisode: newEpisode, tick: tick, T: T, GOAL: GOAL };
+  var core = {
+    newEpisode: newEpisode, tick: tick, T: T, H: H, P: P, E: E, DT: DT, GOAL: GOAL,
+    OBST: OBST, OBS_R: OBS_R, ROBOT_R: ROBOT_R, SAND: SAND, SAND_R: SAND_R, LO: LO, HI: HI,
+    seeded: seeded, gauss: gauss, stepModel: stepModel, hits: hits, makeMembers: makeMembers,
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = core;
+  if (typeof window !== "undefined") window.WMCore = core;
 
   if (typeof document === "undefined") return;
   var host = document.getElementById("anim-wm-planner");
-  if (!host || !window.LearningAnim) return;
+  // Also loaded as a helper by wm-score.js: mount the planner only once.
+  if (!host || !window.LearningAnim || host.__wmInit) return;
+  host.__wmInit = true;
   var LA = window.LearningAnim;
   var NAMES = { nominal: "textbook model only", early: "textbook + residual, little data", hybrid: "textbook + residual, 8 episodes" };
 

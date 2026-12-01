@@ -62,7 +62,7 @@ s_{t+1} = s_t + \Delta, \qquad
 \qquad e = 1, \dots, 5 .
 $$
 
-Each of the five members \\(e\\) is an MLP with three hidden layers of 128
+Each of the five neural networks \\(e\\) is an MLP with three hidden layers of 128
 units and SiLU activations that outputs a mean and a log-variance per state
 dimension. All five run as one batched matrix multiply, so the ensemble costs
 little more than one network.
@@ -82,21 +82,21 @@ mu, logvar = self._forward(O[idx], A[idx])
 nll = ((mu - Tn[idx]) ** 2 * torch.exp(-logvar) + logvar).mean()
 ```
 
-`idx` is the point: every member draws its minibatches from **its own
+`idx` is the point: every network draws its minibatches from **its own
 bootstrap resample** of the data (rows sampled with replacement), so the
-members see slightly different data and start from different random weights.
+networks see slightly different data and start from different random weights.
 The log-variance is also soft-clamped between two learned bounds, so the
 predicted noise can neither collapse to zero nor blow up.
 
 The result holds two different kinds of uncertainty:
 
-- **Aleatoric** — each member's own \\(\sigma\_e\\): noise the world itself
+- **Aleatoric** — each network's own \\(\sigma\_e\\): noise the world itself
   adds. More data does not remove it.
-- **Epistemic** — how much the five members disagree: what the model has not
+- **Epistemic** — how much the five networks disagree: what the model has not
   seen yet. More data, in the right places, does remove it.
 
 {% include learning_anim.liquid id="wm-ensemble" script="wm-ensemble"
-   caption="Five models fitted to the same data, each on its own bootstrap resample. Inside the explored region (grey) they agree; outside it they diverge, and the band of disagreement is the model's estimate of what it does not know. Each episode explores a little further. Raise the noise: the band inside the data barely changes, but the estimated noise does. (For speed, the members here are random-feature regressions, not neural networks.)" %}
+   caption="Five models fitted to the same data, each on its own bootstrap resample. Inside the explored region (grey) they agree; outside it they diverge, and the band of disagreement is the model's estimate of what it does not know. Each episode explores a little further. Raise the noise: the band inside the data barely changes, but the estimated noise does. (For speed, the networks here are random-feature regressions, not neural networks.)" %}
 
 ### Hybrid: textbook model plus a learned residual
 
@@ -129,8 +129,8 @@ four times. Then it executes only the first action and starts again at the
 next step, warm-started from the remainder of the old plan.
 
 Scoring a sequence is where the uncertainty comes in. Each sequence is rolled
-out by **10 particles**, and particle \\(k\\) is pinned to ensemble member
-\\(k \bmod 5\\) for the whole horizon (PETS calls this TS-∞). The members
+out by **10 particles**, and particle \\(k\\) is pinned to neural network
+\\(k \bmod 5\\) for the whole horizon (PETS calls this TS-∞). The networks
 disagree, so the particles fan out: they are 10 scenarios of what might
 happen. From them the planner forms:
 
@@ -147,20 +147,23 @@ cost = cost + 1e3 * (p_viol > self.delta) + 10.0 * p_viol
 elite = seqs[np.argsort(cost)[: self.ne]]
 ```
 
+{% include learning_anim.liquid id="wm-score" script="wm-score" extra="wm-planner"
+   caption="Scoring one candidate, slowed down. Its 20 actions go to all five neural networks; particle p is pinned to network p mod 5, so each network rolls out two particles. Each particle's cost and collision come from the known formulas; the mean cost and the collision fraction p_viol give the score. With 10 particles a single collision makes p_viol = 0.1, already above δ = 0.05. The rollouts are computed live; in the browser the networks are stand-ins (see below)." %}
+
 <div class="lrn-box" markdown="1">
 **A bug worth knowing about.** The first version of the planner built its
 particle batch candidate by candidate — all 10 particles of candidate 0, then
 all 10 of candidate 1 — and then cut the batch into 5 contiguous blocks, one
-per member. So every particle of a candidate went to the *same* member:
-candidates 0–39 to member 0, 40–79 to member 1, and so on. Member
+per network. So every particle of a candidate went to the *same* network:
+candidates 0–39 to network 0, 40–79 to network 1, and so on. Network
 disagreement never reached the expected cost or the chance constraint, and CEM
-could favour candidates that happened to be scored by an optimistic member.
+could favour candidates that happened to be scored by an optimistic network.
 The plots looked fine, because plotting scores a single candidate, whose 10
-particles do split two per member. The fix is a particle-major layout:
-particle \\(p\\) of *every* candidate goes to member \\(p \bmod 5\\). With it, the
+particles do split two per network. The fix is a particle-major layout:
+particle \\(p\\) of *every* candidate goes to network \\(p \bmod 5\\). With it, the
 pendulum finishes upright from the third planned episode instead of the
 fifth, and its 30-step error falls from 0.008 to 0.003; the unicycle results barely move, within what one seed can resolve.
-The lesson: when particles are pinned to members, test the assignment
+The lesson: when particles are pinned to networks, test the assignment
 directly, not through a plot.
 </div>
 
@@ -168,7 +171,36 @@ Each CEM iteration rolls out 200 sequences × 10 particles × 20 steps, so one
 control step imagines about 160,000 transitions.
 
 {% include learning_anim.liquid id="wm-planner" script="wm-planner"
-   caption="The planner running live. Orange: the 10 imagined futures of the plan it has just chosen; blue: what the real robot did. With the textbook model, every particle agrees, the plan grazes the obstacle, and the steering bias pushes the real robot into it. With a learned residual, the particles spread, the chance constraint keeps them clear, and the robot passes. Try δ = 1, which switches off the hard constraint. (In the browser the ensemble members are stand-ins, not trained networks: each is the true robot with perturbed sand and bias parameters, perturbed more with little data.)" %}
+   caption="The planner running live. Orange: the 10 imagined futures of the plan it has just chosen; blue: what the real robot did. With the textbook model, every particle agrees, the plan grazes the obstacle, and the steering bias pushes the real robot into it. With a learned residual, the particles spread, the chance constraint keeps them clear, and the robot passes. Try δ = 1, which switches off the hard constraint. (In the browser the neural networks are stand-ins, not trained networks: each is the true robot with perturbed sand and bias parameters, perturbed more with little data.)" %}
+
+### The whole loop, with the numbers
+
+Put together, `run.py` does this for the unicycle:
+
+```text
+for each iteration (8 total):
+    1. TRAIN   model.fit(all real data so far)        ← the only place the networks learn
+    2. DRIVE one real episode (70 steps). At every real step:
+         for 4 CEM rounds:
+           a. sample 200 action sequences (20 steps each)
+           b. imagine: 10 particles per sequence, 2 per network,
+              the network predicts obs_{t+1} from (obs_t, a_t), 20 times
+           c. cost = env.cost(predicted obs, action)    ← a formula, not a network
+              collided = env.violation(predicted obs)   ← a formula, not a network
+           d. score each sequence (mean cost + penalty)
+           e. keep the best 20, move the sampling mean and variance toward them
+         execute only the FIRST action on the real robot
+         record the real (obs, action, next_obs)
+    3. ADD that episode's 70 real transitions to the data, go to 1
+```
+
+The animation below runs exactly this loop and shows the matrices as they
+change: the sampled sequences with \\(\mu\\) and \\(\sigma\\), the particles of
+one sequence, the 200 scores, the elites and the update of \\(\mu\\), the executed
+action, and the dataset \\(D\\) growing row by row.
+
+{% include learning_anim.liquid id="wm-loop" script="wm-loop" extra="wm-planner"
+   caption="The training loop live, one CEM sub-step at a time (switch to 'every real step' to move faster). The planner is the real algorithm with the lesson's sizes. TRAIN is a stand-in: each of the five neural networks is replaced by the true robot with its own estimates of the sand and the steering bias, which move toward the truth as data accumulates — where the real project fits five networks by maximum likelihood." %}
 
 ## Results
 
@@ -183,7 +215,7 @@ runs 8 planned episodes of 7 s, refitting the model before each one (seed 0):
 
 The textbook planner plans a path *around* the obstacle every time and then
 drives *through* it, because it does not know about the bias. All five of its
-"members" are the same model, so its particles never spread: it sees a
+"networks" are the same model, so its particles never spread: it sees a
 collision probability of exactly 0 or 1, and nothing in between to be careful
 about. The pure ensemble collides in its first three planned episodes, while its
 data is still thin, then stops. The hybrid never collides. It misses the goal only in the first planned
@@ -196,7 +228,7 @@ episode, after three random ones.
 </div>
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Three panels for the hybrid planner: an episode cost between 156 and 163; the last episode's path curving up and around the far side of the obstacle from the sand, with a narrow bundle of imagined particles at the start; and, on a log scale, the real prediction error and the total predicted spread rising together to about 0.03–0.04, with the member disagreement alone well below and a dotted true-noise floor." caption="Textbook model plus learned residual. Middle: the last episode goes around the side of the obstacle away from the sand. Right: the total predicted spread (green) tracks the real error (blue); the members' disagreement alone (orange) is far below it." %}
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Three panels for the hybrid planner: an episode cost between 156 and 163; the last episode's path curving up and around the far side of the obstacle from the sand, with a narrow bundle of imagined particles at the start; and, on a log scale, the real prediction error and the total predicted spread rising together to about 0.03–0.04, with the network disagreement alone well below and a dotted true-noise floor." caption="Textbook model plus learned residual. Middle: the last episode goes around the side of the obstacle away from the sand. Right: the total predicted spread (green) tracks the real error (blue); the networks' disagreement alone (orange) is far below it." %}
   </div>
 </div>
 
@@ -233,24 +265,24 @@ particles spread less than reality, \\(\delta = 0.05\\) is a promise the
 planner cannot keep. So compare the ensemble's predicted spread with its
 actual error, horizon by horizon:
 
-{% include learning_plot.liquid id="wm_spread_ratio" caption="Spread divided by real error. Counting both kinds of uncertainty, the unicycle hybrid stays within 0.76–1.10 at every horizon. The members' disagreement alone would read as 2–8× overconfident. The noise-free pendulum's ensemble is 3–6.5× too cautious." %}
+{% include learning_plot.liquid id="wm_spread_ratio" caption="Spread divided by real error. Counting both kinds of uncertainty, the unicycle hybrid stays within 0.76–1.10 at every horizon. The networks' disagreement alone would read as 2–8× overconfident. The noise-free pendulum's ensemble is 3–6.5× too cautious." %}
 
 The spread has to be measured the way the planner uses it: roll out
-*sampled* particles, each following its member and drawing from that member's
+*sampled* particles, each following its network and drawing from that network's
 \(\sigma\_e\), and compare their spread with the real error. Two lessons come
 out of it:
 
 - **Count both kinds of uncertainty.** Measured as the disagreement between
-  the members' *mean* predictions alone — epistemic uncertainty only — the
+  the networks' *mean* predictions alone — epistemic uncertainty only — the
   hybrid's spread is 0.13–0.58 of its real error, which reads as badly
   overconfident. But the real error also contains the robot's noise, which
   builds up like a random walk (the dotted noise floor in the figures above).
-  With the members' learned noise included, the ratio is 0.76–1.10 at every
+  With the networks' learned noise included, the ratio is 0.76–1.10 at every
   horizon for the hybrid — slightly overconfident beyond about 22 steps — and
   0.87–1.51 for the pure ensemble, which is somewhat cautious at medium
   horizons: both close to calibrated. The learned \(\sigma\_e\) has found the true noise level.
 - **The pendulum's ensemble is too cautious.** Its simulator has no noise at
-  all, yet each member learned some, and the members also disagree more than
+  all, yet each network learned some, and the networks also disagree more than
   they are wrong. Together the predicted spread is 3.1–6.5 times the real
   error. A cautious model makes a chance-constrained planner timid, and since
   the ratio changes with the horizon, no single scale factor fixes it exactly.
@@ -269,7 +301,7 @@ change the optimal input: the spread adds a constant that no input can affect.
 
 Here, two of those assumptions break:
 
-- **The spread depends on the actions.** Each ensemble member responds
+- **The spread depends on the actions.** Each neural network responds
   differently to different actions, most of all in regions they were not
   trained on, so some plans make the particles fan out and others keep them
   tight. A plan through well-explored states has low epistemic uncertainty,
@@ -287,7 +319,7 @@ and collides.
 | Classical stochastic MPC | This lesson |
 |---|---|
 | nominal model + learned residual | `--model hybrid`: textbook unicycle + ensemble residual |
-| covariance propagation along the horizon | 10 particles, each pinned to one ensemble member |
+| covariance propagation along the horizon | 10 particles, each pinned to one neural network |
 | expected cost, e.g. \\(\bar{x}^\top Q \bar{x} + \operatorname{tr}(Q P)\\) | average of the particles' costs |
 | chance constraint via a tightened bound (\\(\gamma = 1.645\\) for 95 %) | fraction of colliding particles \\(\le \delta\\) |
 | SQP with real-time iterations, horizon \\(N\\) | CEM, horizon \\(H = 20\\) |
@@ -328,7 +360,7 @@ python run.py --env unicycle --model hybrid    # also: --model pe, --model nomin
 - **Calibrate.** For the pendulum, find the scale \\(c\\) that puts 90 % of
   held-out errors inside \\(c\\) times the total spread, plan with the
   calibrated spread, and see whether the swing-up gets faster. Why did the
-  members learn noise that the simulator does not have?
+  networks learn noise that the simulator does not have?
 - **Dead time.** Delay the unicycle's actions by 3 steps (0.3 s) and watch the
   model fail. Then feed the last 3 actions in as extra inputs. Lesson 3,
   PlaNet, learns a recurrent state that handles this by itself.
