@@ -26,6 +26,46 @@ inside each other:
 
 {% include diagram.liquid name="wm-dyna-loop" alt="Four boxes in a loop. Learn the world model (5 Gaussian MLPs trained with NLL on bootstrap resamples) passes the model to Plan in imagination (CEM with 200 plans times 10 particles times 20 steps). Plan sends action a_t to Act on the real robot, which executes the first action only; a dashed arrow returns the new state to Plan, re-planning every 0.1 s. Plan and Act are grouped as one episode of 70 MPC steps. After the episode, 70 new transitions go to the Dataset of transitions, which is used to refit the model once per episode." caption="The inner loop is ordinary receding-horizon MPC, run every 0.1 s with the current model. The outer loop is Dyna (Sutton, 1991): after each real episode, the new transitions are added to the dataset and the model is refitted." %}
 
+## The story version: a robot with five brains
+
+Before the technical version, here is the whole lesson as a story. Every
+character is a piece of the code:
+
+| In the story | In the code |
+|---|---|
+| **the robot**: a unicycle whose wheel always pulls it left, in a room with a sand patch it knows nothing about | `Unicycle`, with its hidden steering bias and sand |
+| **the diary**: every real move — where I was, what I did, where I ended up | the dataset of transitions \\((s\_t, a\_t, s\_{t+1})\\) |
+| **five brains**: each guesses what a move will do, and how unsure it is | the five neural networks, each predicting a mean and a variance |
+| **thoughts**: imagined 20-move futures | particles, rollouts or scenarios |
+| **the coach**: writes plans and picks the move | the CEM planner |
+| **the rulebook**: distance to the goal, effort, inside the pillar or not | `env.cost` and `env.violation` — formulas, not networks |
+
+The plot:
+
+1. **Wandering around.** Three episodes of smooth random moves fill the diary
+   with 210 entries.
+2. **Night school.** Each brain studies its own random photocopy of the diary
+   (the bootstrap) and learns a best guess, \\(\mu\\), and how unsure it is,
+   \\(\sigma^2\\).
+3. **The meeting before every move.** The coach writes 200 plans; every brain
+   thinks about every plan twice, with fresh dice at each step; the rulebook
+   grades each plan from its 10 thoughts; the coach keeps the best 20 and
+   refocuses — four rounds. Then the robot makes only the first move.
+4. **The real world answers.** The drift, the sand and a little jitter happen,
+   and the true result goes in the diary.
+5. **Day after day.** Eight cycles of night school and driving; the diary grows
+   to 770 entries.
+6. **Three robots compared** — the results further down.
+
+{% include learning_anim.liquid id="wm-story" script="wm-story" extra="wm-planner"
+   caption="The story, live. The robot drives with the real planner: before every move the coach runs four rounds of plans, and the coloured lines are the ten thoughts, two per brain; a thought that hits the pillar turns orange. Night school is a stand-in — each brain is the true robot with its own guess of the drift and the sand, and the guesses converge as the diary grows — where the real project trains five networks. Use “start at” to jump to a chapter. (Meetings here use 120 plans, and 60 in chapter 5, so the story runs smoothly in a browser.)" %}
+
+The moral: **brains disagreeing** means “we haven't seen this”, and it shrinks
+as the diary grows; **a brain's own unsureness** means “the world is noisy
+here”, and it never reaches zero. Learning happens only at night; meetings are
+only for imagining. The rest of the lesson tells the same story in the
+technical terms.
+
 ## Two robots
 
 Each robot has a true simulator that the learner never sees. The learner only
