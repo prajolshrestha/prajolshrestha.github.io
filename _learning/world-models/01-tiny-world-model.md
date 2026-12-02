@@ -62,8 +62,9 @@ The plot:
 
 The moral: **brains disagreeing** means “we haven't seen this”, and it shrinks
 as the diary grows; **a brain's own unsureness** means “the world is noisy
-here”, and it never reaches zero. Learning happens only at night; meetings are
-only for imagining. The rest of the lesson tells the same story in the
+here”, and it never reaches zero. But brains that agree are not proof: where
+none of them has been, they can all be wrong together. Learning happens only
+at night; meetings are only for imagining. The rest of the lesson tells the same story in the
 technical terms.
 
 ## Two robots
@@ -175,43 +176,71 @@ disagree, so the particles fan out: they are 10 scenarios of what might
 happen. From them the planner forms:
 
 - the **expected cost**: the average of the particles' costs;
-- the **probability of collision**: the fraction of particles that touch the
-  obstacle at any point in the horizon.
+- the **number of colliding particles**: how many of the 10 touch the
+  obstacle at any point in the horizon;
+- the **expected time in collision**: the average number of steps the
+  particles spend inside the obstacle.
 
-That fraction gives a **scenario chance constraint**,
-\\(\Pr(\text{collision}) \le \delta\\), enforced as a large penalty:
+The count gives a **scenario chance constraint**,
+\\(\Pr(\text{collision}) \le \delta\\), counted in whole particles: at most
+\\(\lfloor \delta P \rfloor\\) of the \\(P = 10\\) particles may collide. With 10
+particles, \\(\delta\\) only resolves in steps of 0.1, so the default
+\\(\delta = 0.05\\) means *no* particle may collide. The constraint becomes a
+penalty:
 
 ```python
-cost, p_viol = self.evaluate(obs, seqs)        # averages over the particles
-cost = cost + 1e3 * (p_viol > self.delta) + 10.0 * p_viol
+cost, p_viol, steps = self.evaluate(obs, seqs)          # averages over the particles
+excess = np.maximum(0.0, np.rint(p_viol * self.P) - self.max_viol)
+cost = cost + 1e3 * excess + 10.0 * steps
 elite = seqs[np.argsort(cost)[: self.ne]]
 ```
 
+In practice this ranks the candidates in order: first by the number of
+colliding particles above the allowance, then by the expected time in
+collision, and only then by the task cost. So when *every* candidate breaks the
+constraint, CEM still picks the safest one. And if the robot is already
+inside the obstacle, the time term points the way out.
+
 {% include learning_anim.liquid id="wm-score" script="wm-score" extra="wm-planner"
-   caption="Scoring one candidate, slowed down. Its 20 actions go to all five neural networks; particle p is pinned to network p mod 5, so each network rolls out two particles. Each particle's cost and collision come from the known formulas; the mean cost and the collision fraction p_viol give the score. With 10 particles a single collision makes p_viol = 0.1, already above δ = 0.05. The rollouts are computed live; in the browser the networks are stand-ins (see below)." %}
+   caption="Scoring one candidate, slowed down. Its 20 actions go to all five neural networks; particle p is pinned to network p mod 5, so each network rolls out two particles. Each particle's cost and collision come from the known formulas; the score adds 1000 for each colliding particle beyond the allowed ⌊δ·10⌋, plus 10 × the expected steps inside the obstacle. With δ = 0.05 the allowance is zero, so a single collision already costs 1000. The rollouts are computed live; in the browser the networks are stand-ins (see below)." %}
 
 <div class="lrn-box" markdown="1">
-**A bug worth knowing about.** The first version of the planner built its
-particle batch candidate by candidate — all 10 particles of candidate 0, then
-all 10 of candidate 1 — and then cut the batch into 5 contiguous blocks, one
-per network. So every particle of a candidate went to the *same* network:
-candidates 0–39 to network 0, 40–79 to network 1, and so on. Network
-disagreement never reached the expected cost or the chance constraint, and CEM
-could favour candidates that happened to be scored by an optimistic network.
-The plots looked fine, because plotting scores a single candidate, whose 10
-particles do split two per network. The fix is a particle-major layout:
-particle \\(p\\) of *every* candidate goes to network \\(p \bmod 5\\). With it, the
-pendulum finishes upright from the third planned episode instead of the
-fifth, and its 30-step error falls from 0.008 to 0.003; the unicycle results barely move, within what one seed can resolve.
-The lesson: when particles are pinned to networks, test the assignment
-directly, not through a plot.
+**Three bugs worth knowing about.** A code review of the project found three
+bugs, and none of them made a plot look wrong:
+
+- **Particles on the wrong networks.** The first planner built its particle
+  batch candidate by candidate, then cut the batch into 5 contiguous blocks,
+  one per network. So all 10 particles of a candidate went to the *same*
+  network: candidates 0–39 to network 0, 40–79 to network 1, and so on.
+  Network disagreement never reached the score, and CEM could favour
+  candidates that happened to be scored by an optimistic network. The plots
+  looked fine, because plotting scores one candidate, whose particles do split
+  two per network. The fix assigns particle \\(p\\) of *every* candidate to
+  network \\(p \bmod 5\\). With it, the pendulum learned to swing up two
+  episodes sooner.
+- **A flat penalty picks the cheapest crash.** The first chance constraint
+  added a flat 1000 to every candidate that broke it. When *every* candidate
+  breaks it — say, with the obstacle dead ahead — all of them get the same
+  1000, and CEM picks the cheapest plan instead of the safest. Ranking by
+  excess collisions, then by time in collision, fixes it.
+- **Comparing a spread with the wrong error.** Spreads were compared with the
+  *mean* error length \\(\mathbb{E}\lVert e\rVert\\). A spread
+  \\(\sqrt{\operatorname{tr}\Sigma}\\) has to be compared with the *RMS* error
+  \\(\sqrt{\mathbb{E}\lVert e\rVert^2}\\); against the mean error, even a
+  perfectly calibrated 2-D model scores about 1.13 instead of 1. That bias,
+  plus a test set that only covered the training region, made the hybrid look
+  calibrated everywhere. The section on uncertainty below shows what remained
+  after the fix.
+
+The lesson: test the assignment of particles directly, score the infeasible
+case on purpose, and compare like with like.
 </div>
 
 Each CEM iteration rolls out 200 sequences × 10 particles × 20 steps, so one
 control step imagines about 160,000 transitions.
 
 {% include learning_anim.liquid id="wm-planner" script="wm-planner"
-   caption="The planner running live. Orange: the 10 imagined futures of the plan it has just chosen; blue: what the real robot did. With the textbook model, every particle agrees, the plan grazes the obstacle, and the steering bias pushes the real robot into it. With a learned residual, the particles spread, the chance constraint keeps them clear, and the robot passes. Try δ = 1, which switches off the hard constraint. (In the browser the neural networks are stand-ins, not trained networks: each is the true robot with perturbed sand and bias parameters, perturbed more with little data.)" %}
+   caption="The planner running live. Orange: the 10 imagined futures of the plan it has just chosen; blue: what the real robot did. With the textbook model, every particle agrees, the plan grazes the obstacle, and the steering bias pushes the real robot into it. With a learned residual, the particles spread, the chance constraint keeps them clear, and the robot passes. Try δ = 1: the hard constraint is off, but the time-in-collision term still keeps the particles clear. (In the browser the neural networks are stand-ins, not trained networks: each is the true robot with perturbed sand and bias parameters, perturbed more with little data.)" %}
 
 ### The whole loop, with the numbers
 
@@ -245,30 +274,32 @@ action, and the dataset \\(D\\) growing row by row.
 ## Results
 
 Each unicycle run starts with 3 episodes of smooth random actions and then
-runs 8 planned episodes of 7 s, refitting the model before each one (seed 0):
+runs 8 planned episodes of 7 s, refitting the model before each one (seed 0).
+Errors are RMS open-loop prediction errors. "Near the start" uses test
+trajectories that begin where the training episodes begin; "anywhere" uses
+test trajectories that begin anywhere in the arena, so 14 % of their states
+are in the sand and 14 % near the obstacle.
 
-| Planner's model | Episodes reaching the goal | Episodes with a collision | 1-step error | 30-step error |
-|---|---|---|---|---|
-| textbook model, no learning | 8/8 | **5/8** | 0.035 | **1.23** |
-| pure learned ensemble | 6/8 | 3/8 (the first three) | 0.0036 | 0.043 |
-| hybrid: textbook + learned residual | 7/8 | **0/8** | 0.0038 | **0.038** |
+| Planner's model | Reached goal | Episodes with a collision | 1-step error | 30-step error, near the start | 30-step error, anywhere |
+|---|---|---|---|---|---|
+| textbook model, no learning | 8/8 | **6/8** | 0.035 | 1.24 | 1.25 |
+| pure learned ensemble | 8/8 | 2/8 (the 1st and 5th) | 0.0058 | 0.064 | 0.63 |
+| hybrid: textbook + learned residual | 8/8 | **0/8** | 0.0039 | 0.066 | 0.38 |
 
-The textbook planner plans a path *around* the obstacle every time and then
-drives *through* it, because it does not know about the bias. All five of its
-"networks" are the same model, so its particles never spread: it sees a
-collision probability of exactly 0 or 1, and nothing in between to be careful
-about. The pure ensemble collides in its first three planned episodes, while its
-data is still thin, then stops. The hybrid never collides. It misses the goal only in the first planned
-episode, after three random ones.
+The textbook planner plans a path *around* the obstacle and then drives
+*through* it in 6 of 8 episodes, because it does not know about the bias. All
+five of its "networks" are the same model, so its particles never spread: it
+sees a collision probability of exactly 0 or 1, and nothing in between to be
+careful about. The pure ensemble collides twice. The hybrid never collides.
 
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-nominal.png" class="img-fluid rounded z-depth-1" alt="Three panels for the textbook-model planner: an episode cost that falls and rises again; the last episode's path, which takes the low route past the sand patch and runs through the red obstacle disc while the single imagined trajectory runs straight; and a 30-step prediction error rising to about 1.2, far above the dotted noise floor." caption="Textbook model only. Middle: the last episode takes the low route past the sand and drives through the obstacle." %}
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-nominal.png" class="img-fluid rounded z-depth-1" alt="Four panels for the textbook-model planner: an episode cost that is high in the six colliding episodes; the last episode, one of the two without a collision, passing just above the obstacle while the single imagined trajectory runs straight; and two log-scale panels of RMS prediction error, near the start and anywhere, both rising to about 1.2 at 30 steps, far above a dotted noise floor." caption="Textbook model only. Second panel: the last episode, one of only two without a collision; its one imagined future runs straight while the real robot curves left. Right: the error reaches 1.2 by 30 steps, near the start and anywhere alike." %}
   </div>
 </div>
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Three panels for the hybrid planner: an episode cost between 156 and 163; the last episode's path curving up and around the far side of the obstacle from the sand, with a narrow bundle of imagined particles at the start; and, on a log scale, the real prediction error and the total predicted spread rising together to about 0.03–0.04, with the network disagreement alone well below and a dotted true-noise floor." caption="Textbook model plus learned residual. Middle: the last episode goes around the side of the obstacle away from the sand. Right: the total predicted spread (green) tracks the real error (blue); the networks' disagreement alone (orange) is far below it." %}
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid.png" class="img-fluid rounded z-depth-1" alt="Four panels for the hybrid planner: the episode cost of each planned episode; the last episode's path curving around the far side of the obstacle from the sand; near the start, the total predicted spread tracking the RMS error up to about 22 steps, after which the error pulls away; anywhere, the error rising to about 0.38, several times above the predicted spread." caption="Textbook model plus learned residual. Third panel, near the start: the total predicted spread (green) tracks the real error (blue) for about 22 steps. Fourth panel, anywhere in the arena: the error is 3–7 times the spread." %}
   </div>
 </div>
 
@@ -277,7 +308,7 @@ two planned ones — 500 transitions, 25 s of experience — the third planned
 episode already swings up, and from then on the pendulum finishes every
 episode upright: 6 of the 8 planned episodes.
 
-{% include figure.liquid loading="lazy" path="assets/img/learning/world-models/pendulum-pe.png" class="img-fluid rounded z-depth-1" alt="Three panels for the pendulum: episode cost dropping from about 620 to about 365 by iteration 2, with one lower episode at iteration 3; the last episode's angle from upright, which pumps through two swings and settles at zero after about 4 s; and, on a log scale, the total predicted spread lying well above the real prediction error at every horizon." caption="Pendulum swing-up learned from scratch. Middle: two pumping swings, then balance at the top from about 4 s. Right: the predicted spread (green) is several times the real error." %}
+{% include figure.liquid loading="lazy" path="assets/img/learning/world-models/pendulum-pe.png" class="img-fluid rounded z-depth-1" alt="Four panels for the pendulum: episode cost dropping sharply at iteration 2; the last episode's angle from upright, pumping swings and then balance; near the start, the predicted spread well above the small real error; anywhere, the real error rising to about 0.9 while the spread stays far below it." caption="Pendulum swing-up learned from scratch. Third panel: near its data, the predicted spread is 3–5 times the real error, too cautious. Fourth panel: from arbitrary states the error is up to 8 times the spread, overconfident." %}
 
 ## Errors compound
 
@@ -285,52 +316,72 @@ A model that is wrong by a little at every step is wrong by a lot after many.
 Run each model open loop for \\(H\\) steps on fresh trajectories and compare
 with what really happened:
 
-{% include learning_plot.liquid id="wm_compounding_error" caption="Open-loop prediction error against horizon on the unicycle. The textbook model's error grows almost linearly; the learned models' errors are about 30× smaller at 30 steps." %}
+{% include learning_plot.liquid id="wm_compounding_error" caption="RMS open-loop error on the unicycle. Near the start, where it was trained, the hybrid's 30-step error is 19× smaller than the textbook model's. Anywhere in the arena it is only about 3× smaller." %}
 
 Almost all of the textbook model's error is heading. The bias turns the robot
 0.035 rad per step without the model knowing, so after 30 steps the predicted
 heading is off by 1.05 rad (60°). On the unit circle that is a chord of 1.0 in
 \\((\cos\theta, \sin\theta)\\) alone, and the position error is added on top.
 
-The learned models' 1-step errors, 0.0036 and 0.0038, are as small as they can
-get. The real robot's position noise is 0.003 per axis, which gives an
-expected error of \\(0.003\sqrt{\pi/2} \approx 0.0038\\) for a perfect
-model. Over the 20-step planning horizon, both learned models stay within
-0.025.
+Near the start, the hybrid's 1-step error, 0.0039, is as small as it can get.
+The robot's position noise is 0.003 per axis, so even a perfect model has an
+RMS error of about \\(0.003\sqrt{2} \approx 0.0042\\). The pure ensemble's is
+0.0058. Over the 20-step planning horizon, the hybrid's error stays within
+0.021.
+
+### Off the training path
+
+Started anywhere in the arena, the hybrid's 30-step error is 0.38, six times
+its error near the start. It has learned the steering bias, which acts
+everywhere. It has not learned the sand, because the planner steers around
+the sand, so the diary has almost no sand in it. A learned model is only as
+good as the data the robot collected, and the robot collects data only where
+its own planner sends it.
 
 ## Can you trust the uncertainty?
 
 A chance constraint is only as good as the probabilities it is given. If the
-particles spread less than reality, \\(\delta = 0.05\\) is a promise the
-planner cannot keep. So compare the ensemble's predicted spread with its
-actual error, horizon by horizon:
+particles spread less than reality, \\(\delta\\) is a promise the planner
+cannot keep. So compare the predicted spread with the actual error, horizon by
+horizon. The spread must be measured the way the planner uses it: roll out
+*sampled* particles, each following its network and drawing from that
+network's own noise. Then compare the spread
+\\(\sqrt{\operatorname{tr}\Sigma}\\) with the RMS error, so that a calibrated
+model scores exactly 1:
 
-{% include learning_plot.liquid id="wm_spread_ratio" caption="Spread divided by real error. Counting both kinds of uncertainty, the unicycle hybrid stays within 0.76–1.10 at every horizon. The networks' disagreement alone would read as 2–8× overconfident. The noise-free pendulum's ensemble is 3–6.5× too cautious." %}
+{% include learning_plot.liquid id="wm_spread_ratio" caption="Total predicted spread divided by RMS error. Near the start, the hybrid is calibrated for about 22 steps (0.89–1.19), then drops to 0.38. Anywhere in the arena, its spread covers only 14–30 % of its error, and the pendulum's as little as 12 %." %}
 
-The spread has to be measured the way the planner uses it: roll out
-*sampled* particles, each following its network and drawing from that network's
-\(\sigma\_e\), and compare their spread with the real error. Two lessons come
-out of it:
+Three lessons:
 
-- **Count both kinds of uncertainty.** Measured as the disagreement between
-  the networks' *mean* predictions alone — epistemic uncertainty only — the
-  hybrid's spread is 0.13–0.58 of its real error, which reads as badly
-  overconfident. But the real error also contains the robot's noise, which
-  builds up like a random walk (the dotted noise floor in the figures above).
-  With the networks' learned noise included, the ratio is 0.76–1.10 at every
-  horizon for the hybrid — slightly overconfident beyond about 22 steps — and
-  0.87–1.51 for the pure ensemble, which is somewhat cautious at medium
-  horizons: both close to calibrated. The learned \(\sigma\_e\) has found the true noise level.
-- **The pendulum's ensemble is too cautious.** Its simulator has no noise at
-  all, yet each network learned some, and the networks also disagree more than
-  they are wrong. Together the predicted spread is 3.1–6.5 times the real
-  error. A cautious model makes a chance-constrained planner timid, and since
-  the ratio changes with the horizon, no single scale factor fixes it exactly.
+- **Near its data, the hybrid is calibrated for about two seconds.** Up to 22
+  steps the ratio stays between 0.89 and 1.19, which covers the 20-step
+  planning horizon. Beyond that the error grows faster than the spread, and
+  the ratio falls to 0.38 at 30 steps. The pure ensemble is overconfident even
+  near the start, at 0.54–0.82.
+- **Off the training path, every learned model is overconfident.** Anywhere
+  in the arena the hybrid's ratio is 0.14–0.30 and the pure ensemble's
+  0.52–0.77. The pendulum's falls to 0.12, so its error there is up to 8 times
+  its spread. The networks agree with each other, because they extrapolate
+  from the same data in the same way, and agreement reads as confidence: the
+  ensemble does not know that it does not know. A chance constraint built on
+  this spread would be fooled exactly where it matters, in the sand and next
+  to the obstacle.
+- **A raw ensemble can be wrong in both directions.** Near its data, the
+  pendulum's spread is 3.4–5.5 times its error, too cautious, which makes a
+  chance-constrained planner timid. Away from its data it is overconfident.
+  No single scale factor fixes both.
 
-The rule: before a chance constraint can be trusted, measure the
-calibration on held-out data, and correct it if needed. One simple
-correction is to scale the spread by a factor \\(c\\), chosen so that 90 % of
-real errors fall inside \\(c\\) times the spread (split conformal prediction).
+The remedies are as much about data as about models:
+
+1. **Collect data where the robot will go**, for example by rewarding the
+   planner for visiting states where the networks disagree.
+2. **Calibrate on the states the planner actually visits.** Scale the spread
+   by a factor \\(c\\), chosen so that 90 % of real errors on held-out
+   trajectories fall inside \\(c\\) times the spread (split conformal
+   prediction), and re-check it as the visited states change.
+3. **Check for distribution shift before trusting the spread.** If the
+   current state looks unlike the training data, treat the spread as a lower
+   bound, not an estimate.
 
 ## Why the uncertainty changes the plan
 
@@ -342,17 +393,16 @@ change the optimal input: the spread adds a constant that no input can affect.
 Here, two of those assumptions break:
 
 - **The spread depends on the actions.** Each neural network responds
-  differently to different actions, most of all in regions they were not
-  trained on, so some plans make the particles fan out and others keep them
-  tight. A plan through well-explored states has low epistemic uncertainty,
-  and the planner can tell.
-- **There is a chance constraint.** A penalty on the fraction of particles
-  that collide depends on the whole distribution, not just its mean.
+  differently to different actions, so some plans make the particles fan out
+  and others keep them tight. In principle, a plan through well-explored states
+  has lower epistemic uncertainty, and the planner can tell. The section above
+  shows the limit: far from the data, the networks can agree and all be wrong.
+- **There is a chance constraint.** A penalty on the number of colliding
+  particles depends on the whole distribution, not just its mean.
 
-Both let the risk term change the decision. In the last episodes shown above,
-the hybrid goes around the side of the obstacle away from the sand, while the
-textbook planner, which never doubts itself, takes the low route past the sand
-and collides.
+Both let the risk term change the decision. The textbook planner, whose
+particles never disagree, collided in 6 of 8 episodes; the hybrid, whose
+particles spread where it has learned to be unsure, in none.
 
 ## In stochastic MPC terms
 
@@ -361,7 +411,7 @@ and collides.
 | nominal model + learned residual | `--model hybrid`: textbook unicycle + ensemble residual |
 | covariance propagation along the horizon | 10 particles, each pinned to one neural network |
 | expected cost, e.g. \\(\bar{x}^\top Q \bar{x} + \operatorname{tr}(Q P)\\) | average of the particles' costs |
-| chance constraint via a tightened bound (\\(\gamma = 1.645\\) for 95 %) | fraction of colliding particles \\(\le \delta\\) |
+| chance constraint via a tightened bound (\\(\gamma = 1.645\\) for 95 %) | at most \\(\lfloor \delta P \rfloor\\) colliding particles |
 | SQP with real-time iterations, horizon \\(N\\) | CEM, horizon \\(H = 20\\) |
 
 The sampling version is slower and noisier than a well-tuned SQP. But it needs
@@ -392,15 +442,16 @@ python run.py --env unicycle --model hybrid    # also: --model pe, --model nomin
 
 - **Mean versus samples.** Plan with mean predictions only (`--mean_only`) and
   count collisions. What does ignoring the uncertainty cost?
-- **Choose δ.** Compare `--no_cc`, `--delta 0.01` and `--delta 0.2`: how do
-  path length and collisions trade off? The live animation above lets you try
+- **Choose δ.** With 10 particles, compare `--delta 0.05` (no particle may
+  collide), `--delta 0.1` (one may) and `--delta 0.2` (two may): how do path
+  length and collisions trade off? The live animation above lets you try
   this in the browser first.
 - **Ensemble size.** Run `--ensemble 1 --particles 10` against the default 5.
   What happens to the spread curve when there is no one to disagree with?
-- **Calibrate.** For the pendulum, find the scale \\(c\\) that puts 90 % of
-  held-out errors inside \\(c\\) times the total spread, plan with the
-  calibrated spread, and see whether the swing-up gets faster. Why did the
-  networks learn noise that the simulator does not have?
+- **Calibrate.** For the hybrid unicycle, find the scale \\(c\\) that puts
+  90 % of held-out errors inside \\(c\\) times the total spread, once on
+  trajectories near the start and once anywhere in the arena. How different
+  are the two scales, and which one should a chance-constrained planner use?
 - **Dead time.** Delay the unicycle's actions by 3 steps (0.3 s) and watch the
   model fail. Then feed the last 3 actions in as extra inputs. Lesson 3,
   PlaNet, learns a recurrent state that handles this by itself.

@@ -5,7 +5,8 @@
  * member p mod 5 (the fixed, particle-major layout), so every member scores
  * every candidate. Each particle adds its member's sampled noise. The mean of
  * the particles' costs is the expected cost; the fraction that touch the
- * obstacle is p_viol; the score adds 1000 if p_viol > delta, plus 10 * p_viol.
+ * obstacle is p_viol; the score adds 1000 for every colliding particle beyond
+ * the allowed floor(delta * 10), plus 10 x the expected steps inside the obstacle.
  *
  * The rollouts are real: they use the same stand-in ensemble as the planner
  * animation above (wm-planner.js, loaded first, provides window.WMCore).
@@ -35,21 +36,22 @@
     }
     var parts = [];
     for (var q = 0; q < P; q++) {
-      var m = s.members[q % E], x = START[0], y = START[1], th = START[2], c = 0, hit = false, path = [[x, y]];
+      var m = s.members[q % E], x = START[0], y = START[1], th = START[2], c = 0, hit = false, ns = 0, path = [[x, y]];
       for (t = 0; t < H; t++) {
         var n = W.stepModel(m, x, y, th, seq[t][0], seq[t][1], [m.noise * W.gauss(r), m.noise * W.gauss(r)]);
         x = n[0]; y = n[1]; th = n[2];
         c += Math.pow(x - W.GOAL[0], 2) + Math.pow(y - W.GOAL[1], 2) + 0.01 * seq[t][0] * seq[t][0] + 0.001 * seq[t][1] * seq[t][1];
-        if (W.hits(x, y)) hit = true;
+        if (W.hits(x, y)) { hit = true; ns++; }
         path.push([x, y]);
       }
-      parts.push({ member: q % E, cost: c, hit: hit, path: path });
+      parts.push({ member: q % E, cost: c, hit: hit, steps: ns, path: path });
     }
     var mean = parts.reduce(function (a, b) { return a + b.cost; }, 0) / P;
     var nh = parts.filter(function (b) { return b.hit; }).length;
-    var pv = nh / P;
+    var pv = nh / P, steps = parts.reduce(function (a, b) { return a + b.steps; }, 0) / P;
+    var allowed = Math.floor(p.delta * P + 1e-9), excess = Math.max(0, nh - allowed);
     s.k++;
-    s.cand = { seq: seq, parts: parts, mean: mean, nh: nh, pv: pv, pen: pv > p.delta, score: mean + (pv > p.delta ? 1000 : 0) + 10 * pv };
+    s.cand = { seq: seq, parts: parts, mean: mean, nh: nh, pv: pv, steps: steps, allowed: allowed, excess: excess, pen: excess > 0, score: W.ccScore(mean, nh, steps, p.delta) };
     s.i = 0;
   }
 
@@ -101,10 +103,10 @@
         var q = c.parts[i - 1];
         return "Particle p" + (i - 1) + " → network " + (i - 1) + " mod 5 = " + q.member + ": the same 20 actions through neural network " + q.member + ", plus its sampled noise ε. Cost " + q.cost.toFixed(2) + (q.hit ? ", touches the obstacle ✕" : ", clear ✓");
       }
-      if (i === P + 1) return "Expected cost = mean over the 10 particles = " + c.mean.toFixed(2) + ";  p_viol = " + c.nh + "/10 = " + c.pv.toFixed(1);
+      if (i === P + 1) return "Expected cost = mean over the 10 particles = " + c.mean.toFixed(2) + ";  colliding particles " + c.nh + "/10;  expected steps inside the obstacle " + c.steps.toFixed(1);
       return c.pen
-        ? "p_viol = " + c.pv.toFixed(1) + " > δ = " + p.delta.toFixed(2) + ": +1000 penalty. CEM will almost surely drop this candidate when it keeps the 20 lowest of 200."
-        : "p_viol = " + c.pv.toFixed(1) + " ≤ δ = " + p.delta.toFixed(2) + ": no penalty, score = mean cost + 10 · p_viol. With 10 particles, any collision at all exceeds δ = 0.05.";
+        ? c.nh + " colliding particles, " + c.allowed + " allowed (⌊δ·10⌋ with δ = " + p.delta.toFixed(2) + "): +1000 × " + c.excess + ". Fewer excess collisions always rank first, so even when every plan collides the safest one wins."
+        : "At most ⌊δ·10⌋ = " + c.allowed + " colliding particles allowed: no penalty. With δ = 0.05 the allowance is zero, so a single collision already costs 1000.";
     },
     draw: function (ctx, s, p, C, d) {
       var MC = memberColors(C), c = s.cand, i = s.i, w = d.w, h = d.h;
@@ -129,17 +131,17 @@
         LA.text(ctx, "mean cost", x, y, C.ink, bold);
         LA.text(ctx, "Σ cost / " + (shown || "n"), x, y + 18, C.muted, mono);
         LA.text(ctx, shown ? "= " + (sum / shown).toFixed(2) : "= …", x, y + 34, i > P ? C.ink : C.muted, mono);
-        LA.text(ctx, "p_viol", x, y + 60, C.ink, bold);
+        LA.text(ctx, "collisions", x, y + 60, C.ink, bold);
         LA.text(ctx, "#✕ / " + (shown || "n"), x, y + 78, C.muted, mono);
         LA.text(ctx, shown ? "= " + nh + "/" + shown + " = " + (nh / shown).toFixed(2) : "= …", x, y + 94, nh ? C.orange : i > P ? C.ink : C.muted, mono);
       }
       function scoreText(x, y) {
         LA.text(ctx, "score", x, y, C.ink, bold);
         LA.text(ctx, "mean cost", x, y + 18, C.muted, mono);
-        LA.text(ctx, "+ 1000·[p_viol > δ]", x, y + 34, C.muted, mono);
-        LA.text(ctx, "+ 10·p_viol", x, y + 50, C.muted, mono);
+        LA.text(ctx, "+ 1000·max(0, n✕−⌊10δ⌋)", x, y + 34, C.muted, mono);
+        LA.text(ctx, "+ 10·E[steps inside]", x, y + 50, C.muted, mono);
         if (i >= LAST) {
-          LA.text(ctx, c.mean.toFixed(2) + (c.pen ? " + 1000" : " + 0") + " + " + (10 * c.pv).toFixed(0), x, y + 76, C.ink, mono);
+          LA.text(ctx, c.mean.toFixed(2) + " + " + 1000 * c.excess + " + " + (10 * c.steps).toFixed(1), x, y + 76, C.ink, mono);
           LA.text(ctx, "= " + c.score.toFixed(2), x, y + 96, c.pen ? C.orange : C.green, "bold 13px monospace");
         } else {
           LA.text(ctx, "…", x, y + 76, C.muted, mono);

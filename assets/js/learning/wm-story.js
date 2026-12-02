@@ -40,27 +40,28 @@
     });
   }
   function rollout(s, st, seq, m, noisy) {
-    var x = st[0], y = st[1], th = st[2], c = 0, hit = false, path = [[x, y]];
+    var x = st[0], y = st[1], th = st[2], c = 0, hit = false, ns = 0, path = [[x, y]];
     for (var t = 0; t < H; t++) {
       var a = seq[t];
       var n = W.stepModel(m, x, y, th, a[0], a[1], noisy ? [m.noise * W.gauss(s.rand), m.noise * W.gauss(s.rand)] : null);
       x = n[0]; y = n[1]; th = n[2];
       c += Math.pow(x - W.GOAL[0], 2) + Math.pow(y - W.GOAL[1], 2) + 0.01 * a[0] * a[0] + 0.001 * a[1] * a[1];
-      if (W.hits(x, y)) hit = true;
+      if (W.hits(x, y)) { hit = true; ns++; }
       path.push([x, y]);
     }
-    return { cost: c, hit: hit, path: path };
+    return { cost: c, hit: hit, steps: ns, path: path };
   }
   function grade(s, st, seq) {
-    var cs = 0, nh = 0, th = [];
+    var cs = 0, nh = 0, ns = 0, th = [];
     for (var j = 0; j < P; j++) {
       var r = rollout(s, st, seq, s.members[j % E], true);
       cs += r.cost;
       if (r.hit) nh++;
+      ns += r.steps;
       th.push({ brain: j % E, path: r.path, hit: r.hit, cost: r.cost });
     }
     var pv = nh / P;
-    return { mean: cs / P, pv: pv, score: cs / P + (pv > 0.05 ? 1000 : 0) + 10 * pv, thoughts: th };
+    return { mean: cs / P, pv: pv, score: W.ccScore(cs / P, nh, ns / P, 0.05), thoughts: th };
   }
   // The coach's meeting: CEM. With `story`, keep what the detailed scene shows.
   function meeting(s, st, warm, pop, story) {
@@ -332,9 +333,9 @@
       LA.cell(ctx, rx, ry, side, side, C.face, C.grid, "", C.ink);
       if (ch === 6 || ch === 7) {
         var rows = [
-          ["textbook only", "always sure, never learns the drift", "8/8", "5/8"],
-          ["five brains", "learn everything from the diary", "6/8", "3/8"],
-          ["textbook + five brains", "learn only what the textbook misses", "7/8", "0/8"],
+          ["textbook only", "always sure, never learns the drift", "8/8", "6/8"],
+          ["five brains", "learn everything from the diary", "8/8", "2/8"],
+          ["textbook + five brains", "learn only what the textbook misses", "8/8", "0/8"],
         ];
         if (ch === 6) {
           LA.text(ctx, "reached goal   crashed", rx + side - 12, ry + 30, C.muted, "11px sans-serif", "right");
@@ -354,11 +355,12 @@
             ["Brains disagreeing", "means “we haven't seen this”.", "It shrinks as the diary grows."],
             ["A brain's own unsureness", "means “the world is noisy here”.", "It never reaches zero."],
             ["Ten thoughts per plan", "ask “how often would this crash?”,", "not “would the average future crash?”."],
+            ["But brains agreeing", "is no proof: off the path they never drove,", "they can all be wrong together."],
             ["Learning only at night,", "imagining only in meetings.", ""],
           ];
           lines.forEach(function (l, i) {
             if (f < i * 10) return;
-            var yy = ry + 36 + i * (side - 50) / 4;
+            var yy = ry + 36 + i * (side - 50) / 5;
             LA.text(ctx, l[0], rx + 18, yy, C.ink, "bold 13px sans-serif");
             LA.text(ctx, l[1], rx + 18, yy + 18, C.ink, "12px sans-serif");
             LA.text(ctx, l[2], rx + 18, yy + 34, C.muted, "12px sans-serif");

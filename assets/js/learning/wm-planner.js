@@ -6,9 +6,10 @@
  *
  * Every control step runs CEM over 20-step action sequences. Each candidate is
  * rolled out by 10 particles, particle k pinned to ensemble member k mod 5; the
- * score is the mean cost over particles plus 1000 if more than a fraction delta
- * of them hit the obstacle (the scenario chance constraint) plus 10 x that
- * fraction. Only the first action is executed, then it re-plans.
+ * score is the mean cost over particles, plus 1000 for every colliding particle
+ * beyond the allowed floor(delta * 10) (the scenario chance constraint, counted in
+ * whole particles), plus 10 x the expected number of steps spent inside the
+ * obstacle - so even when no plan is feasible, the safest one still ranks first. Only the first action is executed, then it re-plans.
  *
  * The ensemble members here are stand-ins, not trained networks: each is the
  * true robot with its sand and bias parameters perturbed, by more when the
@@ -82,11 +83,18 @@
   }
 
   // Roll a batch of sequences out under every particle: mean cost, violation fraction.
+  // Chance-constraint score (planner.py, act): rank by excess colliding
+  // particles, then by expected steps in violation, then by task cost.
+  function ccScore(cost, nViol, steps, delta) {
+    var allowed = Math.floor(delta * P + 1e-9);
+    return cost + 1e3 * Math.max(0, nViol - allowed) + 10 * steps;
+  }
+
   function evaluate(st, seqs, members, rand, record) {
     var K = seqs.length, nP = members.length === 1 ? 1 : P;
-    var cost = new Float64Array(K), pv = new Float64Array(K), traj = record ? [] : null;
+    var cost = new Float64Array(K), pv = new Float64Array(K), stp = new Float64Array(K), traj = record ? [] : null;
     for (var q = 0; q < K; q++) {
-      var c = 0, nv = 0, seq = seqs[q];
+      var c = 0, nv = 0, ns = 0, seq = seqs[q];
       for (var j = 0; j < nP; j++) {
         var m = members[j % members.length];
         var x = st[0], y = st[1], th = st[2], hit = false, path = record ? [[x, y]] : null;
@@ -97,7 +105,7 @@
           x = n[0]; y = n[1]; th = n[2];
           var gx = x - GOAL[0], gy = y - GOAL[1];
           c += gx * gx + gy * gy + 0.01 * v * v + 0.001 * w * w;
-          if (hits(x, y)) hit = true;
+          if (hits(x, y)) { hit = true; ns++; }
           if (record) path.push([x, y]);
         }
         if (hit) nv++;
@@ -105,8 +113,9 @@
       }
       cost[q] = c / nP;
       pv[q] = nv / nP;
+      stp[q] = ns / nP;
     }
-    return { cost: cost, pv: pv, traj: traj };
+    return { cost: cost, pv: pv, steps: stp, traj: traj };
   }
 
   // One CEM solve, warm-started from the previous plan (planner.py: act()).
@@ -124,7 +133,7 @@
       }
       var ev = evaluate(st, seqs, members, rand, false);
       var score = [];
-      for (q = 0; q < POP; q++) score.push([ev.cost[q] + (ev.pv[q] > delta ? 1e3 : 0) + 10 * ev.pv[q], q]);
+      for (q = 0; q < POP; q++) score.push([ccScore(ev.cost[q], Math.round(ev.pv[q] * P), ev.steps[q], delta), q]);
       score.sort(function (a, b) { return a[0] - b[0]; });
       for (t = 0; t < H; t++) {
         for (var i = 0; i < 2; i++) {
@@ -172,7 +181,7 @@
   var core = {
     newEpisode: newEpisode, tick: tick, T: T, H: H, P: P, E: E, DT: DT, GOAL: GOAL,
     OBST: OBST, OBS_R: OBS_R, ROBOT_R: ROBOT_R, SAND: SAND, SAND_R: SAND_R, LO: LO, HI: HI,
-    seeded: seeded, gauss: gauss, stepModel: stepModel, hits: hits, makeMembers: makeMembers,
+    seeded: seeded, gauss: gauss, stepModel: stepModel, hits: hits, makeMembers: makeMembers, ccScore: ccScore,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = core;
   if (typeof window !== "undefined") window.WMCore = core;

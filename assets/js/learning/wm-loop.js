@@ -74,7 +74,7 @@
   function evaluate(s, st, seqs, keep) {
     var out = [];
     for (var q = 0; q < seqs.length; q++) {
-      var cs = 0, nh = 0, rows = [];
+      var cs = 0, nh = 0, ns = 0, rows = [];
       for (var j = 0; j < P; j++) {
         var m = s.members[j % E], x = st[0], y = st[1], th = st[2], c = 0, hit = false, path = keep ? [[x, y]] : null, first = null;
         for (var t = 0; t < H; t++) {
@@ -83,14 +83,14 @@
           if (t === 0) first = n;
           x = n[0]; y = n[1]; th = n[2];
           c += Math.pow(x - W.GOAL[0], 2) + Math.pow(y - W.GOAL[1], 2) + 0.01 * a[0] * a[0] + 0.001 * a[1] * a[1];
-          if (W.hits(x, y)) hit = true;
+          if (W.hits(x, y)) { hit = true; ns++; }
           if (keep) path.push([x, y]);
         }
         cs += c;
         if (hit) nh++;
         if (q === 0 || keep) rows.push({ m: j % E, x: x, y: y, cost: c, hit: hit, path: path, first: first });
       }
-      out.push({ mean: cs / P, pv: nh / P, rows: rows });
+      out.push({ mean: cs / P, pv: nh / P, nh: nh, steps: ns / P, rows: rows });
     }
     return out;
   }
@@ -126,7 +126,7 @@
           s.line = 6;
           yield 2;
           s.line = 7;
-          s.scores = s.ev.map(function (e, i) { return { i: i, mean: e.mean, pv: e.pv, score: e.mean + (e.pv > p.delta ? 1000 : 0) + 10 * e.pv }; });
+          s.scores = s.ev.map(function (e, i) { return { i: i, mean: e.mean, pv: e.pv, nh: e.nh, pen: e.nh > Math.floor(p.delta * P + 1e-9), score: W.ccScore(e.mean, e.nh, e.steps, p.delta) }; });
           yield 2;
           s.line = 8;
           var order = s.scores.slice().sort(function (a, b) { return a.score - b.score; });
@@ -225,11 +225,11 @@
         rows.push({ t: j + "    net" + r.m + " " + f2(r.x) + "   " + f2(r.y) + (L === 6 ? "   " + r.cost.toFixed(2).padStart(6) + "   " + (r.hit ? "✕" : "✓") : ""), c: L === 6 && r.hit ? C.orange : C.ink });
       });
     } else if (L === 7) {
-      title = "d. score = mean cost + 1000·[p_viol > δ] + 10·p_viol   (200 rows)";
-      head = "seq   mean cost   p_viol    score";
+      title = "d. score = mean cost + 1000·max(0, n✕ − ⌊10δ⌋) + 10·E[steps inside]";
+      head = "seq   mean cost   n✕/10     score";
       for (q = 0; q < 8; q++) {
         var sc = s.scores[q];
-        rows.push({ t: "s" + q + "    " + sc.mean.toFixed(2).padStart(7) + "     " + sc.pv.toFixed(1) + "   " + sc.score.toFixed(2).padStart(8), c: sc.pv > p.delta ? C.orange : C.ink });
+        rows.push({ t: "s" + q + "    " + sc.mean.toFixed(2).padStart(7) + "     " + String(sc.nh).padStart(2) + "    " + sc.score.toFixed(2).padStart(8), c: sc.pen ? C.orange : C.ink });
       }
       rows.push({ t: "⋮", c: C.muted });
     } else if (L === 8) {
