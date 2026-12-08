@@ -291,6 +291,8 @@ The textbook planner plans a path *around* the obstacle and then drives
 five of its "networks" are the same model, so its particles never spread: it
 sees a collision probability of exactly 0 or 1, and nothing in between to be
 careful about. The pure ensemble collides twice. The hybrid never collides.
+Each of these episodes used a model that was still learning; the section on
+testing the frozen controller below checks the final models on their own.
 
 <div class="row mt-3">
   <div class="col-sm mt-3 mt-md-0">
@@ -383,6 +385,103 @@ The remedies are as much about data as about models:
    current state looks unlike the training data, treat the spread as a lower
    bound, not an estimate.
 
+## Did it really learn? Testing the frozen controller
+
+The results table above has a flaw. Each of the 8 training episodes was
+planned with a *different* model, one that was still improving. So "2 of 8
+episodes with a collision" mixes two questions: how fast does the robot learn,
+and how good is it at the end?
+
+To answer the second, save the final model and use it without any more
+training. Each run writes a checkpoint, `model.pt`, holding the networks'
+weights, the normalisers for their inputs and outputs, the run's settings and
+the training data. Reloading it and running the planning loop with
+`model.fit` removed is exactly what deploying the controller means. The test
+runs 10 fresh episodes from the training start, and 10 from *new* starts the
+robot has never driven from. For the unicycle that means anywhere in the arena
+except touching the obstacle or at the goal; for the pendulum, any angle and
+any speed.
+
+| Run, frozen final model | From the training start | From new starts |
+|---|---|---|
+| unicycle, textbook model | 10/10 goal, **6/10** with a collision | 10/10 goal, 1/10 with a collision |
+| unicycle, pure ensemble | 10/10 goal, 0/10 with a collision | 10/10 goal, 0/10 with a collision |
+| unicycle, hybrid | 10/10 goal, 0/10 with a collision | 10/10 goal, **1/10** with a collision |
+| pendulum, pure ensemble | 10/10 upright | 10/10 upright |
+
+<div class="row mt-3">
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-hybrid-test.png" class="img-fluid rounded z-depth-1" alt="Two maps for the frozen hybrid controller. Left, from the training start: ten nearly identical green paths curving left around the obstacle to the goal. Right, from ten new starts spread over the arena: nine green paths reach the goal; one red path starts below the sand at about (1.1, −0.2), drives north through the sand and touches the right edge of the obstacle before reaching the goal." caption="Frozen hybrid controller (green: reached the goal; red: collided). From the training start it never collides. From a new start below the sand, it drives straight through the sand, which its model never learned, and grazes the obstacle." %}
+  </div>
+</div>
+<div class="row mt-3">
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/learning/world-models/unicycle-nominal-test.png" class="img-fluid rounded z-depth-1" alt="Two maps for the frozen textbook-model controller. Left, from the training start: four green paths pass above the obstacle, six red paths take a low route through the sand and into the obstacle. Right, from new starts: nine green paths reach the goal and one red path from below the sand at about (1.1, −0.2) drives north through the sand into the obstacle." caption="Frozen textbook-model controller. From the training start, 6 of 10 episodes take the low route through the sand and collide. From new starts it collides once, from the same start below the sand as the hybrid." %}
+  </div>
+</div>
+
+Three lessons:
+
+- **The training numbers hold up for the final model.** The textbook planner
+  still collides in 6 of 10 episodes from the start; the hybrid and the pure
+  ensemble never collide. The pure ensemble's two training collisions came
+  from its early models.
+- **Off the training path, the unknown sand causes a real collision.** The
+  hybrid and the textbook planner both collide from the same new start, below
+  the sand at about \\((1.1, -0.2)\\). They drive north through the sand, and its
+  sideways slip pushes them west into the obstacle. The earlier section showed
+  that the hybrid never learned the sand and is overconfident there; here that
+  calibration number becomes a crash. (The pure ensemble crossed the sand on a
+  different line and got through. That is one start and one seed, so don't
+  read much into it.)
+- **Feedback forgives model error; constraints do not.** Away from its data,
+  the pendulum's spread is as little as 12 % of its error. Yet it swings up
+  from all 10 random starts, because re-planning every 0.1 s corrects each
+  error before it grows. A wrong prediction about *reaching* a goal costs a
+  little time; a wrong prediction about an obstacle costs a collision.
+
+{% include figure.liquid loading="lazy" path="assets/img/learning/world-models/pendulum-test.png" class="img-fluid rounded z-depth-1" alt="Two panels of the pendulum's angle from upright against time for the frozen controller. Left, from the hanging start: every run pumps once or twice and settles at zero by about 4 s. Right, from ten random angles and speeds: every run settles at zero, most within 2 s." caption="Frozen pendulum controller: upright at the end of all 20 test episodes, from the hanging start (left) and from random angles and speeds (right)." %}
+
+### Predict the next episode before training on it
+
+A model also needs a test set, and for a robot the right one is the *next*
+episode. After each real episode, before that episode goes into the training
+data, the model predicts it step by step. Hold out whole episodes, never
+random transitions: neighbouring steps are nearly identical, so a random split
+puts near-copies of every test point in the training set and the error looks
+better than it is.
+
+The table gives the negative log-likelihood (in normalised units, so it can be
+negative; lower is better) and the one-step RMS error:
+
+| Run | Held-out NLL, 1st planned episode | Held-out NLL, last 3 episodes | Training NLL, last 3 episodes | One-step RMS error, 1st → last episode |
+|---|---|---|---|---|
+| unicycle, textbook model | — | — | — | 0.035 → 0.035 (does not learn) |
+| unicycle, pure ensemble | 1799 | −5.7 to −6.3 | −5.8 to −6.2 | 0.049 → 0.0049 |
+| unicycle, hybrid | 575 | −4.3 to −4.6 | −4.4 to −4.6 | 0.0054 → 0.0045 |
+| pendulum, pure ensemble | 3652 | −7.4 to −9.3 | −8.1 to −9.4 | 0.108 → 0.0006 |
+
+The textbook model has no learned variance, so it has no NLL. What the table
+shows:
+
+- **The first planned episode is a distribution shift.** Its NLL is hundreds
+  to thousands, against about −4 to −9 on the training data. The warm-up data
+  came from random driving, and the planner immediately takes the robot
+  somewhere else.
+- **NLL sees overconfidence; RMS error cannot.** On that first episode the
+  hybrid's one-step error is only 0.0054, barely above the 0.0042 it reaches
+  later, so its mean prediction is right. Its NLL of 575 says that its \\(\sigma\\) is far
+  too small. The error divided by \\(\sigma\\) is what the NLL punishes.
+- **After that, held-out ≈ training.** The networks do not overfit.
+- **A spike marks trouble.** The pure ensemble's held-out NLL jumps to 38 in
+  the 5th episode, with a one-step error of 0.030, six times its usual value.
+  That is exactly the episode in which it spent 16 steps inside the obstacle.
+
+On a real robot the same check, computed one step behind, is a monitor for
+deployment: when the latest real transition is far less likely under the
+model than its training data was, the robot has left the region where its
+model, and the probabilities of its chance constraint, can be trusted.
+
 ## Why the uncertainty changes the plan
 
 The [stochastic MPC lesson](/learning/convex-optimization/10-stochastic-mpc/)
@@ -437,6 +536,10 @@ python run.py --env pendulum
 python run.py --env unicycle --model hybrid    # also: --model pe, --model nominal
 ```
 
+Each run saves its model to a checkpoint, `model.pt`. Adding `--eval_only`
+reloads it and runs only the frozen-controller test, with whatever planner
+settings you pass.
+
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
 
@@ -446,6 +549,9 @@ python run.py --env unicycle --model hybrid    # also: --model pe, --model nomin
   collide), `--delta 0.1` (one may) and `--delta 0.2` (two may): how do path
   length and collisions trade off? The live animation above lets you try
   this in the browser first.
+- **Deploy without the uncertainty.** Reload the hybrid's checkpoint with
+  `--eval_only --mean_only`, and again with `--eval_only --no_cc`, and run the
+  frozen-controller test. Which new starts now collide?
 - **Ensemble size.** Run `--ensemble 1 --particles 10` against the default 5.
   What happens to the spread curve when there is no one to disagree with?
 - **Calibrate.** For the hybrid unicycle, find the scale \\(c\\) that puts
