@@ -112,7 +112,7 @@ tracks:
       - title: World models
         slug: world-models
         summary: Robots that learn an internal simulator of the world, then imagine before they act.
-        lessons: 1
+        lessons: 2
         status: in progress
         available: true
       - title: Reinforcement learning

@@ -35,10 +35,10 @@ the plan is chosen.
 
 ### Roadmap
 
-Lesson 1 is written. The rest are coming soon, roughly in this order:
+Lessons 1 and 2 are written. The rest are coming soon, roughly in this order:
 
 1. **A tiny world model** — learn, imagine, plan (PETS from scratch)
-2. MBPO — when to trust your model
+2. **MBPO** — train a policy inside the world model, and when to trust it
 3. PlaNet — latent dynamics and planning from pixels
 4. DreamerV3 — learning behaviours in imagination
 5. TD-MPC2 — a decoder-free world model with MPPI and a learned value
