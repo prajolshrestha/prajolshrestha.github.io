@@ -1,0 +1,15 @@
+% Transform coding with the discrete Karhunen-Loeve transform.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+  \node[base] (x) at (0,0) {$\mathbf X$\\[-1pt]{\scriptsize $N$ numbers}};
+  \node[box={cPercept}{cPerceptFill}, minimum width=2.2cm] (q) at (2.9,0) {$\mathbf Q^H\mathbf X$};
+  \node[box={cPlan}{cPlanFill}, minimum width=2.6cm] (k) at (6.2,0) {keep the $K$\\strongest};
+  \node[box={groupline}{groupfill}, minimum width=2.0cm] (c) at (9.5,0) {channel};
+  \node[box={cPercept}{cPerceptFill}, minimum width=2.4cm] (r) at (12.7,0) {$\sum_{i\le K} W_i\,\mathbf q_i$};
+  \node[base] (y) at (15.5,0) {$\widehat{\mathbf X}$};
+  \draw[flow] (x)--(q); \draw[flow] (q)--(k); \draw[flow] (k)-- node[elabel, above=2pt] {$K$} (c); \draw[flow] (c)--(r); \draw[flow] (r)--(y);
+  \node[elabel] at (7.75,-1.4) {the receiver must know the basis vectors $\mathbf q_i$, so the statistics should not change often};
+\end{tikzpicture}
+\end{document}

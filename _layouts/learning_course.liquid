@@ -20,11 +20,26 @@ layout: default
     {{ content }}
 
     <h2>Lessons</h2>
-    <ol class="lrn-lessons">
+    {% comment %}
+      Lessons may carry `number` ("2.3.1", shown instead of the order), `chapter`
+      and `section`. A new heading is printed whenever one of the last two changes.
+    {% endcomment %}
+    {% assign chapter = "" %}
+    {% assign section = "" %}
+    <ol class="lrn-lessons{% if lessons[0].number %} lrn-numbered{% endif %}">
       {% for l in lessons %}
+        {% if l.chapter and l.chapter != chapter %}
+          {% assign chapter = l.chapter %}
+          {% assign section = "" %}
+          <li class="lrn-head"><h3>{{ l.chapter }}</h3></li>
+        {% endif %}
+        {% if l.section and l.section != section %}
+          {% assign section = l.section %}
+          <li class="lrn-head"><h4>{{ l.section }}</h4></li>
+        {% endif %}
         <li>
           <a href="{{ l.url | relative_url }}">
-            <span class="num">{{ l.order }}</span>
+            <span class="num">{{ l.number | default: l.order }}</span>
             <span class="txt">{{ l.title }}<small>{{ l.description }}</small></span>
           </a>
         </li>
@@ -42,7 +57,7 @@ layout: default
     <a class="prev" href="{{ '/learning/' | relative_url }}"><span class="dir">&larr; Back</span>All courses</a>
     {% if lessons.size > 0 %}
       {% assign first = lessons[0] %}
-      <a class="next" href="{{ first.url | relative_url }}"><span class="dir">Start &rarr;</span>{{ first.title }}</a>
+      <a class="next" href="{{ first.url | relative_url }}"><span class="dir">Start &rarr;</span>{% if first.number %}{{ first.number }} {% endif %}{{ first.title }}</a>
     {% endif %}
   </nav>
 </div>

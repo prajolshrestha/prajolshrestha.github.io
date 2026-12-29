@@ -38,6 +38,10 @@
   .lrn-lessons a:hover { color: var(--global-theme-color, #2a78d6); }
   .lrn-lessons .num { opacity: 0.55; font-variant-numeric: tabular-nums; min-width: 1.6rem; }
   .lrn-lessons .txt small { display: block; opacity: 0.7; }
+  .lrn-numbered .num { min-width: 3.1rem; }
+  .lrn-lessons li.lrn-head { border: 0; }
+  .lrn-lessons li.lrn-head h3 { margin: 2rem 0 0.2rem; }
+  .lrn-lessons li.lrn-head h4 { margin: 1.4rem 0 0.4rem; font-size: 1.05rem; opacity: 0.8; }
 
   .lrn-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); }
   .lrn-nav a {
@@ -52,6 +56,17 @@
   .lrn-src { margin-top: 1.5rem; font-size: 0.85rem; }
   .lrn-box { border-left: 3px solid var(--global-theme-color, #2a78d6); padding: 0.1rem 0 0.1rem 0.9rem; margin: 1.2rem 0; }
   .lrn-box.try { border-left-color: #eb6834; }
+  .lrn-box.take { border-left-color: #1baf7a; }
+
+  /* Robot examples: an icon drawn as a mask, so it follows the text colour. */
+  .lrn-robot { position: relative; border: 1px solid var(--global-divider-color); border-radius: 8px; padding: 0.8rem 1rem 0.1rem 4.4rem; margin: 0.9rem 0; min-height: 5.2rem; }
+  .lrn-robot::before {
+    content: ""; position: absolute; left: 0.75rem; top: 0.8rem; width: 2.9rem; height: 3.8rem;
+    background: var(--global-theme-color, #2a78d6);
+    -webkit-mask: var(--lrn-robot-icon) center top / contain no-repeat; mask: var(--lrn-robot-icon) center top / contain no-repeat;
+  }
+  .lrn-robot.uni { --lrn-robot-icon: url("{{ '/assets/img/learning/ssp/unicycle.svg' | relative_url }}"); }
+  .lrn-robot.hum { --lrn-robot-icon: url("{{ '/assets/img/learning/ssp/humanoid.svg' | relative_url }}"); }
 
   @media (max-width: 576px) {
     .lrn-grid { grid-template-columns: 1fr; }

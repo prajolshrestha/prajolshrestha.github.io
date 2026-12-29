@@ -1,0 +1,13 @@
+% Independence, uncorrelatedness and orthogonality: which implies which.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+  \node[box={cPercept}{cPerceptFill}, minimum width=4.1cm] (i) at (0,0) {\textbf{independent}\\[1pt]$f_{XY}(x,y)=f_X(x)\,f_Y(y)$};
+  \node[box={cControl}{cControlFill}, minimum width=4.1cm] (u) at (7.0,0) {\textbf{uncorrelated}\\[1pt]$\mathcal E\{XY\}=m_X m_Y$};
+  \node[box={cPlan}{cPlanFill}, minimum width=4.1cm] (o) at (7.0,-3) {\textbf{orthogonal}\\[1pt]$\mathcal E\{XY\}=0$};
+  \draw[flow] ([yshift=5pt]i.east) -- node[elabel, above=2pt] {always} ([yshift=5pt]u.west);
+  \draw[feedback] ([yshift=-7pt]u.west) -- node[elabel, below=2pt] {only if jointly normal} ([yshift=-7pt]i.east);
+  \draw[flow,{Stealth[round]}-{Stealth[round]}] (u.south) -- node[elabel, right=3pt] {the same thing if $m_X=0$ or $m_Y=0$} (o.north);
+\end{tikzpicture}
+\end{document}

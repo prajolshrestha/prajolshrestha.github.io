@@ -1,0 +1,29 @@
+% What an LTI system does to signals, correlations and spectra.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[lab/.style={base, font=\small}]
+  \node[elabel, anchor=east] at (-1.7,0) {signal};
+  \node[lab] (x) at (0,0) {$X[k]$};
+  \node[box={cPercept}{cPerceptFill}, minimum width=3cm] (h) at (5.0,0) {$h[k]$};
+  \node[lab] (y) at (10,0) {$Y[k]$};
+  \draw[flow] (x) -- (h); \draw[flow] (h) -- (y);
+
+  \node[elabel, anchor=east] at (-1.7,-2) {correlation};
+  \node[lab] (rx) at (0,-2) {$R_{XX}[\kappa]$};
+  \node[box={cPlan}{cPlanFill}, minimum width=2.1cm] (h1) at (2.6,-2) {$h^*[-\kappa]$};
+  \node[lab] (rxy) at (5.0,-2) {$R_{XY}[\kappa]$};
+  \node[box={cPlan}{cPlanFill}, minimum width=2.1cm] (h2) at (7.4,-2) {$h[\kappa]$};
+  \node[lab] (ry) at (10,-2) {$R_{YY}[\kappa]$};
+  \draw[flow] (rx)--(h1); \draw[flow] (h1)--(rxy); \draw[flow] (rxy)--(h2); \draw[flow] (h2)--(ry);
+
+  \node[elabel, anchor=east] at (-1.7,-4) {spectrum};
+  \node[lab] (sx) at (0,-4) {$S_{XX}$};
+  \node[box={cControl}{cControlFill}, minimum width=2.1cm] (g1) at (2.6,-4) {$\times\,H^*$};
+  \node[lab] (sxy) at (5.0,-4) {$S_{XY}$};
+  \node[box={cControl}{cControlFill}, minimum width=2.1cm] (g2) at (7.4,-4) {$\times\,H$};
+  \node[lab] (sy) at (10,-4) {$S_{YY}$};
+  \draw[flow] (sx)--(g1); \draw[flow] (g1)--(sxy); \draw[flow] (sxy)--(g2); \draw[flow] (g2)--(sy);
+  \node[elabel] at (5.0,-5.2) {end to end: $S_{YY}=\lvert H\rvert^2\,S_{XX}$, the phase of $H$ is gone};
+\end{tikzpicture}
+\end{document}

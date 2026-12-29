@@ -1,0 +1,16 @@
+% Identifying an unknown system although its output is disturbed.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+  \node[base] (x) at (-0.6,0) {$X[k]$};
+  \node[box={cPercept}{cPerceptFill}] (h) at (4,0) {unknown system\\$h[k]$};
+  \node[base, draw=ink, circle, inner sep=2pt, minimum size=0.7cm] (p) at (7.6,0) {$+$};
+  \node[base] (n) at (7.6,1.6) {$N[k]$, uncorrelated with $X$};
+  \node[base] (z) at (11.4,0) {$Z[k]$};
+  \node[box={cPlan}{cPlanFill}, minimum width=5.4cm] (c) at (5.4,-2.4) {correlate: $\;S_{ZX}/S_{XX}=H$};
+  \draw[flow] (x)--(h); \draw[flow] (h)-- node[elabel, above=2pt] {$Y[k]$} (p); \draw[flow] (n)--(p); \draw[flow] (p)--(z);
+  \draw[flow] (1.2,0) |- (c.west); \draw[flow] (9.9,0) |- (c.east);
+  \fill[ink] (1.2,0) circle (1.6pt); \fill[ink] (9.9,0) circle (1.6pt);
+\end{tikzpicture}
+\end{document}

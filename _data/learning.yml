@@ -82,6 +82,12 @@ tracks:
         lessons: 13
         status: advanced topics in progress
         available: true
+      - title: Statistical signal processing
+        slug: statistical-signal-processing
+        summary: "From eight numbers and a mean to random processes, power spectra and Bayesian estimation, with a unicycle and a humanoid robot in every lesson."
+        lessons: 47
+        status: chapters 2 and 3 done
+        available: true
       - title: Geometry
         slug: geometry
         summary: Geometric objects and predicates with Shapely.

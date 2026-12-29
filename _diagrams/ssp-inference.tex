@@ -1,0 +1,13 @@
+% Prediction, parameter estimation and decision differ in what is known.
+\documentclass[tikz,border=8pt]{standalone}
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}
+  \node[box={cPercept}{cPerceptFill}, minimum width=4.4cm] (m) at (0,0) {\textbf{model}\\[1pt]parameters $\phi$, density $f(x,\phi)$};
+  \node[box={cPlan}{cPlanFill}, minimum width=4.4cm] (d) at (8.4,0) {\textbf{data}\\[1pt]observations $x_1,\dots,x_N$};
+  \draw[flow, draw=cControl] ([yshift=8pt]m.east) -- node[elabel, above=2pt, text=cControl] {probability: predict the next data} ([yshift=8pt]d.west);
+  \draw[flow, draw=cLearn] ([yshift=-8pt]d.west) -- node[elabel, below=2pt, text=cLearn] {statistics: infer the model} ([yshift=-8pt]m.east);
+  \node[pill={cLearn}{cLearnFill}] (e) at (4.2,-1.9) {estimation: $\phi$ is a number, e.g.\ 2.71\,m};
+  \node[pill={cLearn}{cLearnFill}] (h) at (4.2,-2.7) {decision: $\phi$ is one of a few options, e.g.\ contact or no contact};
+\end{tikzpicture}
+\end{document}

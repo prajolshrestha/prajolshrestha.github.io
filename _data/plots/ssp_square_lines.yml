@@ -1,0 +1,23 @@
+type: bars
+title: Power of a square wave, line by line
+subtitle: Period 8, values ±1. The eight line powers add up to the average power,
+  1.
+labelHeader: Line
+valueHeader: Power
+items:
+- label: ν = 0 (Ω = 0)
+  value: 0.0
+- label: ν = 1 (Ω = π/4)
+  value: 0.4268
+- label: ν = 2 (Ω = π/2)
+  value: 0.0
+- label: ν = 3 (Ω = 3π/4)
+  value: 0.0732
+- label: ν = 4 (Ω = π)
+  value: 0.0
+- label: ν = 5 (Ω = 5π/4)
+  value: 0.0732
+- label: ν = 6 (Ω = 3π/2)
+  value: 0.0
+- label: ν = 7 (Ω = 7π/4)
+  value: 0.4268

@@ -1,0 +1,87 @@
+type: lines
+title: Two pulses with the same energy, two very different autocorrelations
+subtitle: Thirteen samples of ±1. The coded pulse is the Barker sequence of length
+  13.
+xlabel: lag κ
+x:
+- -12
+- -11
+- -10
+- -9
+- -8
+- -7
+- -6
+- -5
+- -4
+- -3
+- -2
+- -1
+- 0
+- 1
+- 2
+- 3
+- 4
+- 5
+- 6
+- 7
+- 8
+- 9
+- 10
+- 11
+- 12
+series:
+- label: plain pulse
+  y:
+  - 1.0
+  - 2.0
+  - 3.0
+  - 4.0
+  - 5.0
+  - 6.0
+  - 7.0
+  - 8.0
+  - 9.0
+  - 10.0
+  - 11.0
+  - 12.0
+  - 13.0
+  - 12.0
+  - 11.0
+  - 10.0
+  - 9.0
+  - 8.0
+  - 7.0
+  - 6.0
+  - 5.0
+  - 4.0
+  - 3.0
+  - 2.0
+  - 1.0
+- label: Barker code
+  y:
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 13.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 1.0
+endLabels: false

@@ -1,0 +1,55 @@
+type: lines
+title: Which estimator is best depends on the noise
+subtitle: Variance times N for Laplacian noise with σ = 1 (60,000 simulated experiments
+  per point). The bound is 0.5 for every N.
+xlabel: observations N
+x:
+- 1
+- 3
+- 5
+- 9
+- 15
+- 25
+- 41
+- 61
+- 81
+- 101
+series:
+- label: mean
+  y:
+  - 0.9892
+  - 1.001
+  - 0.9969
+  - 0.9925
+  - 1.0005
+  - 1.0083
+  - 0.9978
+  - 1.0068
+  - 0.9969
+  - 0.9935
+- label: median
+  y:
+  - 0.9892
+  - 0.9613
+  - 0.8783
+  - 0.7879
+  - 0.7209
+  - 0.6764
+  - 0.6355
+  - 0.6045
+  - 0.5919
+  - 0.5793
+- label: Cramér-Rao bound
+  y:
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+  - 0.5
+ymin: 0
+ymax: 1.2
