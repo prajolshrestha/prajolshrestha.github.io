@@ -43,7 +43,7 @@ The best basis vectors are the **eigenvectors of the correlation matrix**, and t
 
 {% include learning_plot.liquid id="ssp_klt_vs" caption="Dropping raw samples loses power in proportion. The DKLT needs 6 of 24 numbers to keep the error near 5 percent. The DFT, which knows nothing about the signal, is not far behind." %}
 
-**Worked example.** \\(\mathbf{R}=\begin{pmatrix}5&2\\2&2\end{pmatrix}\\) with eigenvalues 6 and 1. Keep one number. Keeping \\(X\_1\\) and dropping \\(X\_2\\) loses \\(2/7=29\,\%\\) of the power. Keeping \\(W\_1=(2X\_1+X\_2)/\sqrt5\\) loses \\(1/7=14\,\%\\): half as much.
+**Worked example.** \\(\mathbf{R}=\begin{pmatrix}5&2\\\\2&2\end{pmatrix}\\) with eigenvalues 6 and 1. Keep one number. Keeping \\(X\_1\\) and dropping \\(X\_2\\) loses \\(2/7=29\,\%\\) of the power. Keeping \\(W\_1=(2X\_1+X\_2)/\sqrt5\\) loses \\(1/7=14\,\%\\): half as much.
 
 ## The coding chain
 

@@ -27,7 +27,7 @@ It works because \\(\mathcal{E}\\{\mathbf{B}\mathbf{W}\mathbf{W}^H\mathbf{B}^H\\
 Any factor will do. From [2.8.1 Innovations representations](/learning/statistical-signal-processing/2-8-1-innovations/) we have
 
 $$
-\mathbf{B} = \mathbf{Q}\v{\Lambda}^{1/2} \ \text{(eigenvectors)}, \qquad \mathbf{B} = \mathbf{L}\mathbf{D}^{1/2} \ \text{(triangular)} .
+\mathbf{B} = \mathbf{Q}\boldsymbol{\Lambda}^{1/2} \ \text{(eigenvectors)}, \qquad \mathbf{B} = \mathbf{L}\mathbf{D}^{1/2} \ \text{(triangular)} .
 $$
 
 The second one has its own name, the **Cholesky factor**. It is quick to compute and usually the best choice.
@@ -35,7 +35,7 @@ The second one has its own name, the **Cholesky factor**. It is quick to compute
 {% include learning_anim.liquid id="ssp-forge" script="ssp-forge" extra="ssp-core"
    caption="Top: a white vector w and the forged vector x = L w. Below: the Cholesky factor, the correlation matrix measured from all vectors so far, and the target it approaches. The third target is not stationary: no filter with constant coefficients could make it, but a matrix can." %}
 
-**Worked example.** Target \\(\mathbf{C}=\begin{pmatrix}1&0.8\\0.8&1\end{pmatrix}\\). Find \\(\mathbf{L}\\) row by row: \\(l\_{11}=1\\), \\(l\_{21}=0.8\\), and \\(l\_{22}=\sqrt{1-0.8^2}=0.6\\).
+**Worked example.** Target \\(\mathbf{C}=\begin{pmatrix}1&0.8\\\\0.8&1\end{pmatrix}\\). Find \\(\mathbf{L}\\) row by row: \\(l\_{11}=1\\), \\(l\_{21}=0.8\\), and \\(l\_{22}=\sqrt{1-0.8^2}=0.6\\).
 
 $$
 X_1 = W_1, \qquad X_2 = 0.8\,W_1 + 0.6\,W_2 .
@@ -71,5 +71,5 @@ Uneven ground for a walking simulator: floor heights at successive footholds wit
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-Find the Cholesky factor of \\(\begin{pmatrix}4&2\\2&5\end{pmatrix}\\) and write the two generating equations. (\\(\mathbf{L}=\begin{pmatrix}2&0\\1&2\end{pmatrix}\\): \\(X\_1=2W\_1\\), \\(X\_2=W\_1+2W\_2\\).)
+Find the Cholesky factor of \\(\begin{pmatrix}4&2\\\\2&5\end{pmatrix}\\) and write the two generating equations. (\\(\mathbf{L}=\begin{pmatrix}2&0\\\\1&2\end{pmatrix}\\): \\(X\_1=2W\_1\\), \\(X\_2=W\_1+2W\_2\\).)
 </div>

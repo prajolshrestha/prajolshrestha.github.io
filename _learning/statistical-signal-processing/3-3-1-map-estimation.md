@@ -21,18 +21,18 @@ If only a hit counts and all misses are equally bad, the best guess is the most 
 The cost is 0 if the estimate is within a tiny distance \\(\Delta\\) of the truth and 1 otherwise. The risk is then 1 minus the probability of that small interval, and it is smallest where the posterior is highest:
 
 $$
-\hat{\v{\phi}}_{\text{MAP}} = \arg\max_{\v{\phi}} f_{\v{\Phi}\mid\mathbf{X}}(\v{\phi}\mid\mathbf{x}) = \arg\max_{\v{\phi}}\; f_{\mathbf{X}\mid\v{\Phi}}(\mathbf{x}\mid\v{\phi})\,f_{\v{\Phi}}(\v{\phi}) .
+\hat{\boldsymbol{\phi}}_{\text{MAP}} = \arg\max_{\boldsymbol{\phi}} f_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x}) = \arg\max_{\boldsymbol{\phi}}\; f_{\mathbf{X}\mid\boldsymbol{\Phi}}(\mathbf{x}\mid\boldsymbol{\phi})\,f_{\boldsymbol{\Phi}}(\boldsymbol{\phi}) .
 $$
 
-The denominator of Bayes' rule does not depend on \\(\v{\phi}\\), so you never have to compute it. With logarithms:
+The denominator of Bayes' rule does not depend on \\(\boldsymbol{\phi}\\), so you never have to compute it. With logarithms:
 
 $$
-\hat{\v{\phi}}_{\text{MAP}} = \arg\max_{\v{\phi}}\;\big[\ln f_{\mathbf{X}\mid\v{\Phi}}(\mathbf{x}\mid\v{\phi}) + \ln f_{\v{\Phi}}(\v{\phi})\big] .
+\hat{\boldsymbol{\phi}}_{\text{MAP}} = \arg\max_{\boldsymbol{\phi}}\;\big[\ln f_{\mathbf{X}\mid\boldsymbol{\Phi}}(\mathbf{x}\mid\boldsymbol{\phi}) + \ln f_{\boldsymbol{\Phi}}(\boldsymbol{\phi})\big] .
 $$
 
 It is the log-likelihood of [3.2.3 Maximum likelihood](/learning/statistical-signal-processing/3-2-3-maximum-likelihood/) plus one extra term. To find the maximum set the derivatives to zero as before. A practical point: likelihoods can be *measured* by taking histograms for known parameter values, and the prior from how often each value occurs.
 
-**Maximum likelihood is the special case of a flat prior**: if \\(f\_{\v{\Phi}}\\) is constant, the second term moves nothing.
+**Maximum likelihood is the special case of a flat prior**: if \\(f\_{\boldsymbol{\Phi}}\\) is constant, the second term moves nothing.
 
 ## Example: one bit in noise
 

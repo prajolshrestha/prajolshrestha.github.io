@@ -100,5 +100,5 @@ Stack the errors of 28 joint angles into \\(\mathbf{X}\\) and the position error
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-\\(\mathbf{C}=\begin{pmatrix}4&-3\\-3&9\end{pmatrix}\\). What are \\(\sigma\_1\\), \\(\sigma\_2\\) and \\(\rho\\)? What is the variance of \\(X\_1+X\_2\\)? (\\(2\\), \\(3\\), \\(-0.5\\); \\(4+9-6=7\\).)
+\\(\mathbf{C}=\begin{pmatrix}4&-3\\\\-3&9\end{pmatrix}\\). What are \\(\sigma\_1\\), \\(\sigma\_2\\) and \\(\rho\\)? What is the variance of \\(X\_1+X\_2\\)? (\\(2\\), \\(3\\), \\(-0.5\\); \\(4+9-6=7\\).)
 </div>

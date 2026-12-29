@@ -37,14 +37,14 @@ Let \\(\mathbf{q}\_i\\) be the unit eigenvectors, \\(\mathbf{R}\mathbf{q}\_i=\la
 2. **Positive semidefinite**: \\(\mathbf{a}^H\mathbf{R}\mathbf{a}\ge0\\). Almost always even *definite* (\\(\gt 0\\)); it is singular only if some combination of the elements is always exactly zero.
 3. **Eigenvalues are real and non-negative.** Choose \\(\mathbf{a}=\mathbf{q}\_i\\): then \\(\lambda\_i=\mathbf{q}\_i^H\mathbf{R}\mathbf{q}\_i\\) is the power in direction \\(\mathbf{q}\_i\\).
 4. **Eigenvectors are orthogonal** for different eigenvalues, because \\(\lambda\_j\mathbf{q}\_i^H\mathbf{q}\_j=\mathbf{q}\_i^H\mathbf{R}\mathbf{q}\_j=\lambda\_i\mathbf{q}\_i^H\mathbf{q}\_j\\), and with \\(\lambda\_i\ne\lambda\_j\\) that forces \\(\mathbf{q}\_i^H\mathbf{q}\_j=0\\). For equal ones they can be chosen orthogonal.
-5. **Diagonalisation**: with \\(\mathbf{Q}=(\mathbf{q}\_1,\dots,\mathbf{q}\_N)\\), \\(\mathbf{Q}^H\mathbf{R}\mathbf{Q}=\v{\Lambda}\\), a diagonal matrix, and \\(\mathbf{Q}^{-1}=\mathbf{Q}^H\\).
+5. **Diagonalisation**: with \\(\mathbf{Q}=(\mathbf{q}\_1,\dots,\mathbf{q}\_N)\\), \\(\mathbf{Q}^H\mathbf{R}\mathbf{Q}=\boldsymbol{\Lambda}\\), a diagonal matrix, and \\(\mathbf{Q}^{-1}=\mathbf{Q}^H\\).
 6. **Spectral theorem**: \\(\mathbf{R}=\sum\_i\lambda\_i\mathbf{q}\_i\mathbf{q}\_i^H\\) is a sum of simple rank-one pieces, and so is its inverse, \\(\mathbf{R}^{-1}=\sum\_i\frac{1}{\lambda\_i}\mathbf{q}\_i\mathbf{q}\_i^H\\).
 7. **Best approximation**: keep only the \\(K\\) largest terms and you have the best rank-\\(K\\) approximation of \\(\mathbf{R}\\).
 8. **Trace**: \\(\sum\_i\lambda\_i=\sum\_i[\mathbf{R}]\_{ii}\\) = total power. Turning the axes shares the power out differently but does not change the sum.
 9. **Determinant**: \\(\det\mathbf{R}=\prod\_i\lambda\_i\\).
 10. **With a mean**: \\(\det\mathbf{R}=\det\mathbf{C}\cdot(1+\mathbf{m}^H\mathbf{C}^{-1}\mathbf{m})\\), because \\(\mathbf{R}=\mathbf{C}+\mathbf{m}\mathbf{m}^H\\).
 
-**Worked example.** \\(\mathbf{R}=\begin{pmatrix}5&2\\2&2\end{pmatrix}\\). From trace 7 and determinant 6 the eigenvalues are 6 and 1, with
+**Worked example.** \\(\mathbf{R}=\begin{pmatrix}5&2\\\\2&2\end{pmatrix}\\). From trace 7 and determinant 6 the eigenvalues are 6 and 1, with
 \\(\mathbf{q}\_1=\frac{1}{\sqrt5}(2,1)^T\\) and \\(\mathbf{q}\_2=\frac{1}{\sqrt5}(-1,2)^T\\). The first piece alone is
 
 $$
@@ -57,7 +57,7 @@ already close to \\(\mathbf{R}\\), because it carries \\(6/7=86\,\%\\) of the po
 
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
-Take the sideways and heading part of the error covariance, \\(\begin{pmatrix}0.33&0.10\\0.10&0.04\end{pmatrix}\\). Its eigenvalues are 0.361 and 0.009: a long thin ellipse. One combination of errors is large, the other one is almost known. A single good measurement along the long axis fixes most of the problem.
+Take the sideways and heading part of the error covariance, \\(\begin{pmatrix}0.33&0.10\\\\0.10&0.04\end{pmatrix}\\). Its eigenvalues are 0.361 and 0.009: a long thin ellipse. One combination of errors is large, the other one is almost known. A single good measurement along the long axis fixes most of the problem.
 </div>
 
 <div class="lrn-robot hum" markdown="1">
@@ -75,5 +75,5 @@ Three signals: left force, right force, and total force from a separate sensor, 
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-Can \\(\begin{pmatrix}1&2\\2&1\end{pmatrix}\\) be a correlation matrix? (No: the eigenvalues are 3 and −1. It would need \\(\rho=2\\).)
+Can \\(\begin{pmatrix}1&2\\\\2&1\end{pmatrix}\\) be a correlation matrix? (No: the eigenvalues are 3 and −1. It would need \\(\rho=2\\).)
 </div>

@@ -18,18 +18,18 @@ You find wet footprints on the floor. Who was it? You ask for each person in the
 
 ## The likelihood function
 
-Take the density of the data for given parameters, \\(f\_{\mathbf{X}}(\mathbf{x}\mid\v{\phi})\\). Read it the other way: the data \\(\mathbf{x}\\) are fixed (you have measured them) and \\(\v{\phi}\\) varies. As a function of \\(\v{\phi}\\) it is called the **likelihood**. The ML estimate is where it is largest:
+Take the density of the data for given parameters, \\(f\_{\mathbf{X}}(\mathbf{x}\mid\boldsymbol{\phi})\\). Read it the other way: the data \\(\mathbf{x}\\) are fixed (you have measured them) and \\(\boldsymbol{\phi}\\) varies. As a function of \\(\boldsymbol{\phi}\\) it is called the **likelihood**. The ML estimate is where it is largest:
 
 $$
-\hat{\v{\phi}}_{\text{ML}} = \arg\max_{\v{\phi}} f_{\mathbf{X}}(\mathbf{x}\mid\v{\phi}) .
+\hat{\boldsymbol{\phi}}_{\text{ML}} = \arg\max_{\boldsymbol{\phi}} f_{\mathbf{X}}(\mathbf{x}\mid\boldsymbol{\phi}) .
 $$
 
-It is not a density in \\(\v{\phi}\\) (its area is not 1) and it does not say how probable a parameter is. Only comparisons count.
+It is not a density in \\(\boldsymbol{\phi}\\) (its area is not 1) and it does not say how probable a parameter is. Only comparisons count.
 
 For independent data the likelihood is a product of \\(N\\) factors. The logarithm turns it into a sum and leaves the maximum where it is. So one maximises the **log-likelihood** by setting its derivatives to zero:
 
 $$
-\frac{\partial}{\partial\phi_k}\sum_{i=1}^N \ln f_X(x_i\mid\v{\phi}) = 0, \qquad k=1,\dots,K .
+\frac{\partial}{\partial\phi_k}\sum_{i=1}^N \ln f_X(x_i\mid\boldsymbol{\phi}) = 0, \qquad k=1,\dots,K .
 $$
 
 {% include learning_anim.liquid id="ssp-mountain" script="ssp-mountain" extra="ssp-core"

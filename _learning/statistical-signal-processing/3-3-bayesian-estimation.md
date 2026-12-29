@@ -18,16 +18,16 @@ Three heads in three flips. Maximum likelihood says: this coin always shows head
 
 ## Prior, likelihood, posterior
 
-Now the parameter itself is a random variable \\(\v{\Phi}\\).
+Now the parameter itself is a random variable \\(\boldsymbol{\Phi}\\).
 
-- **Prior** \\(f\_{\v{\Phi}}(\v{\phi})\\): what you believe before the measurement.
-- **Likelihood** \\(f\_{\mathbf{X}\mid\v{\Phi}}(\mathbf{x}\mid\v{\phi})\\): how probable the data are for each parameter value.
-- **Posterior** \\(f\_{\v{\Phi}\mid\mathbf{X}}(\v{\phi}\mid\mathbf{x})\\): what you should believe afterwards.
+- **Prior** \\(f\_{\boldsymbol{\Phi}}(\boldsymbol{\phi})\\): what you believe before the measurement.
+- **Likelihood** \\(f\_{\mathbf{X}\mid\boldsymbol{\Phi}}(\mathbf{x}\mid\boldsymbol{\phi})\\): how probable the data are for each parameter value.
+- **Posterior** \\(f\_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x})\\): what you should believe afterwards.
 
 Bayes' rule ([2.2.4 Conditional densities](/learning/statistical-signal-processing/2-2-4-conditional-distributions/)) connects them:
 
 $$
-f_{\v{\Phi}\mid\mathbf{X}}(\v{\phi}\mid\mathbf{x}) = \frac{f_{\mathbf{X}\mid\v{\Phi}}(\mathbf{x}\mid\v{\phi})\;f_{\v{\Phi}}(\v{\phi})}{\int f_{\mathbf{X}\mid\v{\Phi}}(\mathbf{x}\mid\v{\phi}')\,f_{\v{\Phi}}(\v{\phi}')\,\mathrm d\v{\phi}'}
+f_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x}) = \frac{f_{\mathbf{X}\mid\boldsymbol{\Phi}}(\mathbf{x}\mid\boldsymbol{\phi})\;f_{\boldsymbol{\Phi}}(\boldsymbol{\phi})}{\int f_{\mathbf{X}\mid\boldsymbol{\Phi}}(\mathbf{x}\mid\boldsymbol{\phi}')\,f_{\boldsymbol{\Phi}}(\boldsymbol{\phi}')\,\mathrm d\boldsymbol{\phi}'}
 $$
 
 The denominator is one number that makes the area 1. In short: **posterior ∝ likelihood × prior**. If a second, independent measurement arrives, today's posterior is tomorrow's prior.
@@ -42,13 +42,13 @@ Still more likely a wall! A second independent report lifts it to \\(\frac{0.9\c
 
 ## From belief to answer: cost and risk
 
-The posterior is a whole curve. If you must give *one* number, which? It depends on what a mistake costs. Choose a **cost function** \\(C(\hat{\v{\phi}},\v{\phi})\\). The **risk** is the average cost, and for given data it is
+The posterior is a whole curve. If you must give *one* number, which? It depends on what a mistake costs. Choose a **cost function** \\(C(\hat{\boldsymbol{\phi}},\boldsymbol{\phi})\\). The **risk** is the average cost, and for given data it is
 
 $$
-R(\hat{\v{\phi}}\mid\mathbf{x}) = \int C(\hat{\v{\phi}},\v{\phi})\;f_{\v{\Phi}\mid\mathbf{X}}(\v{\phi}\mid\mathbf{x})\,\mathrm d\v{\phi} .
+R(\hat{\boldsymbol{\phi}}\mid\mathbf{x}) = \int C(\hat{\boldsymbol{\phi}},\boldsymbol{\phi})\;f_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x})\,\mathrm d\boldsymbol{\phi} .
 $$
 
-The Bayesian estimate is the \\(\hat{\v{\phi}}\\) with the smallest risk. Minimising it for every \\(\mathbf{x}\\) separately also minimises the total risk, averaged over all data.
+The Bayesian estimate is the \\(\hat{\boldsymbol{\phi}}\\) with the smallest risk. Minimising it for every \\(\mathbf{x}\\) separately also minimises the total risk, averaged over all data.
 
 {% include learning_anim.liquid id="ssp-risk" script="ssp-risk" extra="ssp-core"
    caption="The posterior (top) stays the same. The cost of a mistake decides which answer is best: the risk curve (bottom) has its minimum at the mean for squared costs, at the median for absolute costs, and at the peak for &quot;hit or miss&quot;." %}
@@ -61,7 +61,7 @@ The Bayesian estimate is the \\(\hat{\v{\phi}}\\) with the smallest risk. Minimi
 
 For the skewed posterior in the figure the three answers are 1.88, 1.67 and 1.25. For a symmetric posterior with one peak they are all the same, and the discussion is over.
 
-The advantage over [3.2.1 How good is an estimator?](/learning/statistical-signal-processing/3-2-1-performance-criteria/): the risk is an average over the *belief* about \\(\v{\phi}\\), not over the unknown truth. So the best estimator does not depend on the unknown parameter, and you can really build it.
+The advantage over [3.2.1 How good is an estimator?](/learning/statistical-signal-processing/3-2-1-performance-criteria/): the risk is an average over the *belief* about \\(\boldsymbol{\phi}\\), not over the unknown truth. So the best estimator does not depend on the unknown parameter, and you can really build it.
 
 ## On the robots
 

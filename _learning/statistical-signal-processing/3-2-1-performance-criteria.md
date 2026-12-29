@@ -61,7 +61,7 @@ $$
 \lim_{N\to\infty} P\big(\lvert\hat\Phi-\phi\rvert\ge\varepsilon\big) = 0 .
 $$
 
-For unbiased estimators it is enough that the variance goes to 0. This follows from the Chebyshev inequality \\(P(\lvert\hat\Phi-\phi\rvert\ge\varepsilon)\le\sigma\_{\hat\Phi}^2/\varepsilon^2\\). The average is consistent, since \\(\sigma^2/N\to0\\). "Just the first value" is not. (For vectors use the covariance matrix of \\(\hat{\v{\Phi}}\\), which also shows how the errors of different parameters are linked.)
+For unbiased estimators it is enough that the variance goes to 0. This follows from the Chebyshev inequality \\(P(\lvert\hat\Phi-\phi\rvert\ge\varepsilon)\le\sigma\_{\hat\Phi}^2/\varepsilon^2\\). The average is consistent, since \\(\sigma^2/N\to0\\). "Just the first value" is not. (For vectors use the covariance matrix of \\(\hat{\boldsymbol{\Phi}}\\), which also shows how the errors of different parameters are linked.)
 
 ## The limit: the Cramér-Rao bound
 
@@ -77,7 +77,7 @@ $$
 \sigma_{\hat\Phi}^2 \;\ge\; \frac{1}{J_F(\phi)} .
 $$
 
-For vectors, \\(\mathbf{C}\_{\hat{\v{\Phi}}\hat{\v{\Phi}}}-\mathbf{J}\_F^{-1}\\) is positive semidefinite, and the bound for element \\(i\\) is the diagonal entry \\([\mathbf{J}\_F^{-1}]\_{ii}\\). An unbiased estimator that reaches the bound cannot be improved; it is MVU.
+For vectors, \\(\mathbf{C}\_{\hat{\boldsymbol{\Phi}}\hat{\boldsymbol{\Phi}}}-\mathbf{J}\_F^{-1}\\) is positive semidefinite, and the bound for element \\(i\\) is the diagonal entry \\([\mathbf{J}\_F^{-1}]\_{ii}\\). An unbiased estimator that reaches the bound cannot be improved; it is MVU.
 
 **Normal data.** \\(\ln f=\text{const}-\sum\_i\frac{(x\_i-m)^2}{2\sigma^2}\\), derivative \\(\frac{1}{\sigma^2}\sum\_i(x\_i-m)\\), mean square \\(\frac{N\sigma^2}{\sigma^4}=\frac{N}{\sigma^2}\\). The bound is \\(\sigma^2/N\\): **the average reaches it**. For normal data nothing beats the average.
 

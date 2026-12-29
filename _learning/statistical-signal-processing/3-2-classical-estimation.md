@@ -14,7 +14,7 @@ objectives:
   - "Know the two main methods of this section"
 ---
 
-You repeat an experiment \\(N\\) times and get \\(x\_1,\dots,x\_N\\). The model behind the data has a known *form*, say normal, but unknown parameters, say \\(\v{\phi}=(m,\sigma^2)\\). They are fixed. Nobody claims to know anything about them beforehand. What do you do?
+You repeat an experiment \\(N\\) times and get \\(x\_1,\dots,x\_N\\). The model behind the data has a known *form*, say normal, but unknown parameters, say \\(\boldsymbol{\phi}=(m,\sigma^2)\\). They are fixed. Nobody claims to know anything about them beforehand. What do you do?
 
 ## Two views of the same rule
 

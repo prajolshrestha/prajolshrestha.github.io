@@ -14,7 +14,7 @@ objectives:
   - "Know the normal equations, the pseudoinverse and regularisation"
 ---
 
-On the last page the error was measured against the true *parameter*, which nobody can see. That made the best estimator impossible to build. Now measure the error where you **can** see it: at the output. We observe \\(Y\\), the model says \\(\hat Y=g(\mathbf{X},\v{\phi})\\), and we choose \\(\v{\phi}\\) to make the two agree.
+On the last page the error was measured against the true *parameter*, which nobody can see. That made the best estimator impossible to build. Now measure the error where you **can** see it: at the output. We observe \\(Y\\), the model says \\(\hat Y=g(\mathbf{X},\boldsymbol{\phi})\\), and we choose \\(\boldsymbol{\phi}\\) to make the two agree.
 
 ## With known statistics: MMSE
 

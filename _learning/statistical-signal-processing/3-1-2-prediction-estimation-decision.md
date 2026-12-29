@@ -29,12 +29,12 @@ Tomorrow's weather, the next speech sample, where the ball will be in 0.2 s. You
 
 *Known*: observations and the *form* of the model. *Wanted*: the values of its parameters. The parts of such a problem always have the same names:
 
-- the **parameter vector** \\(\v{\phi}\\), for example a distance, or mean and variance,
-- the **observation vector** \\(\mathbf{x}\\), related to the parameters through an unknown or noisy mechanism, often \\(\mathbf{X}=g(\v{\phi})+\mathbf{N}\\),
+- the **parameter vector** \\(\boldsymbol{\phi}\\), for example a distance, or mean and variance,
+- the **observation vector** \\(\mathbf{x}\\), related to the parameters through an unknown or noisy mechanism, often \\(\mathbf{X}=g(\boldsymbol{\phi})+\mathbf{N}\\),
 - the **estimator** \\(\Theta\\), a rule that turns observations into a guess,
-- the **estimate** \\(\hat{\v{\phi}}=\Theta(\mathbf{x})\\), the result.
+- the **estimate** \\(\hat{\boldsymbol{\phi}}=\Theta(\mathbf{x})\\), the result.
 
-The *estimator* is the recipe, the *estimate* is the cake. Seen before the experiment, \\(\hat{\v{\Phi}}=\Theta(\mathbf{X})\\) is a random vector, because the ingredients are random. This is how we will judge estimators: not by one lucky result but by the spread of all possible ones.
+The *estimator* is the recipe, the *estimate* is the cake. Seen before the experiment, \\(\hat{\boldsymbol{\Phi}}=\Theta(\mathbf{X})\\) is a random vector, because the ingredients are random. This is how we will judge estimators: not by one lucky result but by the spread of all possible ones.
 
 ## Decision
 
@@ -44,8 +44,8 @@ Like estimation, but the parameter can only take a few values: bit 0 or 1, conta
 
 | | Classical | Bayesian |
 |---|---|---|
-| the parameter is | an unknown but **fixed** number \\(\v{\phi}\\) | a **random** variable \\(\v{\Phi}\\) with a density |
-| what goes in | only the data | data and prior knowledge \\(f\_{\v{\Phi}}(\v{\phi})\\) |
+| the parameter is | an unknown but **fixed** number \\(\boldsymbol{\phi}\\) | a **random** variable \\(\boldsymbol{\Phi}\\) with a density |
+| what goes in | only the data | data and prior knowledge \\(f\_{\boldsymbol{\Phi}}(\boldsymbol{\phi})\\) |
 | typical methods | least squares, maximum likelihood | MAP, conditional mean |
 | in this course | [3.2 Classical parameter estimation](/learning/statistical-signal-processing/3-2-classical-estimation/) | [3.3 Bayesian parameter estimation](/learning/statistical-signal-processing/3-3-bayesian-estimation/) |
 

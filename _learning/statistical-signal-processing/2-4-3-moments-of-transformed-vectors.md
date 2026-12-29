@@ -71,7 +71,7 @@ The theorem **fails** when a single term dominates. No crowd of small effects ca
 
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
-One more second of straight driving changes the sideways error by speed times heading error: \\(y\_{\text{new}}=y+0.5\,\theta\\). With \\(\mathbf{A}=\begin{pmatrix}1&0.5\\0&1\end{pmatrix}\\) and the covariance after 10 s, \\(\begin{pmatrix}0.33&0.10\\0.10&0.04\end{pmatrix}\\):
+One more second of straight driving changes the sideways error by speed times heading error: \\(y\_{\text{new}}=y+0.5\,\theta\\). With \\(\mathbf{A}=\begin{pmatrix}1&0.5\\\\0&1\end{pmatrix}\\) and the covariance after 10 s, \\(\begin{pmatrix}0.33&0.10\\\\0.10&0.04\end{pmatrix}\\):
 
 $$
 \mathbf{A}\mathbf{C}\mathbf{A}^T = \begin{pmatrix} 0.44 & 0.12 \\ 0.12 & 0.04 \end{pmatrix} .
@@ -82,7 +82,7 @@ $$
 
 <div class="lrn-robot hum" markdown="1">
 **Humanoid.**
-The arm of [2.4.2 Linear transform of random vectors](/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/) with shoulder at 0° and elbow at 90° has \\(\mathbf{J}=\begin{pmatrix}-0.3&-0.3\\0.3&0\end{pmatrix}\\). Independent joint errors of 0.01 rad give
+The arm of [2.4.2 Linear transform of random vectors](/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/) with shoulder at 0° and elbow at 90° has \\(\mathbf{J}=\begin{pmatrix}-0.3&-0.3\\\\0.3&0\end{pmatrix}\\). Independent joint errors of 0.01 rad give
 
 $$
 \mathbf{C} = 10^{-4}\,\mathbf{J}\mathbf{J}^T = 10^{-4}\begin{pmatrix} 0.18 & -0.09 \\ -0.09 & 0.09 \end{pmatrix}:

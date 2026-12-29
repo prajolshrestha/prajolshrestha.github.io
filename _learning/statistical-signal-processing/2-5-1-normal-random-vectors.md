@@ -56,7 +56,7 @@ The density is constant where \\(d\\) is constant, and those lines are ellipses,
 
 In two dimensions the probability inside distance \\(d\\) is \\(1-e^{-d^2/2}\\): 39.3 % for \\(d=1\\), 86.5 % for \\(d=2\\), 98.9 % for \\(d=3\\). In one dimension it was 68 %, 95 %, 99.7 %. The more dimensions, the more ways to be far out.
 
-**Worked example.** \\(\mathbf{C}=\begin{pmatrix}5&2\\2&2\end{pmatrix}\\), so \\(\mathbf{C}^{-1}=\frac16\begin{pmatrix}2&-2\\-2&5\end{pmatrix}\\). The points \\((2,1)\\) and \\((-1,2)\\) are equally far from the origin, \\(\sqrt5\\). But
+**Worked example.** \\(\mathbf{C}=\begin{pmatrix}5&2\\\\2&2\end{pmatrix}\\), so \\(\mathbf{C}^{-1}=\frac16\begin{pmatrix}2&-2\\\\-2&5\end{pmatrix}\\). The points \\((2,1)\\) and \\((-1,2)\\) are equally far from the origin, \\(\sqrt5\\). But
 
 $$
 d^2(2,1) = \tfrac56 = 0.83, \qquad d^2(-1,2) = \tfrac{30}{6} = 5 .
@@ -68,7 +68,7 @@ The first is a perfectly normal value, the second is rare: it lies across the sh
 
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
-The filter believes that sideways and heading errors have the covariance \\(\begin{pmatrix}0.33&0.10\\0.10&0.04\end{pmatrix}\\). Now a camera says: 0.5 m off, heading +0.17 rad. That gives \\(d=0.9\\), quite ordinary. The same 0.5 m with heading \\(-0.17\\) rad gives \\(d=3.4\\), a chance of 0.3 %. Each number alone looked harmless; only together they are suspicious. Robots
+The filter believes that sideways and heading errors have the covariance \\(\begin{pmatrix}0.33&0.10\\\\0.10&0.04\end{pmatrix}\\). Now a camera says: 0.5 m off, heading +0.17 rad. That gives \\(d=0.9\\), quite ordinary. The same 0.5 m with heading \\(-0.17\\) rad gives \\(d=3.4\\), a chance of 0.3 %. Each number alone looked harmless; only together they are suspicious. Robots
 throw away measurements with a large \\(d\\); this is called gating.
 </div>
 

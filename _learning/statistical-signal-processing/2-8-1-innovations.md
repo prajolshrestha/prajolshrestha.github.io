@@ -27,7 +27,7 @@ $$
 
 ## 1. Turn: orthonormal eigenanalysis (PCA)
 
-Use the eigenvectors from [2.3.7 Properties of correlation matrices](/learning/statistical-signal-processing/2-3-7-correlation-matrix-properties/): \\(\mathbf{W}=\mathbf{Q}^H\mathbf{X}\\). Then \\(\mathbf{C}\_{\mathbf{WW}}=\mathbf{Q}^H\mathbf{C}\mathbf{Q}=\v{\Lambda}\\), diagonal.
+Use the eigenvectors from [2.3.7 Properties of correlation matrices](/learning/statistical-signal-processing/2-3-7-correlation-matrix-properties/): \\(\mathbf{W}=\mathbf{Q}^H\mathbf{X}\\). Then \\(\mathbf{C}\_{\mathbf{WW}}=\mathbf{Q}^H\mathbf{C}\mathbf{Q}=\boldsymbol{\Lambda}\\), diagonal.
 
 - The variances of the \\(W\_i\\) are the eigenvalues, here 3.173 and 0.327. The new axes are turned by 35.8°.
 - It is a pure rotation: lengths, angles, total power and determinant (\\(3.173\cdot0.327=1.0375\\)) stay the same. So does the Mahalanobis distance, now simply \\(\sum\_i\lvert w\_i\rvert^2/\lambda\_i\\).
@@ -37,10 +37,10 @@ This is **principal component analysis**: \\(W\_1\\) is the direction with the m
 
 ## 2. Turn and scale: the isotropic transform
 
-Divide each \\(W\_i\\) by its standard deviation as well: \\(\mathbf{Y}=\v{\Lambda}^{-1/2}\mathbf{Q}^H\mathbf{X}\\). Then
+Divide each \\(W\_i\\) by its standard deviation as well: \\(\mathbf{Y}=\boldsymbol{\Lambda}^{-1/2}\mathbf{Q}^H\mathbf{X}\\). Then
 
 $$
-\mathbf{C}_{\mathbf{YY}} = \v{\Lambda}^{-1/2}\v{\Lambda}\v{\Lambda}^{-1/2} = \mathbf{I} .
+\mathbf{C}_{\mathbf{YY}} = \boldsymbol{\Lambda}^{-1/2}\boldsymbol{\Lambda}\boldsymbol{\Lambda}^{-1/2} = \mathbf{I} .
 $$
 
 - The cloud is round, all variances are 1: like a piece of stationary white noise. The operation is called **whitening**.
@@ -95,5 +95,5 @@ When squatting, hip, knee and ankle angles rise and fall together. The first pri
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-Do all three for \\(\mathbf{C}=\begin{pmatrix}1&0.8\\0.8&1\end{pmatrix}\\). (PCA: 1.8 and 0.2 along the two diagonals. Isotropic: divide by \\(\sqrt{1.8}\\) and \\(\sqrt{0.2}\\). LDU: \\(l=0.8\\), \\(\mathbf{D}=\operatorname{diag}(1,\,0.36)\\). Check: \\(1.8\cdot0.2=0.36\\).)
+Do all three for \\(\mathbf{C}=\begin{pmatrix}1&0.8\\\\0.8&1\end{pmatrix}\\). (PCA: 1.8 and 0.2 along the two diagonals. Isotropic: divide by \\(\sqrt{1.8}\\) and \\(\sqrt{0.2}\\). LDU: \\(l=0.8\\), \\(\mathbf{D}=\operatorname{diag}(1,\,0.36)\\). Check: \\(1.8\cdot0.2=0.36\\).)
 </div>

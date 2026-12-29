@@ -21,13 +21,13 @@ If small mistakes are fine and large ones are terrible, use squared cost. The be
 Minimise the risk for given data \\(\mathbf{x}\\),
 
 $$
-R(\hat{\v{\phi}}\mid\mathbf{x}) = \int\lVert\hat{\v{\phi}}-\v{\phi}\rVert^2\,f_{\v{\Phi}\mid\mathbf{X}}(\v{\phi}\mid\mathbf{x})\,\mathrm d\v{\phi} .
+R(\hat{\boldsymbol{\phi}}\mid\mathbf{x}) = \int\lVert\hat{\boldsymbol{\phi}}-\boldsymbol{\phi}\rVert^2\,f_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x})\,\mathrm d\boldsymbol{\phi} .
 $$
 
-Set the gradient to zero: \\(2\int(\hat{\v{\phi}}-\v{\phi})\,f\_{\v{\Phi}\mid\mathbf{X}}\,\mathrm d\v{\phi}=\mathbf{0}\\). The first term is \\(\hat{\v{\phi}}\\) times area 1, so
+Set the gradient to zero: \\(2\int(\hat{\boldsymbol{\phi}}-\boldsymbol{\phi})\,f\_{\boldsymbol{\Phi}\mid\mathbf{X}}\,\mathrm d\boldsymbol{\phi}=\mathbf{0}\\). The first term is \\(\hat{\boldsymbol{\phi}}\\) times area 1, so
 
 $$
-\hat{\v{\phi}}_{\text{MMSE}} = \int\v{\phi}\,f_{\v{\Phi}\mid\mathbf{X}}(\v{\phi}\mid\mathbf{x})\,\mathrm d\v{\phi} = \mathcal{E}\{\v{\Phi}\mid\mathbf{x}\} .
+\hat{\boldsymbol{\phi}}_{\text{MMSE}} = \int\boldsymbol{\phi}\,f_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x})\,\mathrm d\boldsymbol{\phi} = \mathcal{E}\{\boldsymbol{\Phi}\mid\mathbf{x}\} .
 $$
 
 The promise of [2.3.3 Conditional expectation](/learning/statistical-signal-processing/2-3-3-conditional-expectations/) is kept: the conditional mean is the best guess. Remember the classical case in [3.2.1 How good is an estimator?](/learning/statistical-signal-processing/3-2-1-performance-criteria/), where the MMSE estimator depended on the unknown parameter and could not be built. Here it needs only the prior and the likelihood. The price is that you must have a prior.
@@ -82,7 +82,7 @@ How far does the torso lean? The gyroscope, summed up, predicts 2.0° with \\(\s
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- Squared cost: the best estimate is the posterior mean \\(\mathcal{E}\\{\v{\Phi}\mid\mathbf{x}\\}\\).
+- Squared cost: the best estimate is the posterior mean \\(\mathcal{E}\\{\boldsymbol{\Phi}\mid\mathbf{x}\\}\\).
 - Normal case: belief + weight × surprise, and inverse variances add.
 - Prior information can only lower the Cramér-Rao bound. Repeating the step over time gives the Kalman filter.
 </div>
