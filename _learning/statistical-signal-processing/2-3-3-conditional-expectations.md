@@ -66,7 +66,7 @@ spread within is 0.176, so knowing \\(Y\\) removes about 78 % of the variance of
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
 Slip depends on the floor. On tiles (60 % of the way) the wheel delivers 0.99 of the commanded distance with \\(\sigma=0.01\\), on carpet 0.95 with
-\\(\sigma=0.02\\). Overall mean: \\(0.6\cdot0.99+0.4\cdot0.95=0.974\\). Variance within: 0.00022; between: 0.00038.
+\\(\sigma=0.02\\). Overall mean: \\(0.6\cdot0.99+0.4\cdot0.95\\) \\(=0.974\\). Variance within: 0.00022; between: 0.00038.
 Most of the uncertainty comes from *not knowing the floor*. A camera that recognises carpet helps more than a better wheel.
 </div>
 
@@ -88,5 +88,5 @@ load is almost certain. That is why controllers first estimate the phase.
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
 You flip a fair coin. Heads: roll one die. Tails: roll two dice and add them. What is the expected
-result? (\\(\frac12\cdot3.5+\frac12\cdot7=5.25\\).)
+result? (\\(\frac12\cdot3.5+\frac12\cdot7\\) \\(=5.25\\).)
 </div>

@@ -41,7 +41,7 @@ A slow decay of the ACF means a narrow spectrum, a fast one a wide spectrum. Mem
 
 - **Real**, because the ACF is conjugate symmetric. For real processes also **even**.
 - **Never negative** (proof in [2.7 LTI systems and WSS processes](/learning/statistical-signal-processing/2-7-lti-systems/)). A function with negative values in its transform cannot be an ACF.
-- **White noise** has \\(R[\kappa]=\sigma^2\delta[\kappa]\\), so \\(S=\sigma^2\\), constant. All frequencies equally strong, like white light. This says nothing about the density: coin flips and Gaussian noise have the same flat PSD.
+- **White noise** has \\(R[\kappa]\\) \\(=\sigma^2\delta[\kappa]\\), so \\(S=\sigma^2\\), constant. All frequencies equally strong, like white light. This says nothing about the density: coin flips and Gaussian noise have the same flat PSD.
 - A **mean** \\(m\_X\\) adds \\(\lvert m\_X\rvert^2\\) to every ACF value, and so a line at \\(\Omega=0\\) to the PSD.
 - For **cyclostationary** processes take the ACF averaged over one period and transform that.
 
@@ -91,5 +91,5 @@ The hip acceleration sampled at 100 Hz shows peaks at 2 Hz (\\(\Omega=0.04\pi\\)
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-\\(R\_{XX}[\kappa]\\) \\(=a^{\lvert\kappa\rvert}\\) with \\(a=0.5\\). Compute the PSD at \\(\Omega=0\\) and \\(\pi\\). (Geometric series: \\(S=\frac{1-a^2}{1-2a\cos\Omega+a^2}\\), so \\(\frac{0.75}{0.25}=3\\) and \\(\frac{0.75}{2.25}=\frac13\\).)
+\\(R\_{XX}[\kappa]\\) \\(=a^{\lvert\kappa\rvert}\\) with \\(a=0.5\\). Compute the PSD at \\(\Omega=0\\) and \\(\pi\\). (Geometric series: \\(S\\) \\(=\frac{1-a^2}{1-2a\cos\Omega+a^2}\\), so \\(\frac{0.75}{0.25}=3\\) and \\(\frac{0.75}{2.25}=\frac13\\).)
 </div>

@@ -18,7 +18,7 @@ Radio, audio spectra and rotating machines are easiest to describe with complex 
 
 ## Two kinds of moments
 
-Write \\(Z=X+jY=\lvert Z\rvert e^{j\Phi}\\). The plain moments \\(\mathcal{E}\\{Z^n\\}\\) are complex in general. In particular
+Write \\(Z\\) \\(=X+jY\\) \\(=\lvert Z\rvert e^{j\Phi}\\). The plain moments \\(\mathcal{E}\\{Z^n\\}\\) are complex in general. In particular
 
 $$
 \mathcal{E}\{Z^2\} = \mathcal{E}\{\lvert Z\rvert^2 e^{j2\Phi}\}
@@ -54,7 +54,7 @@ The diagonal then holds the powers \\(\mathcal{E}\\{\lvert Z\_i\rvert^2\\}\\), w
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
 Average two headings, 359° and 1°. The mean of the numbers is 180°: exactly the wrong way. Use \\(Z=e^{j\Theta}\\) instead: the mean of the two unit numbers points to 0°. And its length is useful as well:
-for normal heading errors \\(\lvert\mathcal{E}\\{Z\\}\rvert=e^{-\sigma^2/2}\\), so 0.98 for \\(\sigma=0.2\\) rad and close to 0 when the robot has lost its orientation.
+for normal heading errors \\(\lvert\mathcal{E}\\{Z\\}\rvert\\) \\(=e^{-\sigma^2/2}\\), so 0.98 for \\(\sigma=0.2\\) rad and close to 0 when the robot has lost its orientation.
 </div>
 
 <div class="lrn-robot hum" markdown="1">

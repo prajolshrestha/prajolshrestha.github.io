@@ -38,7 +38,7 @@ $$
 
 The ACF has the same period and the same frequencies, with coefficients \\(\lvert c\_\nu\rvert^2\\). In the PSD each term is a Dirac impulse of weight \\(2\pi\lvert c\_\nu\rvert^2\\) at \\(\Omega=2\pi\nu/N\\): a **line spectrum**. At \\(\kappa=0\\) this gives **Parseval's theorem**: the average power is the sum of the line powers, \\(\sum\_\nu\lvert c\_\nu\rvert^2\\).
 
-**Sine.** \\(x[k]=A\cos(\Omega\_0k+\varphi)\\) has two lines at \\(\pm\Omega\_0\\) with power \\(A^2/4\\) each, together \\(A^2/2\\). The phase \\(\varphi\\) is gone. Compare with [2.6.5 Cyclostationary processes](/learning/statistical-signal-processing/2-6-5-cyclostationary/): it is exactly the spectrum of the sine with *random* phase.
+**Sine.** \\(x[k]\\) \\(=A\cos(\Omega\_0k+\varphi)\\) has two lines at \\(\pm\Omega\_0\\) with power \\(A^2/4\\) each, together \\(A^2/2\\). The phase \\(\varphi\\) is gone. Compare with [2.6.5 Cyclostationary processes](/learning/statistical-signal-processing/2-6-5-cyclostationary/): it is exactly the spectrum of the sine with *random* phase.
 
 **Square wave.** One period: \\(1,1,1,1,-1,-1,-1,-1\\).
 

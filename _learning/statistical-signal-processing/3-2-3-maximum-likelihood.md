@@ -41,7 +41,7 @@ $$
 \ln f = -\frac N2\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^N(x_i-m)^2 .
 $$
 
-Derivative with respect to \\(m\\): \\(\frac{1}{\sigma^2}\sum\_i(x\_i-m)=0\\). With respect to \\(\sigma^2\\): \\(-\frac{N}{2\sigma^2}+\frac{1}{2\sigma^4}\sum\_i(x\_i-m)^2\\) \\(=0\\). Therefore
+Derivative with respect to \\(m\\): \\(\frac{1}{\sigma^2}\sum\_i(x\_i-m)\\) \\(=0\\). With respect to \\(\sigma^2\\): \\(-\frac{N}{2\sigma^2}+\frac{1}{2\sigma^4}\sum\_i(x\_i-m)^2\\) \\(=0\\). Therefore
 
 $$
 \hat m_{\text{ML}} = \frac1N\sum_{i=1}^Nx_i, \qquad \hat\sigma^2_{\text{ML}} = \frac1N\sum_{i=1}^N(x_i-\hat m_{\text{ML}})^2 .
@@ -77,7 +77,7 @@ You need more than \\(K\\) vectors, or the estimated matrix is singular.
 
 ## Another density, same recipe
 
-Waiting times with \\(f(x)=\lambda e^{-\lambda x}\\): \\(\ln f=N\ln\lambda-\lambda\sum\_ix\_i\\), derivative \\(\frac N\lambda-\sum\_ix\_i=0\\), so \\(\hat\lambda=1/\bar x\\). No new idea needed.
+Waiting times with \\(f(x)=\lambda e^{-\lambda x}\\): \\(\ln f\\) \\(=N\ln\lambda-\lambda\sum\_ix\_i\\), derivative \\(\frac N\lambda-\sum\_ix\_i=0\\), so \\(\hat\lambda=1/\bar x\\). No new idea needed.
 
 ## On the robots
 

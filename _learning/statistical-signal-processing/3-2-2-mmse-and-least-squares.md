@@ -32,7 +32,7 @@ $$
 
 Another way to read \\(\mathbf{R}\mathbf{a}=\mathbf{r}\\): \\(\mathcal{E}\\{\mathbf{X}(Y-\mathbf{a}^T\mathbf{X})\\}\\) \\(=\mathbf{0}\\). The remaining error is **orthogonal** to all inputs. If it were not, there would still be something left to exploit. To include a constant, add an input that is always 1.
 
-**Worked example: prediction.** Predict \\(Y=X[k+1]\\) from \\(\mathbf{X}=(X[k],\,X[k-1])^T\\) for \\(R[\kappa]=0.9^{\lvert\kappa\rvert}\\):
+**Worked example: prediction.** Predict \\(Y=X[k+1]\\) from \\(\mathbf{X}=(X[k],\,X[k-1])^T\\) for \\(R[\kappa]\\) \\(=0.9^{\lvert\kappa\rvert}\\):
 
 $$
 \begin{pmatrix} 1 & 0.9 \\ 0.9 & 1 \end{pmatrix}\mathbf{a} = \begin{pmatrix} 0.9 \\ 0.81 \end{pmatrix} \;\Rightarrow\; \mathbf{a} = \begin{pmatrix} 0.9 \\ 0 \end{pmatrix}, \qquad J_{\min} = 1-0.81 = 0.19 .

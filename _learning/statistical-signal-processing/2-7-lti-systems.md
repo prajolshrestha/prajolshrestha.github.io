@@ -104,7 +104,7 @@ The skull and the spine pass vibrations from the feet to the camera. Sole accele
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- \\(m\_Y=m\_XH(e^{j0})\\), \\(R\_{YX}=h\ast R\_{XX}\\), \\(S\_{YY}=\lvert H\rvert^2S\_{XX}\\).
+- \\(m\_Y=m\_XH(e^{j0})\\), \\(R\_{YX}=h\ast R\_{XX}\\), \\(S\_{YY}\\) \\(=\lvert H\rvert^2S\_{XX}\\).
 - White noise in: the cross-correlation is the impulse response, even with noise added at the output.
 - The output PSD keeps only \\(\lvert H\rvert\\). For the phase you need the cross-spectrum.
 </div>

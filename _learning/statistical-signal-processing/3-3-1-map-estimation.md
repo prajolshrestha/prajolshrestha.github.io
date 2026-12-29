@@ -57,7 +57,7 @@ For \\(p=0.2\\) and \\(\sigma=0.5\\) the threshold is \\(0.5+0.25\ln0.25=0.153\\
 
 ## Example: a normal prior is a regulariser
 
-Linear model \\(\mathbf{y}=\mathbf{X}^T\mathbf{a}+\text{noise}\\) with noise variance \\(\sigma\_n^2\\), and a prior that the coefficients are small, \\(a\_k\sim\mathcal N(0,\sigma\_p^2)\\). The negative logarithm to be *minimised* is
+Linear model \\(\mathbf{y}\\) \\(=\mathbf{X}^T\mathbf{a}+\text{noise}\\) with noise variance \\(\sigma\_n^2\\), and a prior that the coefficients are small, \\(a\_k\sim\mathcal N(0,\sigma\_p^2)\\). The negative logarithm to be *minimised* is
 
 $$
 \frac{1}{2\sigma_n^2}\lVert\mathbf{y}-\mathbf{X}^T\mathbf{a}\rVert^2 + \frac{1}{2\sigma_p^2}\lVert\mathbf{a}\rVert^2 .

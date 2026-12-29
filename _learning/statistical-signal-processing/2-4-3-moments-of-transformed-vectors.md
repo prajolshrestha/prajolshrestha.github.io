@@ -28,7 +28,7 @@ $$
 \mathbf{R}_{\mathbf{YY}} = \mathcal{E}\{\mathbf{A}\mathbf{X}\,\mathbf{X}^H\mathbf{A}^H\} = \mathbf{A}\,\mathbf{R}_{\mathbf{XX}}\,\mathbf{A}^H, \qquad \mathbf{C}_{\mathbf{YY}} = \mathbf{A}\,\mathbf{C}_{\mathbf{XX}}\,\mathbf{A}^H .
 $$
 
-The cross-correlations need only one factor: \\(\mathbf{R}\_{\mathbf{YX}}=\mathbf{A}\mathbf{R}\_{\mathbf{XX}}\\) and \\(\mathbf{R}\_{\mathbf{XY}}\\) \\(=\mathbf{R}\_{\mathbf{XX}}\mathbf{A}^H\\). (Third and higher moments do not simplify like this; you need all joint moments of the inputs.)
+The cross-correlations need only one factor: \\(\mathbf{R}\_{\mathbf{YX}}\\) \\(=\mathbf{A}\mathbf{R}\_{\mathbf{XX}}\\) and \\(\mathbf{R}\_{\mathbf{XY}}\\) \\(=\mathbf{R}\_{\mathbf{XX}}\mathbf{A}^H\\). (Third and higher moments do not simplify like this; you need all joint moments of the inputs.)
 
 **Worked example.** The leaking channels of [2.4.2 Linear transform of random vectors](/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/) with uncorrelated inputs of variance 1, \\(\mathbf{C}\_{\mathbf{XX}}=\mathbf{I}\\):
 
@@ -36,11 +36,11 @@ $$
 \mathbf{C}_{\mathbf{YY}} = \mathbf{A}\mathbf{A}^T = \begin{pmatrix} 1.4^2+0.6^2 & 1.4\cdot0.5+0.6\cdot1.1 \\ \cdot & 0.5^2+1.1^2 \end{pmatrix} = \begin{pmatrix} 2.32 & 1.36 \\ 1.36 & 1.46 \end{pmatrix} .
 $$
 
-Mixing created a correlation of \\(1.36/\sqrt{2.32\cdot1.46}=0.74\\) out of nothing.
+Mixing created a correlation of \\(1.36/\sqrt{2.32\cdot1.46}\\) \\(=0.74\\) out of nothing.
 
 ## Linear combinations
 
-One output is the special case \\(Y=\mathbf{a}^H\mathbf{X}=\sum\_i a\_i^\ast X\_i\\):
+One output is the special case \\(Y\\) \\(=\mathbf{a}^H\mathbf{X}\\) \\(=\sum\_i a\_i^\ast X\_i\\):
 
 $$
 m_Y = \mathbf{a}^H\mathbf{m}_{\mathbf{X}}, \qquad \sigma_Y^{\lvert2\rvert} = \mathbf{a}^H\mathbf{C}_{\mathbf{XX}}\,\mathbf{a} .
@@ -94,7 +94,7 @@ the hand is uncertain by 4.2 mm in \\(x\\) and 3 mm in \\(y\\), and the two erro
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- \\(\mathbf{m}\_{\mathbf{Y}}=\mathbf{A}\mathbf{m}\_{\mathbf{X}}\\) and \\(\mathbf{C}\_{\mathbf{YY}}\\) \\(=\mathbf{A}\mathbf{C}\_{\mathbf{XX}}\mathbf{A}^H\\), for every density.
+- \\(\mathbf{m}\_{\mathbf{Y}}\\) \\(=\mathbf{A}\mathbf{m}\_{\mathbf{X}}\\) and \\(\mathbf{C}\_{\mathbf{YY}}\\) \\(=\mathbf{A}\mathbf{C}\_{\mathbf{XX}}\mathbf{A}^H\\), for every density.
 - Variance of a combination: \\(\mathbf{a}^H\mathbf{C}\mathbf{a}\\). Averaging \\(N\\) uncorrelated values divides the variance by \\(N\\).
 - Sums of many independent terms tend to be normal, unless one term dominates.
 </div>

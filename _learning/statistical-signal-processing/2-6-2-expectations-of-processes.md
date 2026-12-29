@@ -44,7 +44,7 @@ $$
 ## Properties
 
 - **On the diagonal**: \\(R\_{XX}[k,k]\\) \\(=\mathcal{E}\\{\lvert X[k]\rvert^2\\}\ge0\\), the power.
-- **Swapping the times conjugates**: \\(R\_{XX}[k\_1,k\_2]=R\_{XX}^\ast [k\_2,k\_1]\\) and \\(R\_{XY}[k\_1,k\_2]=R\_{YX}^\ast [k\_2,k\_1]\\).
+- **Swapping the times conjugates**: \\(R\_{XX}[k\_1,k\_2]\\) \\(=R\_{XX}^\ast [k\_2,k\_1]\\) and \\(R\_{XY}[k\_1,k\_2]\\) \\(=R\_{YX}^\ast [k\_2,k\_1]\\).
 - **Positive semidefinite**: for any times \\(k\_i\\) and numbers \\(a\_i\\),
 
 $$
@@ -71,7 +71,7 @@ Neither depends only on the distance \\(k\_1-k\_2\\). Processes for which it doe
 
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
-The heading error of a robot without a compass is a random walk with \\(\sigma=0.02\\) rad per step. After 25 steps the variance is \\(25\cdot0.0004=0.01\\) rad², after 100 steps 0.04 rad². The covariance between the two moments is \\(0.0004\cdot25=0.01\\), so the correlation coefficient is \\(0.01/\sqrt{0.01\cdot0.04}=0.5\\). A compass reading at \\(k=100\\) therefore also tells you something about where the robot was
+The heading error of a robot without a compass is a random walk with \\(\sigma=0.02\\) rad per step. After 25 steps the variance is \\(25\cdot0.0004=0.01\\) rad², after 100 steps 0.04 rad². The covariance between the two moments is \\(0.0004\cdot25=0.01\\), so the correlation coefficient is \\(0.01/\sqrt{0.01\cdot0.04}\\) \\(=0.5\\). A compass reading at \\(k=100\\) therefore also tells you something about where the robot was
 heading at \\(k=25\\). This is the idea of smoothing: correcting the past.
 </div>
 

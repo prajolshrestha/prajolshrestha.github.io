@@ -24,7 +24,7 @@ $$
 $$
 
 It is a two-sided Laplace transform of the density with the sign of \\(s\\) flipped. Expand
-the exponential, \\(e^{sX}=1+sX+\frac{s^2X^2}{2}+\dots\\), and take expectations term by term:
+the exponential, \\(e^{sX}\\) \\(=1+sX+\frac{s^2X^2}{2}+\dots\\), and take expectations term by term:
 
 $$
 \Phi_X(s) = 1 + s\,m_X^{(1)} + \frac{s^2}{2!}\, m_X^{(2)} + \frac{s^3}{3!}\, m_X^{(3)} + \dots

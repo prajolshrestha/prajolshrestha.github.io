@@ -37,7 +37,7 @@ $$
 \mathcal{E}\{g(X)\} = \int_{-\infty}^{\infty} g(x)\, f_X(x)\,\mathrm dx ,
 $$
 
-and you do not need the density of \\(g(X)\\) to compute it. For the die, \\(\mathcal{E}\\{X^2\\}=(1+4+\dots+36)/6=15.17\\).
+and you do not need the density of \\(g(X)\\) to compute it. For the die, \\(\mathcal{E}\\{X^2\\}\\) \\(=(1+4+\dots+36)/6\\) \\(=15.17\\).
 
 ## Linearity
 
@@ -79,7 +79,7 @@ average. Cosine is not linear.
 <div class="lrn-robot hum" markdown="1">
 **Humanoid.**
 The forces under both feet are strongly dependent. Still
-\\(\mathcal{E}\\{F\_L\\}+\mathcal{E}\\{F\_R\\}=\mathcal{E}\\{F\_L+F\_R\\}=589\\) N, without knowing anything about how the robot shifts its
+\\(\mathcal{E}\\{F\_L\\}+\mathcal{E}\\{F\_R\\}\\) \\(=\mathcal{E}\\{F\_L+F\_R\\}\\) \\(=589\\) N, without knowing anything about how the robot shifts its
 weight. If the two average readings do not add up to the weight, a sensor is
 wrong. Linearity gives you a free self-test.
 </div>

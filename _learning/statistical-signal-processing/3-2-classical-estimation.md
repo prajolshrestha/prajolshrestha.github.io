@@ -18,9 +18,9 @@ You repeat an experiment \\(N\\) times and get \\(x\_1,\dots,x\_N\\). The model 
 
 ## Two views of the same rule
 
-**Using it.** Put in the numbers, get a number: \\(\hat\phi=\Theta(x\_1,\dots,x\_N)\\). This is what runs in the robot.
+**Using it.** Put in the numbers, get a number: \\(\hat\phi\\) \\(=\Theta(x\_1,\dots,x\_N)\\). This is what runs in the robot.
 
-**Judging it.** Put in the random variables, get a random variable: \\(\hat\Phi=\Theta(X\_1,\dots,X\_N)\\). This is how the designer thinks: over all data that could have come, how are the results spread around the truth?
+**Judging it.** Put in the random variables, get a random variable: \\(\hat\Phi\\) \\(=\Theta(X\_1,\dots,X\_N)\\). This is how the designer thinks: over all data that could have come, how are the results spread around the truth?
 
 Note what is random and what is not: the *parameter* is fixed, the *estimate* is random. In [3.3 Bayesian parameter estimation](/learning/statistical-signal-processing/3-3-bayesian-estimation/) both will be random.
 

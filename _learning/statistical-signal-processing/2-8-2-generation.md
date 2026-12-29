@@ -45,7 +45,7 @@ Check: the variance of \\(X\_2\\) is \\(0.64+0.36=1\\), the covariance is 0.8. I
 
 ## Long signals
 
-A signal with a million samples would need a million times million matrix. For stationary signals continue the pattern instead: \\(X[k]=0.8\,X[k-1]+0.6\,W[k]\\). This recursive **filter** gives \\(R[\kappa]=0.8^{\lvert\kappa\rvert}\\) for as long as you like. In general, choose a filter with \\(\lvert H\rvert^2\\) equal to the wanted PSD ([2.7 LTI systems and WSS processes](/learning/statistical-signal-processing/2-7-lti-systems/)). The matrix method remains the tool for short vectors and for everything that is not stationary.
+A signal with a million samples would need a million times million matrix. For stationary signals continue the pattern instead: \\(X[k]=0.8\,X[k-1]+0.6\,W[k]\\). This recursive **filter** gives \\(R[\kappa]\\) \\(=0.8^{\lvert\kappa\rvert}\\) for as long as you like. In general, choose a filter with \\(\lvert H\rvert^2\\) equal to the wanted PSD ([2.7 LTI systems and WSS processes](/learning/statistical-signal-processing/2-7-lti-systems/)). The matrix method remains the tool for short vectors and for everything that is not stationary.
 
 The method controls first and second moments only. If the real noise has heavy tails, Gaussian imitations will be too kind to your controller.
 

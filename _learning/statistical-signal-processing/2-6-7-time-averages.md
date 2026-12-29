@@ -65,7 +65,7 @@ With a finite recording the two definitions differ only by a factor. Which one i
 
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
-Battery planning needs the average motor *power* over a drive, so an RMS current: a power signal. A curb needs one short burst of *energy*: a single pulse of 1.5 A decaying with 0.95 per sample has \\(r\_{xx}[0]=2.25/(1-0.9025)=23.1\\) A². Asking for the average power of the curb makes no sense; it depends on how long you wait afterwards.
+Battery planning needs the average motor *power* over a drive, so an RMS current: a power signal. A curb needs one short burst of *energy*: a single pulse of 1.5 A decaying with 0.95 per sample has \\(r\_{xx}[0]\\) \\(=2.25/(1-0.9025)\\) \\(=23.1\\) A². Asking for the average power of the curb makes no sense; it depends on how long you wait afterwards.
 </div>
 
 <div class="lrn-robot hum" markdown="1">

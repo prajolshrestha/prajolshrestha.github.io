@@ -76,7 +76,7 @@ A satellite position fix has an error \\(Z=X+jY\\) (east plus \\(j\\) north) wit
 
 <div class="lrn-robot hum" markdown="1">
 **Humanoid.**
-To detect a vibration at 2 Hz in the hip sensor, compute one DFT coefficient \\(Z\\) and compare \\(\lvert Z\rvert^2\\) with a threshold. With noise only, \\(Z\\) is circular. For one false alarm in 1000 set \\(e^{-t/\sigma^{\lvert2\rvert}}\\) \\(=0.001\\), so \\(t=6.9\,\sigma^{\lvert2\rvert}\\). No table needed.
+To detect a vibration at 2 Hz in the hip sensor, compute one DFT coefficient \\(Z\\) and compare \\(\lvert Z\rvert^2\\) with a threshold. With noise only, \\(Z\\) is circular. For one false alarm in 1000 set \\(e^{-t/\sigma^{\lvert2\rvert}}\\) \\(=0.001\\), so \\(t\\) \\(=6.9\,\sigma^{\lvert2\rvert}\\). No table needed.
 </div>
 
 <div class="lrn-box take" markdown="1">
@@ -84,7 +84,7 @@ To detect a vibration at 2 Hz in the hip sensor, compute one DFT coefficient \\(
 
 - A complex normal variable needs five real numbers. Mean and variance hold only three.
 - If the cloud is round (pseudo-variance 0), the short density with \\(\pi\\) and without \\(\frac12\\) is valid.
-- For vectors: equal covariances of both parts and \\(\mathbf{C}\_{\mathbf{XY}}=-\mathbf{C}\_{\mathbf{YX}}\\).
+- For vectors: equal covariances of both parts and \\(\mathbf{C}\_{\mathbf{XY}}\\) \\(=-\mathbf{C}\_{\mathbf{YX}}\\).
 </div>
 
 <div class="lrn-box try" markdown="1">

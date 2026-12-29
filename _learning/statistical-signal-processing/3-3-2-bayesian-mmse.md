@@ -76,7 +76,7 @@ Between two pings the robot drives on: the mean moves by the distance driven and
 
 <div class="lrn-robot hum" markdown="1">
 **Humanoid.**
-How far does the torso lean? The gyroscope, summed up, predicts 2.0° with \\(\sigma=0.5°\\). The accelerometer, reading the direction of gravity, says 3.0° with \\(\sigma=1.0°\\) (it is disturbed by every step). Weight \\(w=\frac{0.25}{0.25+1}=0.2\\): the best estimate is 2.2°, with \\(\sigma=\sqrt{0.25\cdot0.8}=0.45°\\). This fusion runs a few hundred times per second in every walking robot.
+How far does the torso lean? The gyroscope, summed up, predicts 2.0° with \\(\sigma=0.5°\\). The accelerometer, reading the direction of gravity, says 3.0° with \\(\sigma=1.0°\\) (it is disturbed by every step). Weight \\(w=\frac{0.25}{0.25+1}=0.2\\): the best estimate is 2.2°, with \\(\sigma\\) \\(=\sqrt{0.25\cdot0.8}\\) \\(=0.45°\\). This fusion runs a few hundred times per second in every walking robot.
 </div>
 
 <div class="lrn-box take" markdown="1">
@@ -89,5 +89,5 @@ How far does the torso lean? The gyroscope, summed up, predicts 2.0° with \\(\s
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-Prior \\(\mathcal N(20,\,2^2)\\) for a room temperature, one thermometer reading 23 with \\(\sigma=1\\). Estimate and uncertainty? (\\(w=4/5\\): 22.4, \\(\sigma=\sqrt{4\cdot\frac15}=0.89\\).)
+Prior \\(\mathcal N(20,\,2^2)\\) for a room temperature, one thermometer reading 23 with \\(\sigma=1\\). Estimate and uncertainty? (\\(w=4/5\\): 22.4, \\(\sigma\\) \\(=\sqrt{4\cdot\frac15}\\) \\(=0.89\\).)
 </div>

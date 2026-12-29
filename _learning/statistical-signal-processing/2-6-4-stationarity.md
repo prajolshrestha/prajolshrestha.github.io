@@ -32,7 +32,7 @@ $$
 
 SSS implies WSS (if the moments exist). The reverse does not hold, except for Gaussian processes, where mean and covariance fix everything.
 
-Two processes are *jointly* WSS if both are WSS and also \\(R\_{XY}[k+\kappa,k]=R\_{XY}[\kappa]\\).
+Two processes are *jointly* WSS if both are WSS and also \\(R\_{XY}[k+\kappa,k]\\) \\(=R\_{XY}[\kappa]\\).
 
 {% include learning_anim.liquid id="ssp-stationary" script="ssp-stationary" extra="ssp-core"
    caption="The orange line cuts the ensemble at one time k and moves on. In the stationary case the density at k never changes. The mean may drift, the spread may grow, or, hardest to see, only the rhythm changes: then the density at each k stays the same and only the correlation gives it away." %}
@@ -43,11 +43,11 @@ A process that is stationary with independent samples is called **IID**: indepen
 
 ## Properties of R[κ] for WSS processes
 
-1. **Even symmetry**: \\(R\_{XX}[-\kappa]=R\_{XX}^\ast [\kappa]\\). For real processes: the same to the left and to the right.
+1. **Even symmetry**: \\(R\_{XX}[-\kappa]\\) \\(=R\_{XX}^\ast [\kappa]\\). For real processes: the same to the left and to the right.
 2. **Maximum at zero**: \\(\lvert R\_{XX}[\kappa]\rvert\le R\_{XX}[0]\\). Nothing resembles a signal more than itself without shift.
 3. **Periodic processes have a periodic ACF** with the same period.
 4. **Large distances**: if the process has no periodic part, samples far apart lose their link, and \\(R\_{XX}[\kappa]\to\lvert m\_X\rvert^2\\).
-5. **Cross-correlation**: \\(R\_{XY}[-\kappa]=R\_{YX}^\ast [\kappa]\\). Its maximum can be anywhere, which is why it can measure delays.
+5. **Cross-correlation**: \\(R\_{XY}[-\kappa]\\) \\(=R\_{YX}^\ast [\kappa]\\). Its maximum can be anywhere, which is why it can measure delays.
 
 *Proof of 2.* For any number \\(c\\),
 

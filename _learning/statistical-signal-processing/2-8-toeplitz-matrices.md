@@ -34,7 +34,7 @@ Equal values along every diagonal: a **Toeplitz** matrix. \\(N\\) numbers instea
 
 ## Eigenvalues and spectrum
 
-Take a unit eigenvector \\(\mathbf{q}\_i\\) and use it as the coefficients of a filter with frequency response \\(Q\_i(e^{j\Omega})\\). The output power is \\(\mathbf{q}\_i^H\mathbf{R}\mathbf{q}\_i=\lambda\_i\\) on the one hand, and an integral over the PSD ([2.7 LTI systems and WSS processes](/learning/statistical-signal-processing/2-7-lti-systems/)) on the other:
+Take a unit eigenvector \\(\mathbf{q}\_i\\) and use it as the coefficients of a filter with frequency response \\(Q\_i(e^{j\Omega})\\). The output power is \\(\mathbf{q}\_i^H\mathbf{R}\mathbf{q}\_i\\) \\(=\lambda\_i\\) on the one hand, and an integral over the PSD ([2.7 LTI systems and WSS processes](/learning/statistical-signal-processing/2-7-lti-systems/)) on the other:
 
 $$
 \lambda_i = \frac{1}{2\pi}\int_{-\pi}^{\pi} S_{XX}(e^{j\Omega})\,\lvert Q_i(e^{j\Omega})\rvert^2\,\mathrm d\Omega, \qquad \frac{1}{2\pi}\int_{-\pi}^{\pi}\lvert Q_i\rvert^2\,\mathrm d\Omega = 1 .
@@ -51,7 +51,7 @@ $$
 
 ## Eigenvalue spread
 
-The **condition number** \\(\chi=\lambda\_{\max}/\lambda\_{\min}\\) tells how much errors are magnified when you solve equations with \\(\mathbf{R}\\). From the bounds,
+The **condition number** \\(\chi\\) \\(=\lambda\_{\max}/\lambda\_{\min}\\) tells how much errors are magnified when you solve equations with \\(\mathbf{R}\\). From the bounds,
 
 $$
 \chi = \frac{\lambda_{\max}}{\lambda_{\min}} \;\le\; \frac{\max S_{XX}}{\min S_{XX}} .
@@ -59,7 +59,7 @@ $$
 
 White noise has \\(\chi=1\\), the best possible. The more "coloured" the process, the worse.
 
-**Worked example.** \\(R[\kappa]=a^{\lvert\kappa\rvert}\\) has the PSD \\(\frac{1-a^2}{1-2a\cos\Omega+a^2}\\) between \\(\frac{1-a}{1+a}\\) and \\(\frac{1+a}{1-a}\\). The bound on the spread is \\(\big(\frac{1+a}{1-a}\big)^2\\): 32 for \\(a=0.7\\) and 361 for \\(a=0.9\\). For \\(a=0.7\\) and \\(N=30\\) the actual spread is 30, close to the limit.
+**Worked example.** \\(R[\kappa]\\) \\(=a^{\lvert\kappa\rvert}\\) has the PSD \\(\frac{1-a^2}{1-2a\cos\Omega+a^2}\\) between \\(\frac{1-a}{1+a}\\) and \\(\frac{1+a}{1-a}\\). The bound on the spread is \\(\big(\frac{1+a}{1-a}\big)^2\\): 32 for \\(a=0.7\\) and 361 for \\(a=0.9\\). For \\(a=0.7\\) and \\(N=30\\) the actual spread is 30, close to the limit.
 
 ## On the robots
 

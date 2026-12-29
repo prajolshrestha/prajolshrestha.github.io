@@ -43,7 +43,7 @@ For an invertible \\(\mathbf{A}\\) you can also check it with the density formul
 - **Any normal vector can be made independent.** Turn it onto its eigenvectors, see [2.8.1 Innovations representations](/learning/statistical-signal-processing/2-8-1-innovations/).
 
 **Worked example.** \\(\mathbf{X}\sim\mathcal N(\mathbf{0},\mathbf{I})\\) and the leaking channels \\(\mathbf{A}=\begin{pmatrix}1.4&0.6\\\\0.5&1.1\end{pmatrix}\\). Without any integral:
-\\(\mathbf{Y}\sim\mathcal N\Big(\mathbf{0},\begin{pmatrix}2.32&1.36\\\\1.36&1.46\end{pmatrix}\Big)\\). Using [2.2.4 Conditional densities](/learning/statistical-signal-processing/2-2-4-conditional-distributions/) we can also say what \\(Y\_1\\) tells about \\(Y\_2\\): the conditional mean is \\(\frac{1.36}{2.32}y\_1=0.59\,y\_1\\) and the conditional variance \\(1.46-\frac{1.36^2}{2.32}=0.66\\).
+\\(\mathbf{Y}\sim\mathcal N\Big(\mathbf{0},\begin{pmatrix}2.32&1.36\\\\1.36&1.46\end{pmatrix}\Big)\\). Using [2.2.4 Conditional densities](/learning/statistical-signal-processing/2-2-4-conditional-distributions/) we can also say what \\(Y\_1\\) tells about \\(Y\_2\\): the conditional mean is \\(\frac{1.36}{2.32}y\_1\\) \\(=0.59\,y\_1\\) and the conditional variance \\(1.46-\frac{1.36^2}{2.32}\\) \\(=0.66\\).
 
 ## On the robots
 
