@@ -60,6 +60,10 @@
   .lrn-lessons a:hover { color: var(--global-theme-color, #2a78d6); }
   .lrn-lessons .num { opacity: 0.55; font-variant-numeric: tabular-nums; min-width: 1.6rem; }
   .lrn-lessons .txt small { display: block; opacity: 0.7; }
+  .lrn-numbered .num { min-width: 3.1rem; }
+  .lrn-lessons li.lrn-head { border: 0; }
+  .lrn-lessons li.lrn-head h3 { margin: 2rem 0 0.2rem; }
+  .lrn-lessons li.lrn-head h4 { margin: 1.4rem 0 0.4rem; font-size: 1.05rem; opacity: 0.8; }
 
   .lrn-nav { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: space-between; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--global-divider-color); }
   .lrn-nav a {
@@ -74,6 +78,17 @@
   .lrn-src { margin-top: 1.5rem; font-size: 0.85rem; }
   .lrn-box { border-left: 3px solid var(--global-theme-color, #2a78d6); padding: 0.1rem 0 0.1rem 0.9rem; margin: 1.2rem 0; }
   .lrn-box.try { border-left-color: #eb6834; }
+  .lrn-box.take { border-left-color: #1baf7a; }
+
+  /* Robot examples: an icon drawn as a mask, so it follows the text colour. */
+  .lrn-robot { position: relative; border: 1px solid var(--global-divider-color); border-radius: 8px; padding: 0.8rem 1rem 0.1rem 4.4rem; margin: 0.9rem 0; min-height: 5.2rem; }
+  .lrn-robot::before {
+    content: ""; position: absolute; left: 0.75rem; top: 0.8rem; width: 2.9rem; height: 3.8rem;
+    background: var(--global-theme-color, #2a78d6);
+    -webkit-mask: var(--lrn-robot-icon) center top / contain no-repeat; mask: var(--lrn-robot-icon) center top / contain no-repeat;
+  }
+  .lrn-robot.uni { --lrn-robot-icon: url("/assets/img/learning/ssp/unicycle.svg"); }
+  .lrn-robot.hum { --lrn-robot-icon: url("/assets/img/learning/ssp/humanoid.svg"); }
 
   @media (max-width: 576px) {
     .lrn-grid { grid-template-columns: 1fr; }
@@ -157,7 +172,7 @@
   .lrn-plot-table summary { cursor: pointer; opacity: 0.75; }
   .lrn-plot-table table { margin-top: 0.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
   .lrn-plot-table th, .lrn-plot-table td { padding: 0.2rem 0.8rem 0.2rem 0; border-bottom: 1px solid var(--global-divider-color); text-align: left; }
-</style> <p>These are my working notes, turned into something readable. Everything here comes from my practice repositories on GitHub — the main <a href="https://github.com/prajolshrestha/programming-and-maths-Problems" rel="external nofollow noopener" target="_blank">programming and maths repository</a> plus dedicated ones for deep learning, computer vision and signal processing. Each course is material I worked through from first principles, and each lesson keeps the code that made the idea click, plus a way to run it yourself.</p> <p>Courses are grouped into tracks. Status tags are honest about how far I have actually got — several are still in progress.</p> <div class="lrn-track"> <h2>Programming languages</h2> <p class="blurb">Working from first principles in each language, with runnable exercises.</p> <div class="lrn-grid"> <a class="lrn-card" href="/learning/c/"> <h3>C</h3> <div class="sum">Pointers, structs, manual memory, and a first taste of threads.</div> <div class="lrn-meta"> <span class="lrn-pill">6 lessons</span> <span class="lrn-pill">working on it</span> </div> </a> <a class="lrn-card" href="/learning/cpp/"> <h3>C++</h3> <div class="sum">Language basics through build systems, ending in an SFML snake game.</div> <div class="lrn-meta"> <span class="lrn-pill">14 lessons</span> <span class="lrn-pill">basics, toolchain and snake game done</span> </div> </a> <a class="lrn-card" href="/learning/rust/"> <h3>Rust</h3> <div class="sum">Cargo, ownership, control flow and loops from the ground up.</div> <div class="lrn-meta"> <span class="lrn-pill">5 lessons</span> <span class="lrn-pill">basics started</span> </div> </a> <a class="lrn-card" href="/learning/python/"> <h3>Python</h3> <div class="sum">Basics to dunder methods, decorators, metaclasses and Numba.</div> <div class="lrn-meta"> <span class="lrn-pill">12 lessons</span> <span class="lrn-pill">basics to advanced, NumPy and GPU</span> </div> </a> <a class="lrn-card" href="/learning/assembly/"> <h3>Assembly</h3> <div class="sum">x86 32-bit — jumps, the stack, functions, and calling C.</div> <div class="lrn-meta"> <span class="lrn-pill">7 lessons</span> <span class="lrn-pill">x86-32 basics done, 64-bit coming soon</span> </div> </a> <a class="lrn-card" href="/learning/bash/"> <h3>Bash scripting</h3> <div class="sum">Control flow, I/O redirection, debugging, and driving Python.</div> <div class="lrn-meta"> <span class="lrn-pill">5 lessons</span> <span class="lrn-pill">basics completed</span> </div> </a> <a class="lrn-card" href="/learning/data-structures-and-patterns/"> <h3>Data structures &amp; patterns</h3> <div class="sum">Linked lists plus singleton and factory patterns in C++ and Python.</div> <div class="lrn-meta"> <span class="lrn-pill">4 lessons</span> <span class="lrn-pill">revision started</span> </div> </a> </div> </div> <div class="lrn-track"> <h2>Accelerated computing</h2> <p class="blurb">Getting real speedups out of GPUs and many-core CPUs.</p> <div class="lrn-grid"> <a class="lrn-card" href="/learning/cuda/"> <h3>CUDA</h3> <div class="sum">Five classic GPU kernels, each optimised step by step.</div> <div class="lrn-meta"> <span class="lrn-pill">5 lessons</span> <span class="lrn-pill">basics started</span> </div> </a> <a class="lrn-card" href="/learning/parallel-cpp/"> <h3>Parallel C++</h3> <div class="sum">Splitting work across threads when jobs are uneven.</div> <div class="lrn-meta"> <span class="lrn-pill">2 lessons</span> <span class="lrn-pill">workload distribution done, OpenMP and MPI planned</span> </div> </a> </div> </div> <div class="lrn-track"> <h2>Mathematics &amp; optimization</h2> <p class="blurb">The maths that the rest of the work stands on, worked by hand in code, signals included.</p> <div class="lrn-grid"> <a class="lrn-card" href="/learning/linear-algebra/"> <h3>Linear algebra</h3> <div class="sum">Vectors and matrices through eigendecomposition, SVD and quadratic forms.</div> <div class="lrn-meta"> <span class="lrn-pill">11 lessons</span> <span class="lrn-pill">advanced done, revision required</span> </div> </a> <a class="lrn-card" href="/learning/convex-optimization/"> <h3>Convex optimization</h3> <div class="sum">Convex sets and duality up to MPC, stochastic MPC and autograd.</div> <div class="lrn-meta"> <span class="lrn-pill">11 lessons</span> <span class="lrn-pill">in progress</span> </div> </a> <a class="lrn-card" href="/learning/signal-processing/"> <h3>Signal processing</h3> <div class="sum">Complex numbers to wavelets: the DFT and FFT, convolution, FIR and IIR filters, denoising and resampling.</div> <div class="lrn-meta"> <span class="lrn-pill">13 lessons</span> <span class="lrn-pill">advanced topics in progress</span> </div> </a> <a class="lrn-card" href="/learning/geometry/"> <h3>Geometry</h3> <div class="sum">Geometric objects and predicates with Shapely.</div> <div class="lrn-meta"> <span class="lrn-pill">4 lessons</span> <span class="lrn-pill">basics done</span> </div> </a> </div> </div> <div class="lrn-track"> <h2>Artificial intelligence</h2> <p class="blurb">Learning from data, built on the maths and the hardware above.</p> <div class="lrn-grid"> <div class="lrn-card"> <h3>Machine learning</h3> <div class="sum">Classical models — regression, classification and clustering — from first principles.</div> <div class="lrn-meta"> <span class="lrn-pill">planned</span> <span class="lrn-pill soon">write-up coming</span> </div> </div> <a class="lrn-card" href="/learning/deep-learning/"> <h3>Deep learning</h3> <div class="sum">Tensors and layers to ResNets, U-Nets, transformers, diffusion and PaliGemma.</div> <div class="lrn-meta"> <span class="lrn-pill">17 lessons</span> <span class="lrn-pill">in progress</span> </div> </a> <a class="lrn-card" href="/learning/computer-vision/"> <h3>Computer vision</h3> <div class="sum">Pixels and filters to corners, homographies, two-view geometry, stereo, optical flow and deep detectors.</div> <div class="lrn-meta"> <span class="lrn-pill">12 lessons</span> <span class="lrn-pill">basics done, stereo and SfM in progress</span> </div> </a> <a class="lrn-card" href="/learning/world-models/"> <h3>World models</h3> <div class="sum">Robots that learn an internal simulator of the world, then imagine before they act.</div> <div class="lrn-meta"> <span class="lrn-pill">2 lessons</span> <span class="lrn-pill">in progress</span> </div> </a> <div class="lrn-card"> <h3>Reinforcement learning</h3> <div class="sum">Agents that learn by trial and error, from bandits to policy gradients.</div> <div class="lrn-meta"> <span class="lrn-pill">planned</span> <span class="lrn-pill soon">write-up coming</span> </div> </div> </div> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+</style> <p>These are my working notes, turned into something readable. Everything here comes from my practice repositories on GitHub — the main <a href="https://github.com/prajolshrestha/programming-and-maths-Problems" rel="external nofollow noopener" target="_blank">programming and maths repository</a> plus dedicated ones for deep learning, computer vision and signal processing. Each course is material I worked through from first principles, and each lesson keeps the code that made the idea click, plus a way to run it yourself.</p> <p>Courses are grouped into tracks. Status tags are honest about how far I have actually got — several are still in progress.</p> <div class="lrn-track"> <h2>Programming languages</h2> <p class="blurb">Working from first principles in each language, with runnable exercises.</p> <div class="lrn-grid"> <a class="lrn-card" href="/learning/c/"> <h3>C</h3> <div class="sum">Pointers, structs, manual memory, and a first taste of threads.</div> <div class="lrn-meta"> <span class="lrn-pill">6 lessons</span> <span class="lrn-pill">working on it</span> </div> </a> <a class="lrn-card" href="/learning/cpp/"> <h3>C++</h3> <div class="sum">Language basics through build systems, ending in an SFML snake game.</div> <div class="lrn-meta"> <span class="lrn-pill">14 lessons</span> <span class="lrn-pill">basics, toolchain and snake game done</span> </div> </a> <a class="lrn-card" href="/learning/rust/"> <h3>Rust</h3> <div class="sum">Cargo, ownership, control flow and loops from the ground up.</div> <div class="lrn-meta"> <span class="lrn-pill">5 lessons</span> <span class="lrn-pill">basics started</span> </div> </a> <a class="lrn-card" href="/learning/python/"> <h3>Python</h3> <div class="sum">Basics to dunder methods, decorators, metaclasses and Numba.</div> <div class="lrn-meta"> <span class="lrn-pill">12 lessons</span> <span class="lrn-pill">basics to advanced, NumPy and GPU</span> </div> </a> <a class="lrn-card" href="/learning/assembly/"> <h3>Assembly</h3> <div class="sum">x86 32-bit — jumps, the stack, functions, and calling C.</div> <div class="lrn-meta"> <span class="lrn-pill">7 lessons</span> <span class="lrn-pill">x86-32 basics done, 64-bit coming soon</span> </div> </a> <a class="lrn-card" href="/learning/bash/"> <h3>Bash scripting</h3> <div class="sum">Control flow, I/O redirection, debugging, and driving Python.</div> <div class="lrn-meta"> <span class="lrn-pill">5 lessons</span> <span class="lrn-pill">basics completed</span> </div> </a> <a class="lrn-card" href="/learning/data-structures-and-patterns/"> <h3>Data structures &amp; patterns</h3> <div class="sum">Linked lists plus singleton and factory patterns in C++ and Python.</div> <div class="lrn-meta"> <span class="lrn-pill">4 lessons</span> <span class="lrn-pill">revision started</span> </div> </a> </div> </div> <div class="lrn-track"> <h2>Accelerated computing</h2> <p class="blurb">Getting real speedups out of GPUs and many-core CPUs.</p> <div class="lrn-grid"> <a class="lrn-card" href="/learning/cuda/"> <h3>CUDA</h3> <div class="sum">Five classic GPU kernels, each optimised step by step.</div> <div class="lrn-meta"> <span class="lrn-pill">5 lessons</span> <span class="lrn-pill">basics started</span> </div> </a> <a class="lrn-card" href="/learning/parallel-cpp/"> <h3>Parallel C++</h3> <div class="sum">Splitting work across threads when jobs are uneven.</div> <div class="lrn-meta"> <span class="lrn-pill">2 lessons</span> <span class="lrn-pill">workload distribution done, OpenMP and MPI planned</span> </div> </a> </div> </div> <div class="lrn-track"> <h2>Mathematics &amp; optimization</h2> <p class="blurb">The maths that the rest of the work stands on, worked by hand in code, signals included.</p> <div class="lrn-grid"> <a class="lrn-card" href="/learning/linear-algebra/"> <h3>Linear algebra</h3> <div class="sum">Vectors and matrices through eigendecomposition, SVD and quadratic forms.</div> <div class="lrn-meta"> <span class="lrn-pill">11 lessons</span> <span class="lrn-pill">advanced done, revision required</span> </div> </a> <a class="lrn-card" href="/learning/convex-optimization/"> <h3>Convex optimization</h3> <div class="sum">Convex sets and duality up to MPC, stochastic MPC and autograd.</div> <div class="lrn-meta"> <span class="lrn-pill">11 lessons</span> <span class="lrn-pill">in progress</span> </div> </a> <a class="lrn-card" href="/learning/signal-processing/"> <h3>Signal processing</h3> <div class="sum">Complex numbers to wavelets: the DFT and FFT, convolution, FIR and IIR filters, denoising and resampling.</div> <div class="lrn-meta"> <span class="lrn-pill">13 lessons</span> <span class="lrn-pill">advanced topics in progress</span> </div> </a> <a class="lrn-card" href="/learning/statistical-signal-processing/"> <h3>Statistical signal processing</h3> <div class="sum">From eight numbers and a mean to random processes, power spectra and Bayesian estimation, with a unicycle and a humanoid robot in every lesson.</div> <div class="lrn-meta"> <span class="lrn-pill">47 lessons</span> <span class="lrn-pill">chapters 2 and 3 done</span> </div> </a> <a class="lrn-card" href="/learning/geometry/"> <h3>Geometry</h3> <div class="sum">Geometric objects and predicates with Shapely.</div> <div class="lrn-meta"> <span class="lrn-pill">4 lessons</span> <span class="lrn-pill">basics done</span> </div> </a> </div> </div> <div class="lrn-track"> <h2>Artificial intelligence</h2> <p class="blurb">Learning from data, built on the maths and the hardware above.</p> <div class="lrn-grid"> <div class="lrn-card"> <h3>Machine learning</h3> <div class="sum">Classical models — regression, classification and clustering — from first principles.</div> <div class="lrn-meta"> <span class="lrn-pill">planned</span> <span class="lrn-pill soon">write-up coming</span> </div> </div> <a class="lrn-card" href="/learning/deep-learning/"> <h3>Deep learning</h3> <div class="sum">Tensors and layers to ResNets, U-Nets, transformers, diffusion and PaliGemma.</div> <div class="lrn-meta"> <span class="lrn-pill">17 lessons</span> <span class="lrn-pill">in progress</span> </div> </a> <a class="lrn-card" href="/learning/computer-vision/"> <h3>Computer vision</h3> <div class="sum">Pixels and filters to corners, homographies, two-view geometry, stereo, optical flow and deep detectors.</div> <div class="lrn-meta"> <span class="lrn-pill">12 lessons</span> <span class="lrn-pill">basics done, stereo and SfM in progress</span> </div> </a> <a class="lrn-card" href="/learning/world-models/"> <h3>World models</h3> <div class="sum">Robots that learn an internal simulator of the world, then imagine before they act.</div> <div class="lrn-meta"> <span class="lrn-pill">2 lessons</span> <span class="lrn-pill">in progress</span> </div> </a> <div class="lrn-card"> <h3>Reinforcement learning</h3> <div class="sum">Agents that learn by trial and error, from bandits to policy gradients.</div> <div class="lrn-meta"> <span class="lrn-pill">planned</span> <span class="lrn-pill soon">write-up coming</span> </div> </div> </div> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Prajol Shrestha. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
   window.alFolio = {
     compatBootstrap: false
   };
@@ -1266,6 +1281,246 @@ ninja.data = [{
           description: "Short, localised waves that ask &quot;how much of this frequency, right now?&quot; — the Morlet wavelet and the scalogram.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/signal-processing/13-wavelets/";
+            },},{id: "learning-statistical-signal-processing",
+          title: 'Statistical signal processing',
+          description: "Statistics from the very beginning, then random variables, random processes and parameter estimation. One page per topic, with live animations, worked numbers and two robots.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/";
+            },},{id: "learning-basic-statistics-describing-data",
+          title: 'Basic statistics: describing data',
+          description: "Start here. Mean, median, variance and histogram, worked out by hand on eight numbers.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-0-basic-statistics/";
+            },},{id: "learning-random-experiments-variables-and-processes",
+          title: 'Random experiments, variables and processes',
+          description: "Outcomes, events and probabilities from zero, then the step from outcomes to numbers and to signals.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-1-random-experiments/";
+            },},{id: "learning-distribution-and-density",
+          title: 'Distribution and density',
+          description: "Two complete descriptions of a random variable: the cdf that climbs from 0 to 1, and its slope, the pdf.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-1-distribution-and-density/";
+            },},{id: "learning-basic-distributions",
+          title: 'Basic distributions',
+          description: "The uniform and the normal distribution, and why the bell curve turns up everywhere.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-2-basic-distributions/";
+            },},{id: "learning-several-variables-at-once",
+          title: 'Several variables at once',
+          description: "Joint distributions and densities, marginals, and what independence means.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-3-joint-distributions/";
+            },},{id: "learning-conditional-densities",
+          title: 'Conditional densities',
+          description: "What you know about X once you have seen Y: cut the joint density and rescale.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-4-conditional-distributions/";
+            },},{id: "learning-moments-of-one-random-variable",
+          title: 'Moments of one random variable',
+          description: "Mean, variance, skewness and kurtosis: position, width, lopsidedness and tails.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-1-moments/";
+            },},{id: "learning-generating-functions",
+          title: 'Generating functions',
+          description: "One function that stores all moments, turns sums into products, and gives the density of a sum by convolution.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-2-generating-functions/";
+            },},{id: "learning-conditional-expectation",
+          title: 'Conditional expectation',
+          description: "The average of X when Y is already known: the best guess, and a way to split hard averages into easy ones.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-3-conditional-expectations/";
+            },},{id: "learning-correlation-and-covariance",
+          title: 'Correlation and covariance',
+          description: "One number for how two variables move together, and what that number does not tell you.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-4-joint-moments/";
+            },},{id: "learning-moments-of-real-random-vectors",
+          title: 'Moments of real random vectors',
+          description: "Mean vectors and the two matrices that hold all second-order information.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-5-random-vectors/";
+            },},{id: "learning-moments-of-complex-variables",
+          title: 'Moments of complex variables',
+          description: "Why power needs a conjugate, and what the plain square of a complex variable is good for.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-6-complex-variables/";
+            },},{id: "learning-properties-of-correlation-matrices",
+          title: 'Properties of correlation matrices',
+          description: "Hermitian, never negative, with real eigenvalues that share out the power.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-7-correlation-matrix-properties/";
+            },},{id: "learning-correlation-matrix-of-a-process",
+          title: 'Correlation matrix of a process',
+          description: "Cut N neighbouring samples out of a signal, stack them, and all the matrix tools apply.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-8-correlation-matrix-of-process/";
+            },},{id: "learning-the-expectation-operator",
+          title: 'The expectation operator',
+          description: "The average over all outcomes, and why its linearity is the most useful fact in the course.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-expected-values/";
+            },},{id: "learning-linear-transform-of-one-variable",
+          title: 'Linear transform of one variable',
+          description: "Scale and shift a random variable: the density stretches, moves, and keeps its area.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-4-1-linear-transform-single/";
+            },},{id: "learning-linear-transform-of-random-vectors",
+          title: 'Linear transform of random vectors',
+          description: "A matrix moves the whole cloud. The determinant says how much the density thins out.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/";
+            },},{id: "learning-expectations-of-transformed-vectors",
+          title: 'Expectations of transformed vectors',
+          description: "Means and covariances pass through a matrix by two short formulas. Then: why sums become normal.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-4-3-moments-of-transformed-vectors/";
+            },},{id: "learning-the-density-of-a-normal-random-vector",
+          title: 'The density of a normal random vector',
+          description: "A mean vector and a covariance matrix define the whole landscape. Its contour lines are ellipses.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-5-1-normal-random-vectors/";
+            },},{id: "learning-linear-transforms-of-normal-vectors",
+          title: 'Linear transforms of normal vectors',
+          description: "Normal in, normal out. The reason why so much of engineering stays with bell curves.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-5-2-linear-transform-normal/";
+            },},{id: "learning-complex-normal-vectors",
+          title: 'Complex normal vectors',
+          description: "When one complex mean and one complex covariance are enough, and when they are not.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-5-3-complex-normal/";
+            },},{id: "learning-processes-distributions-and-densities",
+          title: 'Processes, distributions and densities',
+          description: "A random variable at every time step: how to read a process, and how to describe it with densities.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-1-processes-and-densities/";
+            },},{id: "learning-power-spectra-of-deterministic-signals",
+          title: 'Power spectra of deterministic signals',
+          description: "Periodic signals put all their power into separate lines.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-10-psd-deterministic/";
+            },},{id: "learning-energy-density-spectra",
+          title: 'Energy density spectra',
+          description: "Pulses have energy instead of power. Their spectrum explains why codes and chirps make good measuring signals.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-11-energy-density-spectra/";
+            },},{id: "learning-mean-and-correlation-functions",
+          title: 'Mean and correlation functions',
+          description: "Averages across the ensemble: mean, autocorrelation and covariance as functions of time.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-2-expectations-of-processes/";
+            },},{id: "learning-white-gaussian-and-unrelated-processes",
+          title: 'White, Gaussian and unrelated processes',
+          description: "The vocabulary for processes: uncorrelated, orthogonal, independent, white, strictly white, Gaussian.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-3-properties-of-processes/";
+            },},{id: "learning-stationarity",
+          title: 'Stationarity',
+          description: "When the statistics do not care what time it is. What this gives, and how to spot when it is missing.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-4-stationarity/";
+            },},{id: "learning-cyclostationary-processes",
+          title: 'Cyclostationary processes',
+          description: "Statistics that repeat: footsteps, seasons, engines, bit clocks.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-5-cyclostationary/";
+            },},{id: "learning-ergodicity",
+          title: 'Ergodicity',
+          description: "When is one long recording as good as a thousand short ones?",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-6-ergodicity/";
+            },},{id: "learning-time-averages-and-deterministic-signals",
+          title: 'Time averages and deterministic signals',
+          description: "From expectation to multimeter: the formulas you really compute, for noise, for periodic signals and for pulses.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-7-time-averages/";
+            },},{id: "learning-applications-of-correlation-functions",
+          title: 'Applications of correlation functions',
+          description: "Find a tone buried in noise, and measure a delay, a distance or a direction.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-8-correlation-applications/";
+            },},{id: "learning-power-density-spectrum-of-wss-processes",
+          title: 'Power density spectrum of WSS processes',
+          description: "How the power of a random signal is spread over frequency: the Fourier transform of the ACF.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-9-power-spectral-density/";
+            },},{id: "learning-lti-systems-and-wss-processes",
+          title: 'LTI systems and WSS processes',
+          description: "What a filter does to mean, correlation and spectrum, and how noise reveals an unknown system.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-7-lti-systems/";
+            },},{id: "learning-innovations-representations",
+          title: 'Innovations representations',
+          description: "Three ways to turn a correlated vector into an uncorrelated one, and what each of them is good for.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-1-innovations/";
+            },},{id: "learning-generating-processes-with-given-statistics",
+          title: 'Generating processes with given statistics',
+          description: "Run the whitening backwards: from white noise to any correlation you want.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-2-generation/";
+            },},{id: "learning-discrete-karhunen-loève-transform",
+          title: 'Discrete Karhunen-Loève transform',
+          description: "The best possible basis for keeping a signal in as few numbers as possible.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-3-dklt/";
+            },},{id: "learning-correlation-matrices-of-wss-processes",
+          title: 'Correlation matrices of WSS processes',
+          description: "Stationarity turns the correlation matrix into a Toeplitz matrix, and its eigenvalues lie between the extremes of the PSD.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-toeplitz-matrices/";
+            },},{id: "learning-statistics-and-probability",
+          title: 'Statistics and probability',
+          description: "Probability goes from the model to the data. Statistics goes back.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-1-1-statistics-and-probability/";
+            },},{id: "learning-prediction-estimation-and-decision",
+          title: 'Prediction, estimation and decision',
+          description: "Three kinds of questions you can ask, what each needs to know, and the two schools of estimation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-1-2-prediction-estimation-decision/";
+            },},{id: "learning-point-and-interval-estimation",
+          title: 'Point and interval estimation',
+          description: "One best number, or a range that you can trust.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-1-3-point-and-interval/";
+            },},{id: "learning-how-good-is-an-estimator",
+          title: 'How good is an estimator?',
+          description: "Bias, variance, mean square error, consistency, and the Cramér-Rao bound.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-1-performance-criteria/";
+            },},{id: "learning-mmse-and-least-squares",
+          title: 'MMSE and least squares',
+          description: "Choose the parameters so that the model&#39;s output matches what you see, with or without known statistics.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-2-mmse-and-least-squares/";
+            },},{id: "learning-maximum-likelihood",
+          title: 'Maximum likelihood',
+          description: "Which parameters make the observed data most probable? The most widely used recipe in estimation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-3-maximum-likelihood/";
+            },},{id: "learning-classical-parameter-estimation",
+          title: 'Classical parameter estimation',
+          description: "The parameter is a fixed unknown number, and only the data may speak. An overview of what follows.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-classical-estimation/";
+            },},{id: "learning-maximum-a-posteriori-map",
+          title: 'Maximum a posteriori (MAP)',
+          description: "Take the peak of the posterior: maximum likelihood with a memory.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-3-1-map-estimation/";
+            },},{id: "learning-bayesian-mmse-estimation",
+          title: 'Bayesian MMSE estimation',
+          description: "The mean of the posterior: the estimator with the smallest squared error, and the seed of the Kalman filter.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-3-2-bayesian-mmse/";
+            },},{id: "learning-bayesian-parameter-estimation",
+          title: 'Bayesian parameter estimation',
+          description: "Start with a belief, let the data correct it, and choose the answer that costs least.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-3-bayesian-estimation/";
             },},{id: "learning-world-models",
           title: 'World models',
           description: "How robots learn an internal simulator of the world — and then imagine before they act.",

@@ -1231,6 +1231,246 @@ ninja.data = [{
           description: "Short, localised waves that ask &quot;how much of this frequency, right now?&quot; — the Morlet wavelet and the scalogram.",
           section: "Learning",handler: () => {
               window.location.href = "/learning/signal-processing/13-wavelets/";
+            },},{id: "learning-statistical-signal-processing",
+          title: 'Statistical signal processing',
+          description: "Statistics from the very beginning, then random variables, random processes and parameter estimation. One page per topic, with live animations, worked numbers and two robots.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/";
+            },},{id: "learning-basic-statistics-describing-data",
+          title: 'Basic statistics: describing data',
+          description: "Start here. Mean, median, variance and histogram, worked out by hand on eight numbers.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-0-basic-statistics/";
+            },},{id: "learning-random-experiments-variables-and-processes",
+          title: 'Random experiments, variables and processes',
+          description: "Outcomes, events and probabilities from zero, then the step from outcomes to numbers and to signals.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-1-random-experiments/";
+            },},{id: "learning-distribution-and-density",
+          title: 'Distribution and density',
+          description: "Two complete descriptions of a random variable: the cdf that climbs from 0 to 1, and its slope, the pdf.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-1-distribution-and-density/";
+            },},{id: "learning-basic-distributions",
+          title: 'Basic distributions',
+          description: "The uniform and the normal distribution, and why the bell curve turns up everywhere.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-2-basic-distributions/";
+            },},{id: "learning-several-variables-at-once",
+          title: 'Several variables at once',
+          description: "Joint distributions and densities, marginals, and what independence means.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-3-joint-distributions/";
+            },},{id: "learning-conditional-densities",
+          title: 'Conditional densities',
+          description: "What you know about X once you have seen Y: cut the joint density and rescale.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-2-4-conditional-distributions/";
+            },},{id: "learning-moments-of-one-random-variable",
+          title: 'Moments of one random variable',
+          description: "Mean, variance, skewness and kurtosis: position, width, lopsidedness and tails.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-1-moments/";
+            },},{id: "learning-generating-functions",
+          title: 'Generating functions',
+          description: "One function that stores all moments, turns sums into products, and gives the density of a sum by convolution.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-2-generating-functions/";
+            },},{id: "learning-conditional-expectation",
+          title: 'Conditional expectation',
+          description: "The average of X when Y is already known: the best guess, and a way to split hard averages into easy ones.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-3-conditional-expectations/";
+            },},{id: "learning-correlation-and-covariance",
+          title: 'Correlation and covariance',
+          description: "One number for how two variables move together, and what that number does not tell you.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-4-joint-moments/";
+            },},{id: "learning-moments-of-real-random-vectors",
+          title: 'Moments of real random vectors',
+          description: "Mean vectors and the two matrices that hold all second-order information.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-5-random-vectors/";
+            },},{id: "learning-moments-of-complex-variables",
+          title: 'Moments of complex variables',
+          description: "Why power needs a conjugate, and what the plain square of a complex variable is good for.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-6-complex-variables/";
+            },},{id: "learning-properties-of-correlation-matrices",
+          title: 'Properties of correlation matrices',
+          description: "Hermitian, never negative, with real eigenvalues that share out the power.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-7-correlation-matrix-properties/";
+            },},{id: "learning-correlation-matrix-of-a-process",
+          title: 'Correlation matrix of a process',
+          description: "Cut N neighbouring samples out of a signal, stack them, and all the matrix tools apply.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-8-correlation-matrix-of-process/";
+            },},{id: "learning-the-expectation-operator",
+          title: 'The expectation operator',
+          description: "The average over all outcomes, and why its linearity is the most useful fact in the course.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-3-expected-values/";
+            },},{id: "learning-linear-transform-of-one-variable",
+          title: 'Linear transform of one variable',
+          description: "Scale and shift a random variable: the density stretches, moves, and keeps its area.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-4-1-linear-transform-single/";
+            },},{id: "learning-linear-transform-of-random-vectors",
+          title: 'Linear transform of random vectors',
+          description: "A matrix moves the whole cloud. The determinant says how much the density thins out.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/";
+            },},{id: "learning-expectations-of-transformed-vectors",
+          title: 'Expectations of transformed vectors',
+          description: "Means and covariances pass through a matrix by two short formulas. Then: why sums become normal.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-4-3-moments-of-transformed-vectors/";
+            },},{id: "learning-the-density-of-a-normal-random-vector",
+          title: 'The density of a normal random vector',
+          description: "A mean vector and a covariance matrix define the whole landscape. Its contour lines are ellipses.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-5-1-normal-random-vectors/";
+            },},{id: "learning-linear-transforms-of-normal-vectors",
+          title: 'Linear transforms of normal vectors',
+          description: "Normal in, normal out. The reason why so much of engineering stays with bell curves.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-5-2-linear-transform-normal/";
+            },},{id: "learning-complex-normal-vectors",
+          title: 'Complex normal vectors',
+          description: "When one complex mean and one complex covariance are enough, and when they are not.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-5-3-complex-normal/";
+            },},{id: "learning-processes-distributions-and-densities",
+          title: 'Processes, distributions and densities',
+          description: "A random variable at every time step: how to read a process, and how to describe it with densities.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-1-processes-and-densities/";
+            },},{id: "learning-power-spectra-of-deterministic-signals",
+          title: 'Power spectra of deterministic signals',
+          description: "Periodic signals put all their power into separate lines.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-10-psd-deterministic/";
+            },},{id: "learning-energy-density-spectra",
+          title: 'Energy density spectra',
+          description: "Pulses have energy instead of power. Their spectrum explains why codes and chirps make good measuring signals.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-11-energy-density-spectra/";
+            },},{id: "learning-mean-and-correlation-functions",
+          title: 'Mean and correlation functions',
+          description: "Averages across the ensemble: mean, autocorrelation and covariance as functions of time.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-2-expectations-of-processes/";
+            },},{id: "learning-white-gaussian-and-unrelated-processes",
+          title: 'White, Gaussian and unrelated processes',
+          description: "The vocabulary for processes: uncorrelated, orthogonal, independent, white, strictly white, Gaussian.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-3-properties-of-processes/";
+            },},{id: "learning-stationarity",
+          title: 'Stationarity',
+          description: "When the statistics do not care what time it is. What this gives, and how to spot when it is missing.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-4-stationarity/";
+            },},{id: "learning-cyclostationary-processes",
+          title: 'Cyclostationary processes',
+          description: "Statistics that repeat: footsteps, seasons, engines, bit clocks.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-5-cyclostationary/";
+            },},{id: "learning-ergodicity",
+          title: 'Ergodicity',
+          description: "When is one long recording as good as a thousand short ones?",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-6-ergodicity/";
+            },},{id: "learning-time-averages-and-deterministic-signals",
+          title: 'Time averages and deterministic signals',
+          description: "From expectation to multimeter: the formulas you really compute, for noise, for periodic signals and for pulses.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-7-time-averages/";
+            },},{id: "learning-applications-of-correlation-functions",
+          title: 'Applications of correlation functions',
+          description: "Find a tone buried in noise, and measure a delay, a distance or a direction.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-8-correlation-applications/";
+            },},{id: "learning-power-density-spectrum-of-wss-processes",
+          title: 'Power density spectrum of WSS processes',
+          description: "How the power of a random signal is spread over frequency: the Fourier transform of the ACF.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-6-9-power-spectral-density/";
+            },},{id: "learning-lti-systems-and-wss-processes",
+          title: 'LTI systems and WSS processes',
+          description: "What a filter does to mean, correlation and spectrum, and how noise reveals an unknown system.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-7-lti-systems/";
+            },},{id: "learning-innovations-representations",
+          title: 'Innovations representations',
+          description: "Three ways to turn a correlated vector into an uncorrelated one, and what each of them is good for.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-1-innovations/";
+            },},{id: "learning-generating-processes-with-given-statistics",
+          title: 'Generating processes with given statistics',
+          description: "Run the whitening backwards: from white noise to any correlation you want.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-2-generation/";
+            },},{id: "learning-discrete-karhunen-loève-transform",
+          title: 'Discrete Karhunen-Loève transform',
+          description: "The best possible basis for keeping a signal in as few numbers as possible.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-3-dklt/";
+            },},{id: "learning-correlation-matrices-of-wss-processes",
+          title: 'Correlation matrices of WSS processes',
+          description: "Stationarity turns the correlation matrix into a Toeplitz matrix, and its eigenvalues lie between the extremes of the PSD.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/2-8-toeplitz-matrices/";
+            },},{id: "learning-statistics-and-probability",
+          title: 'Statistics and probability',
+          description: "Probability goes from the model to the data. Statistics goes back.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-1-1-statistics-and-probability/";
+            },},{id: "learning-prediction-estimation-and-decision",
+          title: 'Prediction, estimation and decision',
+          description: "Three kinds of questions you can ask, what each needs to know, and the two schools of estimation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-1-2-prediction-estimation-decision/";
+            },},{id: "learning-point-and-interval-estimation",
+          title: 'Point and interval estimation',
+          description: "One best number, or a range that you can trust.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-1-3-point-and-interval/";
+            },},{id: "learning-how-good-is-an-estimator",
+          title: 'How good is an estimator?',
+          description: "Bias, variance, mean square error, consistency, and the Cramér-Rao bound.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-1-performance-criteria/";
+            },},{id: "learning-mmse-and-least-squares",
+          title: 'MMSE and least squares',
+          description: "Choose the parameters so that the model&#39;s output matches what you see, with or without known statistics.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-2-mmse-and-least-squares/";
+            },},{id: "learning-maximum-likelihood",
+          title: 'Maximum likelihood',
+          description: "Which parameters make the observed data most probable? The most widely used recipe in estimation.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-3-maximum-likelihood/";
+            },},{id: "learning-classical-parameter-estimation",
+          title: 'Classical parameter estimation',
+          description: "The parameter is a fixed unknown number, and only the data may speak. An overview of what follows.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-2-classical-estimation/";
+            },},{id: "learning-maximum-a-posteriori-map",
+          title: 'Maximum a posteriori (MAP)',
+          description: "Take the peak of the posterior: maximum likelihood with a memory.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-3-1-map-estimation/";
+            },},{id: "learning-bayesian-mmse-estimation",
+          title: 'Bayesian MMSE estimation',
+          description: "The mean of the posterior: the estimator with the smallest squared error, and the seed of the Kalman filter.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-3-2-bayesian-mmse/";
+            },},{id: "learning-bayesian-parameter-estimation",
+          title: 'Bayesian parameter estimation',
+          description: "Start with a belief, let the data correct it, and choose the answer that costs least.",
+          section: "Learning",handler: () => {
+              window.location.href = "/learning/statistical-signal-processing/3-3-bayesian-estimation/";
             },},{id: "learning-world-models",
           title: 'World models',
           description: "How robots learn an internal simulator of the world — and then imagine before they act.",
