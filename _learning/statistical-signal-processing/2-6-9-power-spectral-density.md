@@ -91,5 +91,5 @@ The hip acceleration sampled at 100 Hz shows peaks at 2 Hz (\\(\Omega=0.04\pi\\)
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-\\(R\_{XX}[\kappa]=a^{\lvert\kappa\rvert}\\) with \\(a=0.5\\). Compute the PSD at \\(\Omega=0\\) and \\(\pi\\). (Geometric series: \\(S=\frac{1-a^2}{1-2a\cos\Omega+a^2}\\), so \\(\frac{0.75}{0.25}=3\\) and \\(\frac{0.75}{2.25}=\frac13\\).)
+\\(R\_{XX}[\kappa]\\) \\(=a^{\lvert\kappa\rvert}\\) with \\(a=0.5\\). Compute the PSD at \\(\Omega=0\\) and \\(\pi\\). (Geometric series: \\(S=\frac{1-a^2}{1-2a\cos\Omega+a^2}\\), so \\(\frac{0.75}{0.25}=3\\) and \\(\frac{0.75}{2.25}=\frac13\\).)
 </div>

@@ -32,12 +32,12 @@ $$
 m_Z^{(\lvert n\rvert)} = \mathcal{E}\{\lvert Z\rvert^n\}, \qquad \sigma_Z^{\lvert2\rvert} = \mathcal{E}\{\lvert Z-m_Z\rvert^2\} = \sigma_X^2+\sigma_Y^2 .
 $$
 
-\\(\lvert Z\rvert^2=ZZ^\ast \\): the conjugate removes the phase. This is the reason for every star and every superscript \\(H\\) in the rest of the course. We write \\(\sigma^{\lvert2\rvert}\\) for this real variance, to keep it apart from the complex quantity \\(\sigma\_Z^2=\mathcal{E}\\{(Z-m\_Z)^2\\}\\), the **pseudo-variance**.
+\\(\lvert Z\rvert^2=ZZ^\ast \\): the conjugate removes the phase. This is the reason for every star and every superscript \\(H\\) in the rest of the course. We write \\(\sigma^{\lvert2\rvert}\\) for this real variance, to keep it apart from the complex quantity \\(\sigma\_Z^2\\) \\(=\mathcal{E}\\{(Z-m\_Z)^2\\}\\), the **pseudo-variance**.
 
 {% include learning_anim.liquid id="ssp-complex" script="ssp-complex" extra="ssp-core"
    caption="Left: received symbols. Right: the same samples squared; squaring doubles every angle. For four phases (QPSK) the squares point in two opposite directions and cancel. For two phases (BPSK) both squares point the same way and the average is not zero." %}
 
-So the pseudo-variance is not useless: it is 0 for a cloud that looks the same after a quarter turn, and non-zero for a cloud with a preferred direction. In the BPSK example (two opposite symbols on a line at 0.5 rad) \\(\mathcal{E}\\{Z^2\\}\approx e^{j\cdot 1}=0.54+0.84j\\), which even reveals the unknown phase.
+So the pseudo-variance is not useless: it is 0 for a cloud that looks the same after a quarter turn, and non-zero for a cloud with a preferred direction. In the BPSK example (two opposite symbols on a line at 0.5 rad) \\(\mathcal{E}\\{Z^2\\}\approx e^{j\cdot 1}\\) \\(=0.54+0.84j\\), which even reveals the unknown phase.
 
 ## Complex vectors
 
@@ -65,7 +65,7 @@ Describe the sway of the centre of mass from above as \\(Z=X+jY\\), forward plus
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- Power of a complex variable needs the conjugate: \\(\mathcal{E}\\{\lvert Z\rvert^2\\}=\mathcal{E}\\{ZZ^\ast \\}\\).
+- Power of a complex variable needs the conjugate: \\(\mathcal{E}\\{\lvert Z\rvert^2\\}\\) \\(=\mathcal{E}\\{ZZ^\ast \\}\\).
 - \\(\mathcal{E}\\{Z^2\\}\\) can vanish; when it does not, the cloud has a preferred direction.
 - For complex vectors, transpose becomes Hermitian transpose: \\(\mathbf{R}=\mathcal{E}\\{\mathbf{Z}\mathbf{Z}^H\\}\\).
 </div>

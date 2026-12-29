@@ -51,7 +51,7 @@ The true mean does not move. The **interval** is random. "95 %" describes the me
 
 **When σ is unknown** too, replace it by the estimate \\(s\\) (with \\(N-1\\)). The extra uncertainty makes the interval wider; the factor comes from Student's t distribution. For \\(N=8\\) it is 2.36 instead of 1.96.
 
-**Worked example.** The eight stops of [2.0 Basic statistics: describing data](/learning/statistical-signal-processing/2-0-basic-statistics/): \\(\bar x=5.0\\) m, \\(s=0.20\\) m. Interval for \\(\gamma=0.95\\): \\(5.0\pm2.36\cdot0.20/\sqrt8=5.0\pm0.17\\) m. A true mean of 5.1 m is still possible, 5.3 m is hard to believe.
+**Worked example.** The eight stops of [2.0 Basic statistics: describing data](/learning/statistical-signal-processing/2-0-basic-statistics/): \\(\bar x=5.0\\) m, \\(s=0.20\\) m. Interval for \\(\gamma=0.95\\): \\(5.0\pm2.36\cdot0.20/\sqrt8\\) \\(=5.0\pm0.17\\) m. A true mean of 5.1 m is still possible, 5.3 m is hard to believe.
 
 ## On the robots
 

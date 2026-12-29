@@ -88,9 +88,9 @@ $$
 \mathcal{E}\{X^2\} = m^2+\sigma^2, \quad \mathcal{E}\{X^3\} = m^3+3\sigma^2 m, \quad \mathcal{E}\{X^4\} = m^4 + 6\sigma^2m^2 + 3\sigma^4 .
 $$
 
-And the sum of two independent normal variables has \\(\Psi=s(m\_1+m\_2)+\frac{s^2}{2}(\sigma\_1^2+\sigma\_2^2)\\): normal again.
+And the sum of two independent normal variables has \\(\Psi\\) \\(=s(m\_1+m\_2)+\frac{s^2}{2}(\sigma\_1^2+\sigma\_2^2)\\): normal again.
 
-**Worked example.** For the exponential density \\(e^{-x}\\), \\(\Phi\_X(s)=\frac{1}{1-s}\\) and \\(\Psi\_X(s)=-\ln(1-s)=s+\frac{s^2}{2}+\frac{s^3}{3}+\dots\\)
+**Worked example.** For the exponential density \\(e^{-x}\\), \\(\Phi\_X(s)=\frac{1}{1-s}\\) and \\(\Psi\_X(s)\\) \\(=-\ln(1-s)\\) \\(=s+\frac{s^2}{2}+\frac{s^3}{3}+\dots\\)
 So \\(\lambda^{(n)}=(n-1)!\\): the kurtosis is \\(3!=6\\). For the sum of \\(N\\) of them the kurtosis is \\(6N\\) and the variance \\(N\\),
 so the normalised kurtosis is \\(6N/N^2=6/N\\). It fades away: the central limit theorem, seen through cumulants.
 

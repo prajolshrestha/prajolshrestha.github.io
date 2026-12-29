@@ -49,7 +49,7 @@ $$
 
 All of them change with time and repeat (if \\(2\pi/\Omega\_0\\) is rational): cyclostationary. At the zero crossings the variance is 0, because every sample function crosses there.
 
-**Random phase.** \\(X[k]=A\cos(\Omega\_0k+\Phi)\\) with fixed \\(A\\) and \\(\Phi\\) uniform on \\([0,2\pi)\\). The mean is 0, and with \\(\cos\alpha\cos\beta=\frac12[\cos(\alpha-\beta)+\cos(\alpha+\beta)]\\) the second term averages out:
+**Random phase.** \\(X[k]=A\cos(\Omega\_0k+\Phi)\\) with fixed \\(A\\) and \\(\Phi\\) uniform on \\([0,2\pi)\\). The mean is 0, and with \\(\cos\alpha\cos\beta\\) \\(=\frac12[\cos(\alpha-\beta)+\cos(\alpha+\beta)]\\) the second term averages out:
 
 $$
 R_{XX}[k_1,k_2] = \tfrac{A^2}{2}\cos\big(\Omega_0(k_1-k_2)\big) .
@@ -77,7 +77,7 @@ With one variance for the whole gait, an alarm must tolerate the violent impact 
 
 - Cyclostationary: mean and ACF repeat with period \\(M\\); one set of statistics per phase.
 - With a uniformly random start phase it becomes stationary, with period-averaged statistics.
-- Sine with random amplitude: cyclostationary. Sine with random phase: WSS with \\(R[\kappa]=\frac{A^2}{2}\cos\Omega\_0\kappa\\).
+- Sine with random amplitude: cyclostationary. Sine with random phase: WSS with \\(R[\kappa]\\) \\(=\frac{A^2}{2}\cos\Omega\_0\kappa\\).
 </div>
 
 <div class="lrn-box try" markdown="1">

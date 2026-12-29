@@ -28,7 +28,7 @@ $$
 \mathbf{R}_{\mathbf{YY}} = \mathcal{E}\{\mathbf{A}\mathbf{X}\,\mathbf{X}^H\mathbf{A}^H\} = \mathbf{A}\,\mathbf{R}_{\mathbf{XX}}\,\mathbf{A}^H, \qquad \mathbf{C}_{\mathbf{YY}} = \mathbf{A}\,\mathbf{C}_{\mathbf{XX}}\,\mathbf{A}^H .
 $$
 
-The cross-correlations need only one factor: \\(\mathbf{R}\_{\mathbf{YX}}=\mathbf{A}\mathbf{R}\_{\mathbf{XX}}\\) and \\(\mathbf{R}\_{\mathbf{XY}}=\mathbf{R}\_{\mathbf{XX}}\mathbf{A}^H\\). (Third and higher moments do not simplify like this; you need all joint moments of the inputs.)
+The cross-correlations need only one factor: \\(\mathbf{R}\_{\mathbf{YX}}=\mathbf{A}\mathbf{R}\_{\mathbf{XX}}\\) and \\(\mathbf{R}\_{\mathbf{XY}}\\) \\(=\mathbf{R}\_{\mathbf{XX}}\mathbf{A}^H\\). (Third and higher moments do not simplify like this; you need all joint moments of the inputs.)
 
 **Worked example.** The leaking channels of [2.4.2 Linear transform of random vectors](/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/) with uncorrelated inputs of variance 1, \\(\mathbf{C}\_{\mathbf{XX}}=\mathbf{I}\\):
 
@@ -46,7 +46,7 @@ $$
 m_Y = \mathbf{a}^H\mathbf{m}_{\mathbf{X}}, \qquad \sigma_Y^{\lvert2\rvert} = \mathbf{a}^H\mathbf{C}_{\mathbf{XX}}\,\mathbf{a} .
 $$
 
-If the \\(X\_i\\) are uncorrelated, \\(\mathbf{C}\_{\mathbf{XX}}\\) is diagonal and only squares remain: \\(\sigma\_Y^{\lvert2\rvert}=\sum\_i\lvert a\_i\rvert^2\sigma\_{X\_i}^{\lvert2\rvert}\\). Averaging \\(N\\) uncorrelated values, \\(a\_i=1/N\\), gives \\(\sigma^2/N\\): the most used result in all of measurement.
+If the \\(X\_i\\) are uncorrelated, \\(\mathbf{C}\_{\mathbf{XX}}\\) is diagonal and only squares remain: \\(\sigma\_Y^{\lvert2\rvert}\\) \\(=\sum\_i\lvert a\_i\rvert^2\sigma\_{X\_i}^{\lvert2\rvert}\\). Averaging \\(N\\) uncorrelated values, \\(a\_i=1/N\\), gives \\(\sigma^2/N\\): the most used result in all of measurement.
 
 **Two real variables as one complex.** For \\(Y=X\_R+jX\_I\\), that is \\(\mathbf{a}^H=(1,\,j)\\), the absolute variance is \\(\sigma\_R^2+\sigma\_I^2\\). It has forgotten how the power is split and whether the parts are correlated. The pseudo-variance remembers:
 
@@ -54,7 +54,7 @@ $$
 \sigma_Y^2 = \mathcal{E}\{(Y-m_Y)^2\} = \sigma_R^2-\sigma_I^2+2j\,C_{RI} .
 $$
 
-From the two together you recover everything: \\(\sigma\_R^2=\frac12(\sigma\_Y^{\lvert2\rvert}+\operatorname{Re}\,\sigma\_Y^2)\\), \\(\sigma\_I^2=\frac12(\sigma\_Y^{\lvert2\rvert}-\operatorname{Re}\,\sigma\_Y^2)\\), \\(C\_{RI}=\frac12\operatorname{Im}\,\sigma\_Y^2\\).
+From the two together you recover everything: \\(\sigma\_R^2\\) \\(=\frac12(\sigma\_Y^{\lvert2\rvert}+\operatorname{Re}\,\sigma\_Y^2)\\), \\(\sigma\_I^2\\) \\(=\frac12(\sigma\_Y^{\lvert2\rvert}-\operatorname{Re}\,\sigma\_Y^2)\\), \\(C\_{RI}\\) \\(=\frac12\operatorname{Im}\,\sigma\_Y^2\\).
 
 ## The central limit theorem
 
@@ -94,7 +94,7 @@ the hand is uncertain by 4.2 mm in \\(x\\) and 3 mm in \\(y\\), and the two erro
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- \\(\mathbf{m}\_{\mathbf{Y}}=\mathbf{A}\mathbf{m}\_{\mathbf{X}}\\) and \\(\mathbf{C}\_{\mathbf{YY}}=\mathbf{A}\mathbf{C}\_{\mathbf{XX}}\mathbf{A}^H\\), for every density.
+- \\(\mathbf{m}\_{\mathbf{Y}}=\mathbf{A}\mathbf{m}\_{\mathbf{X}}\\) and \\(\mathbf{C}\_{\mathbf{YY}}\\) \\(=\mathbf{A}\mathbf{C}\_{\mathbf{XX}}\mathbf{A}^H\\), for every density.
 - Variance of a combination: \\(\mathbf{a}^H\mathbf{C}\mathbf{a}\\). Averaging \\(N\\) uncorrelated values divides the variance by \\(N\\).
 - Sums of many independent terms tend to be normal, unless one term dominates.
 </div>

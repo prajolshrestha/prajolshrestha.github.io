@@ -18,7 +18,7 @@ A radio receiver delivers complex samples with noise on both parts. It would be 
 
 ## One complex variable
 
-\\(Z=X+jY\\) is **complex normal** if \\(X\\) and \\(Y\\) are jointly normal. Its density is the two-dimensional real one and needs five numbers: \\(m\_X\\), \\(m\_Y\\), \\(\sigma\_X^2\\), \\(\sigma\_Y^2\\), \\(C\_{XY}\\). The complex mean \\(m\_Z\\) and the variance \\(\sigma\_Z^{\lvert2\rvert}=\sigma\_X^2+\sigma\_Y^2\\) hold only three. Two are missing: how the power is split, and the correlation of the parts.
+\\(Z=X+jY\\) is **complex normal** if \\(X\\) and \\(Y\\) are jointly normal. Its density is the two-dimensional real one and needs five numbers: \\(m\_X\\), \\(m\_Y\\), \\(\sigma\_X^2\\), \\(\sigma\_Y^2\\), \\(C\_{XY}\\). The complex mean \\(m\_Z\\) and the variance \\(\sigma\_Z^{\lvert2\rvert}\\) \\(=\sigma\_X^2+\sigma\_Y^2\\) hold only three. Two are missing: how the power is split, and the correlation of the parts.
 
 They are not needed if
 
@@ -55,7 +55,7 @@ $$
 \mathbf{C}_{\mathbf{XX}} = \mathbf{C}_{\mathbf{YY}}, \qquad \mathbf{C}_{\mathbf{XY}} = -\mathbf{C}_{\mathbf{YX}} ,
 $$
 
-again the same as a vanishing pseudo-covariance matrix \\(\mathcal{E}\\{(\mathbf{Z}-\mathbf{m})(\mathbf{Z}-\mathbf{m})^T\\}=\mathbf{0}\\). The second equation forces zeros on the diagonal of \\(\mathbf{C}\_{\mathbf{XY}}\\): in each element real and imaginary part are uncorrelated. *Different* elements may be linked. Under this condition
+again the same as a vanishing pseudo-covariance matrix \\(\mathcal{E}\\{(\mathbf{Z}-\mathbf{m})(\mathbf{Z}-\mathbf{m})^T\\}\\) \\(=\mathbf{0}\\). The second equation forces zeros on the diagonal of \\(\mathbf{C}\_{\mathbf{XY}}\\): in each element real and imaginary part are uncorrelated. *Different* elements may be linked. Under this condition
 
 $$
 f_{\mathbf{Z}}(\mathbf{z}) = \frac{1}{\pi^N\det\mathbf{C}_{\mathbf{ZZ}}}\; \exp\!\Big(-(\mathbf{z}-\mathbf{m})^H\mathbf{C}_{\mathbf{ZZ}}^{-1}(\mathbf{z}-\mathbf{m})\Big) .
@@ -76,7 +76,7 @@ A satellite position fix has an error \\(Z=X+jY\\) (east plus \\(j\\) north) wit
 
 <div class="lrn-robot hum" markdown="1">
 **Humanoid.**
-To detect a vibration at 2 Hz in the hip sensor, compute one DFT coefficient \\(Z\\) and compare \\(\lvert Z\rvert^2\\) with a threshold. With noise only, \\(Z\\) is circular. For one false alarm in 1000 set \\(e^{-t/\sigma^{\lvert2\rvert}}=0.001\\), so \\(t=6.9\,\sigma^{\lvert2\rvert}\\). No table needed.
+To detect a vibration at 2 Hz in the hip sensor, compute one DFT coefficient \\(Z\\) and compare \\(\lvert Z\rvert^2\\) with a threshold. With noise only, \\(Z\\) is circular. For one false alarm in 1000 set \\(e^{-t/\sigma^{\lvert2\rvert}}\\) \\(=0.001\\), so \\(t=6.9\,\sigma^{\lvert2\rvert}\\). No table needed.
 </div>
 
 <div class="lrn-box take" markdown="1">

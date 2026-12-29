@@ -71,7 +71,7 @@ In general \\(\mathcal{E}\\{g(X)\\} \ne g(\mathcal{E}\\{X\\})\\). For the die, \
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
 The heading error \\(\Theta\\) is normal with mean 0 and \\(\sigma=0.2\\) rad. Is the average progress
-per metre \\(\cos(\mathcal{E}\\{\Theta\\})=\cos 0=1\\) m? No: \\(\mathcal{E}\\{\cos\Theta\\}=e^{-\sigma^2/2}=0.980\\) m. The robot
+per metre \\(\cos(\mathcal{E}\\{\Theta\\})=\cos 0=1\\) m? No: \\(\mathcal{E}\\{\cos\Theta\\}\\) \\(=e^{-\sigma^2/2}\\) \\(=0.980\\) m. The robot
 always overestimates how far it got, by 2 % here, even though its heading error is zero on
 average. Cosine is not linear.
 </div>
@@ -87,7 +87,7 @@ wrong. Linearity gives you a free self-test.
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- \\(\mathcal{E}\\{g(X)\\}=\int g(x)f\_X(x)\,\mathrm dx\\): a probability-weighted average over all outcomes.
+- \\(\mathcal{E}\\{g(X)\\}\\) \\(=\int g(x)f\_X(x)\,\mathrm dx\\): a probability-weighted average over all outcomes.
 - \\(\mathcal{E}\\{\cdot\\}\\) is linear, always, even for dependent variables. It swaps with sums, filters and transforms.
 - It does not swap with nonlinear functions such as squares or cosines.
 </div>

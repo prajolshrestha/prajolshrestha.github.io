@@ -58,6 +58,9 @@
   .lrn-box.try { border-left-color: #eb6834; }
   .lrn-box.take { border-left-color: #1baf7a; }
 
+  /* Wide display formulas scroll inside the column instead of widening the page on phones. */
+  mjx-container[jax="CHTML"][display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 0.25em 0; }
+
   /* Robot examples: an icon drawn as a mask, so it follows the text colour. */
   .lrn-robot { position: relative; border: 1px solid var(--global-divider-color); border-radius: 8px; padding: 0.8rem 1rem 0.1rem 4.4rem; margin: 0.9rem 0; min-height: 5.2rem; }
   .lrn-robot::before {
@@ -101,6 +104,7 @@
   }
   .lrn-anim-slider { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; opacity: 0.9; }
   .lrn-anim-slider-label { flex: 0 0 auto; }
+  .lrn-anim-slider > select, .lrn-anim-slider > input { min-width: 0; }
   .lrn-anim-slider-value { flex: 0 0 1.8rem; text-align: right; font-variant-numeric: tabular-nums; opacity: 0.8; }
   .lrn-anim-input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 0.75rem; }
   @media (max-width: 576px) {

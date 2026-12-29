@@ -72,7 +72,7 @@ With \\(B\\) = "odd and at most 3", \\(P(A\mid B)=0\\): knowing \\(B\\) settles 
 
 ## Bayes' rule for events
 
-Write the overlap in two ways, \\(P(A\cap B)=P(A\mid B)P(B)=P(B\mid A)P(A)\\), and solve:
+Write the overlap in two ways, \\(P(A\cap B)\\) \\(=P(A\mid B)P(B)\\) \\(=P(B\mid A)P(A)\\), and solve:
 
 $$
 P(A\mid B) = \frac{P(B\mid A)\,P(A)}{P(B)}, \qquad P(B) = P(B\mid A)P(A) + P(B\mid \bar A)P(\bar A) .

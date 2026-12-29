@@ -36,13 +36,13 @@ Let \\(\mathbf{q}\_i\\) be the unit eigenvectors, \\(\mathbf{R}\mathbf{q}\_i=\la
 1. **Hermitian**: \\(\mathbf{R}^H=\mathbf{R}\\), since \\((\mathbf{X}\mathbf{X}^H)^H=\mathbf{X}\mathbf{X}^H\\). Real case: symmetric.
 2. **Positive semidefinite**: \\(\mathbf{a}^H\mathbf{R}\mathbf{a}\ge0\\). Almost always even *definite* (\\(\gt 0\\)); it is singular only if some combination of the elements is always exactly zero.
 3. **Eigenvalues are real and non-negative.** Choose \\(\mathbf{a}=\mathbf{q}\_i\\): then \\(\lambda\_i=\mathbf{q}\_i^H\mathbf{R}\mathbf{q}\_i\\) is the power in direction \\(\mathbf{q}\_i\\).
-4. **Eigenvectors are orthogonal** for different eigenvalues, because \\(\lambda\_j\mathbf{q}\_i^H\mathbf{q}\_j=\mathbf{q}\_i^H\mathbf{R}\mathbf{q}\_j=\lambda\_i\mathbf{q}\_i^H\mathbf{q}\_j\\), and with \\(\lambda\_i\ne\lambda\_j\\) that forces \\(\mathbf{q}\_i^H\mathbf{q}\_j=0\\). For equal ones they can be chosen orthogonal.
+4. **Eigenvectors are orthogonal** for different eigenvalues, because \\(\lambda\_j\mathbf{q}\_i^H\mathbf{q}\_j\\) \\(=\mathbf{q}\_i^H\mathbf{R}\mathbf{q}\_j\\) \\(=\lambda\_i\mathbf{q}\_i^H\mathbf{q}\_j\\), and with \\(\lambda\_i\ne\lambda\_j\\) that forces \\(\mathbf{q}\_i^H\mathbf{q}\_j=0\\). For equal ones they can be chosen orthogonal.
 5. **Diagonalisation**: with \\(\mathbf{Q}=(\mathbf{q}\_1,\dots,\mathbf{q}\_N)\\), \\(\mathbf{Q}^H\mathbf{R}\mathbf{Q}=\boldsymbol{\Lambda}\\), a diagonal matrix, and \\(\mathbf{Q}^{-1}=\mathbf{Q}^H\\).
-6. **Spectral theorem**: \\(\mathbf{R}=\sum\_i\lambda\_i\mathbf{q}\_i\mathbf{q}\_i^H\\) is a sum of simple rank-one pieces, and so is its inverse, \\(\mathbf{R}^{-1}=\sum\_i\frac{1}{\lambda\_i}\mathbf{q}\_i\mathbf{q}\_i^H\\).
+6. **Spectral theorem**: \\(\mathbf{R}\\) \\(=\sum\_i\lambda\_i\mathbf{q}\_i\mathbf{q}\_i^H\\) is a sum of simple rank-one pieces, and so is its inverse, \\(\mathbf{R}^{-1}\\) \\(=\sum\_i\frac{1}{\lambda\_i}\mathbf{q}\_i\mathbf{q}\_i^H\\).
 7. **Best approximation**: keep only the \\(K\\) largest terms and you have the best rank-\\(K\\) approximation of \\(\mathbf{R}\\).
 8. **Trace**: \\(\sum\_i\lambda\_i=\sum\_i[\mathbf{R}]\_{ii}\\) = total power. Turning the axes shares the power out differently but does not change the sum.
 9. **Determinant**: \\(\det\mathbf{R}=\prod\_i\lambda\_i\\).
-10. **With a mean**: \\(\det\mathbf{R}=\det\mathbf{C}\cdot(1+\mathbf{m}^H\mathbf{C}^{-1}\mathbf{m})\\), because \\(\mathbf{R}=\mathbf{C}+\mathbf{m}\mathbf{m}^H\\).
+10. **With a mean**: \\(\det\mathbf{R}\\) \\(=\det\mathbf{C}\cdot(1+\mathbf{m}^H\mathbf{C}^{-1}\mathbf{m})\\), because \\(\mathbf{R}=\mathbf{C}+\mathbf{m}\mathbf{m}^H\\).
 
 **Worked example.** \\(\mathbf{R}=\begin{pmatrix}5&2\\\\2&2\end{pmatrix}\\). From trace 7 and determinant 6 the eigenvalues are 6 and 1, with
 \\(\mathbf{q}\_1=\frac{1}{\sqrt5}(2,1)^T\\) and \\(\mathbf{q}\_2=\frac{1}{\sqrt5}(-1,2)^T\\). The first piece alone is
@@ -70,7 +70,7 @@ Three signals: left force, right force, and total force from a separate sensor, 
 
 - \\(\mathbf{a}^H\mathbf{R}\mathbf{a}\\) is the power of the shadow on \\(\mathbf{a}\\), so it is never negative.
 - Eigenvectors are orthogonal directions, eigenvalues are the powers along them; their sum is the total power.
-- \\(\mathbf{R}=\sum\lambda\_i\mathbf{q}\_i\mathbf{q}\_i^H\\); an eigenvalue of 0 means a redundant signal.
+- \\(\mathbf{R}\\) \\(=\sum\lambda\_i\mathbf{q}\_i\mathbf{q}\_i^H\\); an eigenvalue of 0 means a redundant signal.
 </div>
 
 <div class="lrn-box try" markdown="1">

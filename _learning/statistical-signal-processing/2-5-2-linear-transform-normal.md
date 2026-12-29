@@ -30,7 +30,7 @@ $$
 \mathbf{Y} \sim \mathcal N\big(\mathbf{A}\mathbf{m}+\mathbf{b},\ \mathbf{A}\mathbf{C}\mathbf{A}^T\big) .
 $$
 
-For an invertible \\(\mathbf{A}\\) you can also check it with the density formula of [2.4.2 Linear transform of random vectors](/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/): put \\(\mathbf{x}=\mathbf{A}^{-1}\mathbf{y}\\) into the exponent, and \\(\mathbf{A}^{-T}\mathbf{C}^{-1}\mathbf{A}^{-1}=(\mathbf{A}\mathbf{C}\mathbf{A}^T)^{-1}\\) appears by itself, while \\(\det(\mathbf{A}\mathbf{C}\mathbf{A}^T)=\det\mathbf{C}\cdot(\det\mathbf{A})^2\\) takes care of the factor in front.
+For an invertible \\(\mathbf{A}\\) you can also check it with the density formula of [2.4.2 Linear transform of random vectors](/learning/statistical-signal-processing/2-4-2-linear-transform-vectors/): put \\(\mathbf{x}=\mathbf{A}^{-1}\mathbf{y}\\) into the exponent, and \\(\mathbf{A}^{-T}\mathbf{C}^{-1}\mathbf{A}^{-1}\\) \\(=(\mathbf{A}\mathbf{C}\mathbf{A}^T)^{-1}\\) appears by itself, while \\(\det(\mathbf{A}\mathbf{C}\mathbf{A}^T)\\) \\(=\det\mathbf{C}\cdot(\det\mathbf{A})^2\\) takes care of the factor in front.
 
 {% include learning_anim.liquid id="ssp-gaussmap" script="ssp-linmap" extra="ssp-core"
    caption="A normal cloud goes through a matrix. The circle becomes an ellipse, and the cloud is described exactly by A C Aᵀ. Try the square cloud as well: it becomes a parallelogram, and its two outputs are no longer uniform." %}

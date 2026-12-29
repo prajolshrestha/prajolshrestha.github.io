@@ -41,7 +41,7 @@ $$
 \ln f = -\frac N2\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum_{i=1}^N(x_i-m)^2 .
 $$
 
-Derivative with respect to \\(m\\): \\(\frac{1}{\sigma^2}\sum\_i(x\_i-m)=0\\). With respect to \\(\sigma^2\\): \\(-\frac{N}{2\sigma^2}+\frac{1}{2\sigma^4}\sum\_i(x\_i-m)^2=0\\). Therefore
+Derivative with respect to \\(m\\): \\(\frac{1}{\sigma^2}\sum\_i(x\_i-m)=0\\). With respect to \\(\sigma^2\\): \\(-\frac{N}{2\sigma^2}+\frac{1}{2\sigma^4}\sum\_i(x\_i-m)^2\\) \\(=0\\). Therefore
 
 $$
 \hat m_{\text{ML}} = \frac1N\sum_{i=1}^Nx_i, \qquad \hat\sigma^2_{\text{ML}} = \frac1N\sum_{i=1}^N(x_i-\hat m_{\text{ML}})^2 .
@@ -57,7 +57,7 @@ $$
 \sum_i(x_i-m)^2 = \sum_i(x_i-\hat m)^2 + N(\hat m-m)^2 .
 $$
 
-Take expectations: \\(N\sigma^2=\mathcal{E}\\{\sum\_i(X\_i-\hat M)^2\\}+N\cdot\frac{\sigma^2}{N}\\), so the sum with \\(\hat m\\) has mean \\((N-1)\sigma^2\\), and
+Take expectations: \\(N\sigma^2\\) \\(=\mathcal{E}\\{\sum\_i(X\_i-\hat M)^2\\}+N\cdot\frac{\sigma^2}{N}\\), so the sum with \\(\hat m\\) has mean \\((N-1)\sigma^2\\), and
 
 $$
 \mathcal{E}\{\hat\sigma^2_{\text{ML}}\} = \frac{N-1}{N}\,\sigma^2 .

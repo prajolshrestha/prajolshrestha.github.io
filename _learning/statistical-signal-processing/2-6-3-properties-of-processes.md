@@ -36,7 +36,7 @@ $$
 
 The past gives no *linear* hint about the future. It is **strictly white** if different samples are even independent. White is the weaker claim:
 
-**Example.** Take independent \\(W[k]\sim\mathcal N(0,1)\\) and \\(X[k]=W[k]\,W[k-1]\\). Then \\(\mathcal{E}\\{X[k]X[k-1]\\}=\mathcal{E}\\{W[k]\\}\,\mathcal{E}\\{W^2[k-1]\\}\,\mathcal{E}\\{W[k-2]\\}=0\\), so \\(X\\) is white. But if \\(\lvert W[k-1]\rvert\\) is large, both \\(X[k]\\) and \\(X[k-1]\\) tend to be large. The magnitudes are linked: not strictly white.
+**Example.** Take independent \\(W[k]\sim\mathcal N(0,1)\\) and \\(X[k]=W[k]\,W[k-1]\\). Then \\(\mathcal{E}\\{X[k]X[k-1]\\}\\) \\(=\mathcal{E}\\{W[k]\\}\,\mathcal{E}\\{W^2[k-1]\\}\,\mathcal{E}\\{W[k-2]\\}\\) \\(=0\\), so \\(X\\) is white. But if \\(\lvert W[k-1]\rvert\\) is large, both \\(X[k]\\) and \\(X[k-1]\\) tend to be large. The magnitudes are linked: not strictly white.
 
 **Complex white noise** hides a surprise. \\(X=X\_R+jX\_I\\) is white already if the correlations of the parts cancel in the sum. For instance \\(X\_R\\) may have correlation \\(+0.5\\) between neighbours and \\(X\_I\\) \\(-0.5\\): neither part is white, the complex process is. "White" says nothing about real and imaginary part separately.
 
@@ -51,7 +51,7 @@ A process is **Gaussian** (normal) if any selection of its samples is jointly no
 
 ## Why filter outputs are Gaussian
 
-A linear filter forms weighted sums, \\(Y[k]=\sum\_\kappa h[\kappa]X[k-\kappa]\\).
+A linear filter forms weighted sums, \\(Y[k]\\) \\(=\sum\_\kappa h[\kappa]X[k-\kappa]\\).
 
 - If the input is Gaussian, the output is exactly Gaussian: sums of jointly normal variables.
 - If the input is strictly white with any density, the output is a sum of many independent terms, and the central limit theorem pushes it towards Gaussian. The longer the memory of the filter, the better.

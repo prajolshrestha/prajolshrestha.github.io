@@ -42,7 +42,7 @@ $$
 R_{YX}[\kappa] = \mathcal{E}\{Y[k+\kappa]X^*[k]\} = \sum_m h[m]\,R_{XX}[\kappa-m] = (h * R_{XX})[\kappa] .
 $$
 
-With the output in the second place the filter appears conjugated and mirrored, \\(R\_{XY}[\kappa]=h^\ast [-\kappa]\ast R\_{XX}[\kappa]\\). Apply both and you have the output ACF:
+With the output in the second place the filter appears conjugated and mirrored, \\(R\_{XY}[\kappa]\\) \\(=h^\ast [-\kappa]\ast R\_{XX}[\kappa]\\). Apply both and you have the output ACF:
 
 $$
 R_{YY}[\kappa] = h[\kappa] * h^*[-\kappa] * R_{XX}[\kappa] .
@@ -56,7 +56,7 @@ $$
 
 {% include diagram.liquid name="ssp-lti-chain" alt="Signals are convolved with h, correlations first with the mirrored and then with the original h, and spectra are multiplied by the conjugate of H and by H" caption="The same system on three levels. The path through the middle (cross-correlation) keeps the phase of H; the complete path loses it." %}
 
-**Power at the output**: \\(R\_{YY}[0]=\frac{1}{2\pi}\int\_{-\pi}^{\pi}\lvert H\rvert^2S\_{XX}\,\mathrm d\Omega\\). For white input of variance \\(\sigma^2\\):
+**Power at the output**: \\(R\_{YY}[0]\\) \\(=\frac{1}{2\pi}\int\_{-\pi}^{\pi}\lvert H\rvert^2S\_{XX}\,\mathrm d\Omega\\). For white input of variance \\(\sigma^2\\):
 
 $$
 \sigma_Y^2 = \sigma^2\,\frac{1}{2\pi}\int_{-\pi}^{\pi}\lvert H(e^{j\Omega})\rvert^2\mathrm d\Omega = \sigma^2\sum_k\lvert h[k]\rvert^2 .
@@ -64,7 +64,7 @@ $$
 
 **Why a PSD is never negative.** Let the filter pass only a very narrow band around some \\(\Omega\_0\\). The output power is \\(S\_{XX}(e^{j\Omega\_0})\\) times the (positive) width. A power cannot be negative, so neither can \\(S\_{XX}(e^{j\Omega\_0})\\). The proof also tells you what a PSD *is*: the power a narrow filter would let through.
 
-**Worked example.** White noise with \\(\sigma^2=1\\) and \\(h=(1,\,0.5)\\). \\(\sigma\_Y^2=1+0.25=1.25\\) and \\(S\_{YY}=\lvert1+0.5e^{-j\Omega}\rvert^2=1.25+\cos\Omega\\). The same numbers as in [2.6.9 Power density spectrum of WSS processes](/learning/statistical-signal-processing/2-6-9-power-spectral-density/), now in one line.
+**Worked example.** White noise with \\(\sigma^2=1\\) and \\(h=(1,\,0.5)\\). \\(\sigma\_Y^2=1+0.25=1.25\\) and \\(S\_{YY}\\) \\(=\lvert1+0.5e^{-j\Omega}\rvert^2\\) \\(=1.25+\cos\Omega\\). The same numbers as in [2.6.9 Power density spectrum of WSS processes](/learning/statistical-signal-processing/2-6-9-power-spectral-density/), now in one line.
 
 ## System identification
 
@@ -111,5 +111,5 @@ The skull and the spine pass vibrations from the feet to the camera. Sole accele
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-White noise with variance 4 goes through the moving average \\(h=(\frac14,\frac14,\frac14,\frac14)\\). Find the output variance and \\(R\_{YY}[\kappa]\\). (\\(4\cdot4\cdot\frac1{16}=1\\); a triangle: \\(1,\frac34,\frac12,\frac14,0\\) for \\(\lvert\kappa\rvert=0,\dots,4\\).)
+White noise with variance 4 goes through the moving average \\(h\\) \\(=(\frac14,\frac14,\frac14,\frac14)\\). Find the output variance and \\(R\_{YY}[\kappa]\\). (\\(4\cdot4\cdot\frac1{16}=1\\); a triangle: \\(1,\frac34,\frac12,\frac14,0\\) for \\(\lvert\kappa\rvert=0,\dots,4\\).)
 </div>

@@ -84,7 +84,7 @@ Gears make cheap encoders look excellent. (Play in the gear is not part of \\(Y=
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- \\(f\_Y(y)=\frac{1}{\lvert a\rvert}f\_X\big(\frac{y-b}{a}\big)\\): stretch by \\(a\\), shift by \\(b\\), lower by \\(\lvert a\rvert\\) to keep the area 1.
+- \\(f\_Y(y)\\) \\(=\frac{1}{\lvert a\rvert}f\_X\big(\frac{y-b}{a}\big)\\): stretch by \\(a\\), shift by \\(b\\), lower by \\(\lvert a\rvert\\) to keep the area 1.
 - Mean \\(am\_X+b\\), variance \\(a^2\sigma\_X^2\\). The offset never touches the spread.
 - Lines keep the type of density; curves change it.
 </div>

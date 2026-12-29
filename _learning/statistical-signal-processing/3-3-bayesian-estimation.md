@@ -38,7 +38,7 @@ $$
 \frac{0.9\cdot0.1}{0.9\cdot0.1+0.2\cdot0.9} = \frac13 .
 $$
 
-Still more likely a wall! A second independent report lifts it to \\(\frac{0.9\cdot\frac13}{0.9\cdot\frac13+0.2\cdot\frac23}=0.69\\).
+Still more likely a wall! A second independent report lifts it to \\(\frac{0.9\cdot\frac13}{0.9\cdot\frac13+0.2\cdot\frac23}\\) \\(=0.69\\).
 
 ## From belief to answer: cost and risk
 

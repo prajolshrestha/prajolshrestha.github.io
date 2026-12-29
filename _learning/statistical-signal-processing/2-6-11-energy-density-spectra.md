@@ -14,11 +14,11 @@ objectives:
   - "Explain why a wide spectrum gives a sharp correlation peak"
 ---
 
-A click, a radar pulse, the bang of a foot on the floor: over in a moment. Their average power is 0, so we use the energy correlation \\(r\_{xx}[\kappa]=\sum\_k x[k+\kappa]x^\ast [k]\\) from [2.6.7 Time averages and deterministic signals](/learning/statistical-signal-processing/2-6-7-time-averages/).
+A click, a radar pulse, the bang of a foot on the floor: over in a moment. Their average power is 0, so we use the energy correlation \\(r\_{xx}[\kappa]\\) \\(=\sum\_k x[k+\kappa]x^\ast [k]\\) from [2.6.7 Time averages and deterministic signals](/learning/statistical-signal-processing/2-6-7-time-averages/).
 
 ## Definition
 
-A finite-energy signal always has a Fourier transform, \\(X(e^{j\Omega})=\sum\_kx[k]e^{-j\Omega k}\\). The correlation is a convolution of \\(x[k]\\) with \\(x^\ast [-k]\\), so in the frequency domain it is a product:
+A finite-energy signal always has a Fourier transform, \\(X(e^{j\Omega})\\) \\(=\sum\_kx[k]e^{-j\Omega k}\\). The correlation is a convolution of \\(x[k]\\) with \\(x^\ast [-k]\\), so in the frequency domain it is a product:
 
 $$
 S_{xx}^{(E)}(e^{j\Omega}) = \sum_\kappa r_{xx}[\kappa]\,e^{-j\Omega\kappa} = X(e^{j\Omega})\,X^*(e^{j\Omega}) = \lvert X(e^{j\Omega})\rvert^2 .
@@ -32,7 +32,7 @@ $$
 
 For two signals, \\(r\_{xy}[\kappa]\\) has the **cross-energy density spectrum** \\(X(e^{j\Omega})\,Y^\ast (e^{j\Omega})\\). This is also the fast way to compute correlations: transform both, multiply, transform back.
 
-**Worked example.** \\(x[k]=0.5^k\\), \\(k\ge0\\): \\(X=\frac{1}{1-0.5e^{-j\Omega}}\\), so \\(\lvert X\rvert^2=\frac{1}{1.25-\cos\Omega}\\), from 4 at \\(\Omega=0\\) down to 0.44 at \\(\pi\\). The energy from [2.6.7 Time averages and deterministic signals](/learning/statistical-signal-processing/2-6-7-time-averages/) is \\(r\_{xx}[0]=4/3\\).
+**Worked example.** \\(x[k]=0.5^k\\), \\(k\ge0\\): \\(X=\frac{1}{1-0.5e^{-j\Omega}}\\), so \\(\lvert X\rvert^2\\) \\(=\frac{1}{1.25-\cos\Omega}\\), from 4 at \\(\Omega=0\\) down to 0.44 at \\(\pi\\). The energy from [2.6.7 Time averages and deterministic signals](/learning/statistical-signal-processing/2-6-7-time-averages/) is \\(r\_{xx}[0]=4/3\\).
 
 ## Designing a good pulse
 

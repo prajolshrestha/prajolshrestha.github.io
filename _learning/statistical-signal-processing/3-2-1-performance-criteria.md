@@ -24,7 +24,7 @@ $$
 
 An estimator is **unbiased** if this is 0 *for every possible* \\(\phi\\), and **asymptotically unbiased** if it goes to 0 as \\(N\to\infty\\).
 
-*The average*, \\(\hat m=\frac1N\sum\_ix\_i\\): \\(\mathcal{E}\\{\hat M\\}=\frac1N\sum\_i\mathcal{E}\\{X\_i\\}=m\\). Unbiased, for every density.
+*The average*, \\(\hat m=\frac1N\sum\_ix\_i\\): \\(\mathcal{E}\\{\hat M\\}\\) \\(=\frac1N\sum\_i\mathcal{E}\\{X\_i\\}\\) \\(=m\\). Unbiased, for every density.
 
 ## Mean square error
 
@@ -79,7 +79,7 @@ $$
 
 For vectors, \\(\mathbf{C}\_{\hat{\boldsymbol{\Phi}}\hat{\boldsymbol{\Phi}}}-\mathbf{J}\_F^{-1}\\) is positive semidefinite, and the bound for element \\(i\\) is the diagonal entry \\([\mathbf{J}\_F^{-1}]\_{ii}\\). An unbiased estimator that reaches the bound cannot be improved; it is MVU.
 
-**Normal data.** \\(\ln f=\text{const}-\sum\_i\frac{(x\_i-m)^2}{2\sigma^2}\\), derivative \\(\frac{1}{\sigma^2}\sum\_i(x\_i-m)\\), mean square \\(\frac{N\sigma^2}{\sigma^4}=\frac{N}{\sigma^2}\\). The bound is \\(\sigma^2/N\\): **the average reaches it**. For normal data nothing beats the average.
+**Normal data.** \\(\ln f\\) \\(=\text{const}-\sum\_i\frac{(x\_i-m)^2}{2\sigma^2}\\), derivative \\(\frac{1}{\sigma^2}\sum\_i(x\_i-m)\\), mean square \\(\frac{N\sigma^2}{\sigma^4}\\) \\(=\frac{N}{\sigma^2}\\). The bound is \\(\sigma^2/N\\): **the average reaches it**. For normal data nothing beats the average.
 
 **Laplacian data** (heavy tails): the information is twice as large, the bound \\(\sigma^2/(2N)\\). The average still has \\(\sigma^2/N\\) and misses it by a factor of 2. The median comes close:
 
@@ -109,5 +109,5 @@ Force sensors in the feet pick up short spikes from cable movement: heavy tails.
 
 <div class="lrn-box try" markdown="1">
 **Try it yourself.**
-\\(X\\) is uniform on \\([0,\phi]\\). Is \\(\hat\phi=2\bar x\\) unbiased? What is its variance? Is it consistent? (Yes, as \\(\mathcal{E}\\{X\\}=\phi/2\\). Variance \\(4\cdot\frac{\phi^2}{12N}=\frac{\phi^2}{3N}\\). Consistent.)
+\\(X\\) is uniform on \\([0,\phi]\\). Is \\(\hat\phi=2\bar x\\) unbiased? What is its variance? Is it consistent? (Yes, as \\(\mathcal{E}\\{X\\}=\phi/2\\). Variance \\(4\cdot\frac{\phi^2}{12N}\\) \\(=\frac{\phi^2}{3N}\\). Consistent.)
 </div>

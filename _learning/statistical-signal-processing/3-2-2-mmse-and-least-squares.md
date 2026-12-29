@@ -30,7 +30,7 @@ $$
 \mathbf{a}_{\text{MMSE}} = \mathbf{R}_{\mathbf{XX}}^{-1}\,\mathbf{r}_{\mathbf{X}Y}, \qquad J_{\min} = \mathcal{E}\{Y^2\} - \mathbf{r}_{\mathbf{X}Y}^T\,\mathbf{R}_{\mathbf{XX}}^{-1}\,\mathbf{r}_{\mathbf{X}Y} .
 $$
 
-Another way to read \\(\mathbf{R}\mathbf{a}=\mathbf{r}\\): \\(\mathcal{E}\\{\mathbf{X}(Y-\mathbf{a}^T\mathbf{X})\\}=\mathbf{0}\\). The remaining error is **orthogonal** to all inputs. If it were not, there would still be something left to exploit. To include a constant, add an input that is always 1.
+Another way to read \\(\mathbf{R}\mathbf{a}=\mathbf{r}\\): \\(\mathcal{E}\\{\mathbf{X}(Y-\mathbf{a}^T\mathbf{X})\\}\\) \\(=\mathbf{0}\\). The remaining error is **orthogonal** to all inputs. If it were not, there would still be something left to exploit. To include a constant, add an input that is always 1.
 
 **Worked example: prediction.** Predict \\(Y=X[k+1]\\) from \\(\mathbf{X}=(X[k],\,X[k-1])^T\\) for \\(R[\kappa]=0.9^{\lvert\kappa\rvert}\\):
 
@@ -59,7 +59,7 @@ $$
 {% include learning_anim.liquid id="ssp-springs" script="ssp-springs" extra="ssp-core"
    caption="Every data point pulls on the line with a spring, and the energy of the spring is the drawn square. The line swings and settles where the total area is smallest: the least squares line. One bad point pulls with a very long spring; squares take outliers seriously. The regularisation holds the slope towards zero." %}
 
-**Worked example.** \\(x=(1,2,3)\\), \\(y=(1.1,\,1.9,\,3.2)\\). A line through the origin: \\(a=\frac{\sum x\_iy\_i}{\sum x\_i^2}=\frac{14.5}{14}=1.036\\). With a constant: slope 1.05 and intercept −0.033.
+**Worked example.** \\(x=(1,2,3)\\), \\(y=(1.1,\,1.9,\,3.2)\\). A line through the origin: \\(a\\) \\(=\frac{\sum x\_iy\_i}{\sum x\_i^2}\\) \\(=\frac{14.5}{14}\\) \\(=1.036\\). With a constant: slope 1.05 and intercept −0.033.
 
 ## When the matrix cannot be inverted
 
@@ -92,7 +92,7 @@ How heavy is the box, and where is its centre of mass? Each arm pose gives an eq
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- MMSE: \\(\mathbf{a}=\mathbf{R}\_{\mathbf{XX}}^{-1}\mathbf{r}\_{\mathbf{X}Y}\\) from known correlations. LS: the same with sums over data.
+- MMSE: \\(\mathbf{a}\\) \\(=\mathbf{R}\_{\mathbf{XX}}^{-1}\mathbf{r}\_{\mathbf{X}Y}\\) from known correlations. LS: the same with sums over data.
 - At the optimum the error is orthogonal to the inputs.
 - Add \\(\alpha\mathbf{I}\\) when the matrix is nearly singular. Outliers weigh heavily, because errors are squared.
 </div>

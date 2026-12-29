@@ -24,7 +24,7 @@ $$
 R(\hat{\boldsymbol{\phi}}\mid\mathbf{x}) = \int\lVert\hat{\boldsymbol{\phi}}-\boldsymbol{\phi}\rVert^2\,f_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x})\,\mathrm d\boldsymbol{\phi} .
 $$
 
-Set the gradient to zero: \\(2\int(\hat{\boldsymbol{\phi}}-\boldsymbol{\phi})\,f\_{\boldsymbol{\Phi}\mid\mathbf{X}}\,\mathrm d\boldsymbol{\phi}=\mathbf{0}\\). The first term is \\(\hat{\boldsymbol{\phi}}\\) times area 1, so
+Set the gradient to zero: \\(2\int(\hat{\boldsymbol{\phi}}-\boldsymbol{\phi})\,f\_{\boldsymbol{\Phi}\mid\mathbf{X}}\,\mathrm d\boldsymbol{\phi}\\) \\(=\mathbf{0}\\). The first term is \\(\hat{\boldsymbol{\phi}}\\) times area 1, so
 
 $$
 \hat{\boldsymbol{\phi}}_{\text{MMSE}} = \int\boldsymbol{\phi}\,f_{\boldsymbol{\Phi}\mid\mathbf{X}}(\boldsymbol{\phi}\mid\mathbf{x})\,\mathrm d\boldsymbol{\phi} = \mathcal{E}\{\boldsymbol{\Phi}\mid\mathbf{x}\} .
@@ -49,7 +49,7 @@ Read it slowly, it is worth it:
 {% include learning_anim.liquid id="ssp-belief" script="ssp-belief" extra="ssp-core"
    caption="The unicycle believes from its wheel turns that the wall is 2 m away (dashed prior). Pings tell another story (orange). The blue posterior starts at the prior, moves towards the data with every ping, and gets narrower all the time." %}
 
-**Worked example.** Prior 2.00 m with \\(\sigma\_p=0.4\\) m; ping noise \\(\sigma=0.8\\) m. After one ping: \\(w=\frac{0.16}{0.16+0.64}=0.2\\). After four: \\(w=\frac{0.16}{0.16+0.16}=0.5\\), and \\(\sigma\_{\text{post}}=\sqrt{0.16\cdot0.5}=0.28\\) m, better than the prior (0.40) and better than the four pings alone (\\(0.8/\sqrt4=0.40\\)).
+**Worked example.** Prior 2.00 m with \\(\sigma\_p=0.4\\) m; ping noise \\(\sigma=0.8\\) m. After one ping: \\(w=\frac{0.16}{0.16+0.64}=0.2\\). After four: \\(w=\frac{0.16}{0.16+0.16}=0.5\\), and \\(\sigma\_{\text{post}}\\) \\(=\sqrt{0.16\cdot0.5}\\) \\(=0.28\\) m, better than the prior (0.40) and better than the four pings alone (\\(0.8/\sqrt4=0.40\\)).
 
 Here the posterior is symmetric, so mean, median and mode are equal and MAP gives the same answer. For the bit of [3.3.1 Maximum a posteriori (MAP)](/learning/statistical-signal-processing/3-3-1-map-estimation/) they differ: the conditional mean is \\(P(\Phi=1\mid x)\\), a number like 0.8. It is no valid bit, but it is a useful measure of how sure we are, a "soft bit".
 

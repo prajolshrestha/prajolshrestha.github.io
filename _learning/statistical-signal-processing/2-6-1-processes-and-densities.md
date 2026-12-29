@@ -46,7 +46,7 @@ $$
 
 and in general of any \\(N\\) instants: stack \\(X[k\_1],\dots,X[k\_N]\\) into a vector and use everything from [2.2.3 Several variables at once](/learning/statistical-signal-processing/2-2-3-joint-distributions/). A process is **completely** described only if all these densities are known, for every \\(N\\) and every choice of times. Nobody ever writes them all down. The rest of the chapter is about good reasons to need fewer.
 
-**Independence.** Two time instants are independent if their joint density is the product, \\(f(x\_1,x\_2;k\_1,k\_2)=f\_X(x\_1,k\_1)f\_X(x\_2,k\_2)\\). The same definition is used for two different processes \\(X[k\_1]\\) and \\(Y[k\_2]\\).
+**Independence.** Two time instants are independent if their joint density is the product, \\(f(x\_1,x\_2;k\_1,k\_2)\\) \\(=f\_X(x\_1,k\_1)f\_X(x\_2,k\_2)\\). The same definition is used for two different processes \\(X[k\_1]\\) and \\(Y[k\_2]\\).
 
 **Worked example: a random slope.** Let \\(X[k]=B\cdot k\\) with one normal variable \\(B\sim\mathcal N(0,1)\\) per outcome. All sample functions are straight lines through 0. At time \\(k\\) the density is normal with standard deviation \\(k\\). Given \\(X[1]=0.3\\), we know \\(X[2]=0.6\\) and everything after, exactly: total dependence over time.
 

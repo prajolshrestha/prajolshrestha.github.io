@@ -22,7 +22,7 @@ You want to test a controller with realistic noise, a thousand times, without we
 2. **Generate** a vector \\(\mathbf{W}\\) of independent \\(\mathcal N(0,1)\\) numbers.
 3. **Multiply and shift**: \\(\mathbf{X}=\mathbf{B}\mathbf{W}+\mathbf{m}\\).
 
-It works because \\(\mathcal{E}\\{\mathbf{B}\mathbf{W}\mathbf{W}^H\mathbf{B}^H\\}=\mathbf{B}\mathbf{I}\mathbf{B}^H=\mathbf{C}\\). If the *correlation* matrix \\(\mathbf{R}\\) is given, compute \\(\mathbf{C}=\mathbf{R}-\mathbf{m}\mathbf{m}^H\\) first. With Gaussian \\(\mathbf{W}\\) the vector \\(\mathbf{X}\\) is exactly normal, \\(\mathcal N(\mathbf{m},\mathbf{C})\\).
+It works because \\(\mathcal{E}\\{\mathbf{B}\mathbf{W}\mathbf{W}^H\mathbf{B}^H\\}\\) \\(=\mathbf{B}\mathbf{I}\mathbf{B}^H\\) \\(=\mathbf{C}\\). If the *correlation* matrix \\(\mathbf{R}\\) is given, compute \\(\mathbf{C}=\mathbf{R}-\mathbf{m}\mathbf{m}^H\\) first. With Gaussian \\(\mathbf{W}\\) the vector \\(\mathbf{X}\\) is exactly normal, \\(\mathcal N(\mathbf{m},\mathbf{C})\\).
 
 Any factor will do. From [2.8.1 Innovations representations](/learning/statistical-signal-processing/2-8-1-innovations/) we have
 

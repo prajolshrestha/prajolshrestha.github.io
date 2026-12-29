@@ -83,7 +83,7 @@ The 0.5-quantile is the **median**: half of the outcomes lie below it.
 **Worked example.** Let \\(X\\) be a waiting time with density
 \\(f\_X(x)=\lambda e^{-\lambda x}\\) for \\(x\ge 0\\) (the exponential distribution).
 Integrating gives \\(F\_X(x)=1-e^{-\lambda x}\\). The median solves
-\\(1-e^{-\lambda x}=1/2\\), so \\(x\_{0.5}=\ln 2/\lambda\approx 0.693/\lambda\\). That is less than the
+\\(1-e^{-\lambda x}=1/2\\), so \\(x\_{0.5}\\) \\(=\ln 2/\lambda\approx 0.693/\lambda\\). That is less than the
 mean \\(1/\lambda\\), because the long tail pulls the mean to the right but not the median.
 
 **Complex variables.** For \\(Z = X + jY\\) the question "is \\(Z\le z\\)?" makes no sense,
@@ -97,7 +97,7 @@ because complex numbers have no order. A complex variable is described by the *j
 A sonar measures the distance to a wall at 3 m. In 90 % of the pings the reading is
 normal around 3 m; in 10 % no echo returns and the sensor reports its maximum, 4 m. The
 cdf climbs smoothly around 3 m to 0.9, then jumps by 0.1 at 4 m. The density is a mixture:
-\\(f\_X(x)=0.9\,f\_{\mathrm{normal}}(x)+0.1\,\delta(x-4)\\). Averaging blindly would give
+\\(f\_X(x)\\) \\(=0.9\,f\_{\mathrm{normal}}(x)+0.1\,\delta(x-4)\\). Averaging blindly would give
 \\(0.9\cdot 3+0.1\cdot 4=3.1\\) m, a distance where nothing is.
 </div>
 

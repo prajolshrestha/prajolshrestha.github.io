@@ -69,12 +69,12 @@ This is regularised least squares with \\(\alpha=\sigma\_n^2/\sigma\_p^2\\). The
 
 <div class="lrn-robot uni" markdown="1">
 **Unicycle.**
-The gyroscope offset is typically small: prior \\(\mathcal N(0,\,0.01^2)\\) in rad/s. The robot has only four samples at rest, with noise \\(\sigma=0.04\\) and average 0.02. ML says 0.02. MAP weighs: \\(\frac{0.0001}{0.0001+0.0016/4}\cdot0.02=0.2\cdot0.02=0.004\\) rad/s. Four noisy samples are weak evidence for an unusually large offset. After 400 samples the factor would be 0.96.
+The gyroscope offset is typically small: prior \\(\mathcal N(0,\,0.01^2)\\) in rad/s. The robot has only four samples at rest, with noise \\(\sigma=0.04\\) and average 0.02. ML says 0.02. MAP weighs: \\(\frac{0.0001}{0.0001+0.0016/4}\cdot0.02\\) \\(=0.2\cdot0.02\\) \\(=0.004\\) rad/s. Four noisy samples are weak evidence for an unusually large offset. After 400 samples the factor would be 0.96.
 </div>
 
 <div class="lrn-robot hum" markdown="1">
 **Humanoid.**
-Contact or air? The force reading is normal around 589 N or 0 N, with \\(\sigma=150\\) N during fast motion. The foot is in contact 60 % of the time. The threshold is \\(294.5+\frac{150^2}{589}\ln\frac{0.4}{0.6}=279\\) N. If the step clock says that the foot should be in the air (contact only 5 %), the threshold rises to 407 N. Same sensor, same reading, a different decision, and a better one.
+Contact or air? The force reading is normal around 589 N or 0 N, with \\(\sigma=150\\) N during fast motion. The foot is in contact 60 % of the time. The threshold is \\(294.5+\frac{150^2}{589}\ln\frac{0.4}{0.6}\\) \\(=279\\) N. If the step clock says that the foot should be in the air (contact only 5 %), the threshold rises to 407 N. Same sensor, same reading, a different decision, and a better one.
 </div>
 
 <div class="lrn-box take" markdown="1">

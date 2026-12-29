@@ -45,7 +45,7 @@ If \\(X\\) and \\(Y\\) are independent, the profile looks the same at every \\(y
 ## Bayes' rule
 
 The joint density can be cut in both directions,
-\\(f\_{XY}(x,y)=f\_{X\mid Y}(x\mid y)f\_Y(y)=f\_{Y\mid X}(y\mid x)f\_X(x)\\). Setting the two equal gives
+\\(f\_{XY}(x,y)\\) \\(=f\_{X\mid Y}(x\mid y)f\_Y(y)\\) \\(=f\_{Y\mid X}(y\mid x)f\_X(x)\\). Setting the two equal gives
 
 $$
 f_{X\mid Y}(x \mid y) = \frac{f_{Y\mid X}(y\mid x)\, f_X(x)}{f_Y(y)} .

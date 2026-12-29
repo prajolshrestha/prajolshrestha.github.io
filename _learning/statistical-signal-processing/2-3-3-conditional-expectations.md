@@ -58,7 +58,7 @@ $$
 \mathcal{E}\{X\} = 0.55\,\mathcal{E}\{Y^2\} - 1 = -0.45 .
 $$
 
-No double integral needed. The spread between the means is \\(0.55^2\operatorname{var}(Y^2)=0.55^2\cdot2=0.605\\). The average
+No double integral needed. The spread between the means is \\(0.55^2\operatorname{var}(Y^2)\\) \\(=0.55^2\cdot2\\) \\(=0.605\\). The average
 spread within is 0.176, so knowing \\(Y\\) removes about 78 % of the variance of \\(X\\).
 
 ## On the robots

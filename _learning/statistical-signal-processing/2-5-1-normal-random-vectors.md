@@ -30,10 +30,10 @@ $$
 
 **Where it comes from**, in four steps.
 
-1. For any \\(\mathbf{s}\\) the variable \\(\mathbf{s}^T\mathbf{X}\\) is normal with mean \\(\mathbf{s}^T\mathbf{m}\\) and variance \\(\mathbf{s}^T\mathbf{C}\mathbf{s}\\). So from [2.3.2 Generating functions](/learning/statistical-signal-processing/2-3-2-generating-functions/) the generating function of the vector is \\(\Phi\_{\mathbf{X}}(\mathbf{s})=\exp(\mathbf{s}^T\mathbf{m}+\frac12\mathbf{s}^T\mathbf{C}\mathbf{s})\\).
+1. For any \\(\mathbf{s}\\) the variable \\(\mathbf{s}^T\mathbf{X}\\) is normal with mean \\(\mathbf{s}^T\mathbf{m}\\) and variance \\(\mathbf{s}^T\mathbf{C}\mathbf{s}\\). So from [2.3.2 Generating functions](/learning/statistical-signal-processing/2-3-2-generating-functions/) the generating function of the vector is \\(\Phi\_{\mathbf{X}}(\mathbf{s})\\) \\(=\exp(\mathbf{s}^T\mathbf{m}+\frac12\mathbf{s}^T\mathbf{C}\mathbf{s})\\).
 2. Turn the axes with the eigenvectors of \\(\mathbf{C}\\): \\(\mathbf{Z}=\mathbf{U}^T\mathbf{X}\\) has the diagonal covariance \\(\operatorname{diag}(\lambda\_1,\dots,\lambda\_N)\\).
 3. For a diagonal matrix the exponent is a sum, so \\(\Phi\_{\mathbf{Z}}\\) is a **product** of one-dimensional functions, and the density is a product of one-dimensional normal densities \\(\prod\_i\frac{1}{\sqrt{2\pi\lambda\_i}}e^{-(z\_i-m\_{Z\_i})^2/2\lambda\_i}\\).
-4. Turn back. A rotation has determinant 1, \\(\prod\lambda\_i=\det\mathbf{C}\\), and \\(\sum\_i(z\_i-m\_{Z\_i})^2/\lambda\_i=(\mathbf{x}-\mathbf{m})^T\mathbf{C}^{-1}(\mathbf{x}-\mathbf{m})\\).
+4. Turn back. A rotation has determinant 1, \\(\prod\lambda\_i=\det\mathbf{C}\\), and \\(\sum\_i(z\_i-m\_{Z\_i})^2/\lambda\_i\\) \\(=(\mathbf{x}-\mathbf{m})^T\mathbf{C}^{-1}(\mathbf{x}-\mathbf{m})\\).
 
 Step 3 contains a famous result. Uncorrelated \\(Z\_i\\) led to a product density, so
 

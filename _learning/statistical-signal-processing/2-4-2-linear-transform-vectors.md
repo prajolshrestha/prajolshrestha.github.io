@@ -40,7 +40,7 @@ If \\(\mathbf{X}\\) is uniform on the unit square (density 1), \\(\mathbf{Y}\\) 
 ## Not square
 
 - **Fewer outputs than inputs**, for example \\(Y=X\_1+X\_2\\). Invent helper outputs until the matrix is square and invertible, say \\(Y\_2=X\_2\\). Transform. Then integrate the helper away. For the sum this gives
-  \\(f\_Y(y)=\int f\_{X\_1X\_2}(y-u,\,u)\,\mathrm du\\), which for independent variables is the convolution of [2.3.2 Generating functions](/learning/statistical-signal-processing/2-3-2-generating-functions/).
+  \\(f\_Y(y)\\) \\(=\int f\_{X\_1X\_2}(y-u,\,u)\,\mathrm du\\), which for independent variables is the convolution of [2.3.2 Generating functions](/learning/statistical-signal-processing/2-3-2-generating-functions/).
 - **More outputs than inputs**: the extra outputs are fixed combinations of the others. The cloud lies on a plane inside a larger space and has no ordinary density there. Describe as many outputs as there are inputs; the rest follows.
 
 ## Complex factors
@@ -51,7 +51,7 @@ $$
 \begin{pmatrix} Y_R \\ Y_I \end{pmatrix} = \begin{pmatrix} a_R & -a_I \\ a_I & a_R \end{pmatrix}\begin{pmatrix} X_R \\ X_I \end{pmatrix}, \qquad \det = a_R^2+a_I^2 = \lvert a\rvert^2 .
 $$
 
-A complex factor turns and stretches the plane, so areas grow with \\(\lvert a\rvert^2\\). In general, a complex \\(N\times N\\) matrix \\(\mathbf{A}\\) has the real Jacobian determinant \\(\lvert\det\mathbf{A}\rvert^2\\), and the density formula becomes \\(f\_{\mathbf{Y}}(\mathbf{y})=f\_{\mathbf{X}}(\mathbf{A}^{-1}\mathbf{y})/\lvert\det\mathbf{A}\rvert^2\\). Forgetting this square is a classic mistake.
+A complex factor turns and stretches the plane, so areas grow with \\(\lvert a\rvert^2\\). In general, a complex \\(N\times N\\) matrix \\(\mathbf{A}\\) has the real Jacobian determinant \\(\lvert\det\mathbf{A}\rvert^2\\), and the density formula becomes \\(f\_{\mathbf{Y}}(\mathbf{y})\\) \\(=f\_{\mathbf{X}}(\mathbf{A}^{-1}\mathbf{y})/\lvert\det\mathbf{A}\rvert^2\\). Forgetting this square is a classic mistake.
 
 ## On the robots
 
@@ -68,14 +68,14 @@ If both wheel errors are uniform within ±0.02 m/s (density 625), \\((v,\omega)\
 
 <div class="lrn-robot hum" markdown="1">
 **Humanoid.**
-An arm with upper arm and forearm of 0.3 m each turns small joint errors into hand errors through its Jacobian, with \\(\det\mathbf{J}=0.3\cdot0.3\cdot\sin q\_{\text{elbow}}\\). With the elbow at 90° the determinant is 0.09. With the arm stretched out it is **0**: every joint error moves the hand sideways, none moves it along the arm. The cloud
+An arm with upper arm and forearm of 0.3 m each turns small joint errors into hand errors through its Jacobian, with \\(\det\mathbf{J}\\) \\(=0.3\cdot0.3\cdot\sin q\_{\text{elbow}}\\). With the elbow at 90° the determinant is 0.09. With the arm stretched out it is **0**: every joint error moves the hand sideways, none moves it along the arm. The cloud
 collapses to a line. Roboticists call this pose a singularity.
 </div>
 
 <div class="lrn-box take" markdown="1">
 **Take away**
 
-- \\(f\_{\mathbf{Y}}(\mathbf{y})=f\_{\mathbf{X}}(\mathbf{A}^{-1}\mathbf{y})/\lvert\det\mathbf{A}\rvert\\): areas grow by the determinant, density drops by it.
+- \\(f\_{\mathbf{Y}}(\mathbf{y})\\) \\(=f\_{\mathbf{X}}(\mathbf{A}^{-1}\mathbf{y})/\lvert\det\mathbf{A}\rvert\\): areas grow by the determinant, density drops by it.
 - Fewer outputs: add helpers, transform, integrate them away.
 - A complex factor \\(a\\) scales areas by \\(\lvert a\rvert^2\\).
 </div>

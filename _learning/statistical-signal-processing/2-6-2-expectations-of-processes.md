@@ -43,7 +43,7 @@ $$
 
 ## Properties
 
-- **On the diagonal**: \\(R\_{XX}[k,k]=\mathcal{E}\\{\lvert X[k]\rvert^2\\}\ge0\\), the power.
+- **On the diagonal**: \\(R\_{XX}[k,k]\\) \\(=\mathcal{E}\\{\lvert X[k]\rvert^2\\}\ge0\\), the power.
 - **Swapping the times conjugates**: \\(R\_{XX}[k\_1,k\_2]=R\_{XX}^\ast [k\_2,k\_1]\\) and \\(R\_{XY}[k\_1,k\_2]=R\_{YX}^\ast [k\_2,k\_1]\\).
 - **Positive semidefinite**: for any times \\(k\_i\\) and numbers \\(a\_i\\),
 
